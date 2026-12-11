@@ -10,14 +10,14 @@ status: draft
 
 Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouched per [[AGENTS|Agent Rules]]).
 
-## [[00 Inbox/First test entry|First test entry]]
+## [[First test entry|First test entry]]
 
 - **Summary:** A test capture verifying the mobile capture and Git sync setup, combined with an initial goal to figure out how to capture and use voice notes in the vault.
 - **Extracted Action Items:**
   - [ ] Research and test a voice-note capture workflow (e.g., Pixel voice recording / transcription landing in [[00 Inbox/README|00 Inbox]])
-  - [ ] Confirm end-to-end vault sync and triage flow, then archive [[00 Inbox/First test entry|First test entry]] once approved
+  - [ ] Confirm end-to-end vault sync and triage flow, then archive [[First test entry|First test entry]] once approved
 - **Suggested `[[wikilinks]]`:**
-  - [[00 Inbox/First test entry|First test entry]]
+  - [[First test entry|First test entry]]
   - [[Voice Notes Workflow]] *(proposed project note)*
   - [[01 Projects/README|01 Projects]]
   - [[03 Resources/README|03 Resources]]
