@@ -75,4 +75,12 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
     - [x] Archive [[00 Inbox/Untitled|Untitled]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-11]
 
 ---
+
+## Hourly Vault Check *(19:00 CET)*
+
+- **Executed:** Moved [[04 Archive/Untitled|Untitled]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] per your explicit `@agent archive` instruction inside the note (and checked approval above).
+- **Task Tracking:** The extracted reminder (`Køb og skriv et kort til Annes fødselsdag` `[due:: 2026-12-17]`) remains open in the triage entry above so it stays visible on [[Home]] until completed.
+- **Inspected (No Action Needed):** Obsidian Bases schema updates in [[03 Resources/Bookshelf|Bookshelf]] (`03 Resources/Books.base`) and [[03 Resources/Cinema|Cinema]] (`03 Resources/Shows & Movies.base`).
+
+---
 Back to [[Home]] · [[Reviews/README|Reviews]]
