@@ -16,7 +16,7 @@ status: draft
   - **New unprocessed note (1):** [[Done with voice implementation]]
     - **Summary:** Quick mobile capture confirming you finished implementing voice-note transcription (matching your update on [[Voice Notes Workflow]] that in-keyboard transcription works just as well as the Recorder app).
     - **Extracted Action Items:**
-      - [ ] Approve moving [[Done with voice implementation]] to [[04 Archive/README|04 Archive]] now that [[Voice Notes Workflow]] is complete and archived (or capture any workflow tip under [[Improve Second Brain]] / [[03 Resources/README|03 Resources]]).
+      - [x] Approve moving [[Done with voice implementation]] to [[04 Archive/README|04 Archive]] now that [[Voice Notes Workflow]] is complete and archived (or capture any workflow tip under [[Improve Second Brain]] / [[03 Resources/README|03 Resources]]).  [completion:: 2026-12-11]
     - **Suggested `[[wikilinks]]`:** [[Voice Notes Workflow]], [[Improve Second Brain]], [[04 Archive/README|04 Archive]], [[03 Resources/README|03 Resources]], [[Daily/2026-12-11|2026-12-11]]
     - **Recommended PARA Placement:** **`04 Archive`** ([[04 Archive/README|04 Archive]]) — completion note for the now-archived [[Voice Notes Workflow]] project (needs your approval before moving).
   - **Already triaged & resolved earlier this week:** [[First test entry]] was summarized in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]], promoted into [[Voice Notes Workflow]], and both [[First test entry]] and [[Voice Notes Workflow]] have since been archived in [[04 Archive/README|04 Archive]].
