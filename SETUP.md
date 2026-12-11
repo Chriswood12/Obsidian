@@ -6,18 +6,18 @@ Your Obsidian Second Brain foundation is ready. This note summarizes what was cr
 
 ## Vault Structure
 
-| Folder / File | Purpose |
-| --- | --- |
-| [[Home]] | Central dashboard with static wikilinks and live Dataview tables |
-| [[00 Inbox/README\|00 Inbox/]] | Quick capture landing zone (especially on mobile) |
-| [[01 Projects/README\|01 Projects/]] | Active efforts with a clear finish line (`status: active`) |
-| [[02 Areas/README\|02 Areas/]] | Ongoing responsibilities, habits, and routines |
-| [[03 Resources/README\|03 Resources/]] | Reference notes, reading highlights, and topic knowledge |
-| [[04 Archive/README\|04 Archive/]] | Completed projects and inactive notes |
-| [[Daily/README\|Daily/]] | Daily notes (`YYYY-MM-DD.md`) |
-| [[Reviews/README\|Reviews/]] | AI-generated inbox triage summaries and weekly reviews |
-| [[Templates/README\|Templates/]] | Reusable templates (`Daily Note`, `Project`, `Resource`, `Weekly Review`) |
-| [[AGENTS]] | Strict operating rules for future AI sessions |
+| Folder / File                          | Purpose                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| [[Home]]                               | Central dashboard with static wikilinks and live Dataview tables          |
+| [[00 Inbox/README\|00 Inbox/]]         | Quick capture landing zone (especially on mobile)                         |
+| [[01 Projects/README\|01 Projects/]]   | Active efforts with a clear finish line (`status: active`)                |
+| [[02 Areas/README\|02 Areas/]]         | Ongoing responsibilities, habits, and routines                            |
+| [[03 Resources/README\|03 Resources/]] | Reference notes, reading highlights, and topic knowledge                  |
+| [[04 Archive/README\|04 Archive/]]     | Completed projects and inactive notes                                     |
+| [[Daily/README\|Daily/]]               | Daily notes (`YYYY-MM-DD.md`)                                             |
+| [[Reviews/README\|Reviews/]]           | AI-generated inbox triage summaries and weekly reviews                    |
+| [[Templates/README\|Templates/]]       | Reusable templates (`Daily Note`, `Project`, `Resource`, `Weekly Review`) |
+| [[AGENTS]]                             | Strict operating rules for future AI sessions                             |
 
 *(Note: An empty `Inbox/` folder from an earlier setup was left untouched to respect the non-destructive file rule. You may delete it manually if you only want `00 Inbox/`.)*
 
