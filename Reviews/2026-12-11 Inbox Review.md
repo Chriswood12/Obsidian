@@ -40,7 +40,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [x] Delete empty legacy `Inbox/` folder
   - [x] Create starter Area notes in [[02 Areas/README|02 Areas]]: [[Studie - Teknologi]], [[Health & Physio]], and [[Second Brain & Systems]] (linked to [[Improve Second Brain]])
   - [x] Archive [[approve weekly review actions]] to [[04 Archive/README|04 Archive]] upon completion
-  - [ ] Verify remaining manual on-device setup steps in [[SETUP|Vault Setup]] on Mac and Pixel (Community Plugins toggle and optional `00 Inbox` default capture folder)
+  - [x] Verify remaining manual on-device setup steps in [[SETUP|Vault Setup]] on Mac and Pixel (Community Plugins toggle and optional `00 Inbox` default capture folder)  [completion:: 2026-12-11]
 - **Suggested `[[wikilinks]]`:**
   - [[approve weekly review actions]]
   - [[Done with voice implementation]]
@@ -72,7 +72,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 - **Recommended PARA Placement:**
   - **`Reviews` / `Daily` (Action Item)** — Simple time-bound errand rather than a standalone project or long-term resource; the task is tracked above with `[due:: 2026-12-17]` and complements the birthday prep item in [[2026-12-11 Weekly Review]].
   - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Suggested destination for [[00 Inbox/Untitled|Untitled]] once you are satisfied the task above is captured (or reply to rename it to `Annes fødselsdag kort` instead; requires your explicit approval):
-    - [ ] Archive [[00 Inbox/Untitled|Untitled]] to [[04 Archive/README|04 Archive]]
+    - [x] Archive [[00 Inbox/Untitled|Untitled]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-11]
 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
