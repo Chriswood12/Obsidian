@@ -92,7 +92,7 @@ status: draft
 - [ ] Attend physio with Louise Krog at ProTreatment Aarhus N (`Mon 2026-12-14 15:30`) and log any follow-up exercises
 - [ ] Keep a lightweight daily note habit in [[Daily/README|Daily]] during Uge 51 and decide on the inbox & housekeeping proposals below
 
-## Proposed Vault Housekeeping (Needs Approval)
+## Proposed Vault Housekeeping (Needs Approval) 
 
 *Per [[AGENTS|Agent Rules]], none of the changes below were executed automatically. Reply to approve any you want applied:*
 
