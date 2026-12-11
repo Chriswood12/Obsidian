@@ -18,6 +18,13 @@ status: draft
 - Review [[01 Projects/README|01 Projects]]:
   - 
 
+## Health Snapshot
+
+- Metrics & trends ([[Health Metrics Log]] · [[Health & Physio]]):
+  - **Sleep & recovery:** 
+  - **Activity & workouts:** 
+  - **Physio & well-being notes:** 
+
 ## Wins & Lessons
 
 - **What went well:** 

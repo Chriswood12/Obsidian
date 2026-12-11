@@ -14,6 +14,7 @@ Reference material, reading notes, clipped articles, media shelves, and reusable
 - [[03 Resources/Bookshelf|Bookshelf]] — 3D hardcover book gallery powered by [[03 Resources/Books.base|Books Database]]
 - [[03 Resources/Cinema|Cinema]] — 35mm film-strip watchlist & log powered by [[03 Resources/Shows & Movies.base|Shows & Movies Database]]
 - [[03 Resources/Stoic Quotes|Stoic Quotes]] — Curated Marcus Aurelius, Seneca, and Epictetus quotes feeding the Launchpad
+- [[03 Resources/Health Metrics Log|Health Metrics Log]] — Automated weekly Fitbit & Hevy trends synced from Google Drive
 
 ## Conventions
 

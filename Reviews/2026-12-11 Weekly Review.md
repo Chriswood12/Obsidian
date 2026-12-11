@@ -103,5 +103,14 @@ status: draft
 - **Create starter notes in [[02 Areas/README|02 Areas]]:** Add lightweight area notes (e.g., `Studie - Teknologi`, `Health & Physio`, `Second Brain & Systems`) so projects like [[Improve Second Brain]] can link to a parent Area.
 - **Verify remaining manual setup steps in [[SETUP|Vault Setup]]:** Confirm Community Plugins (`Dataview`, `Templater`, `Tasks`, `Smart Connections`) and the default mobile capture folder (`00 Inbox`) are enabled on both Mac and Pixel.
 
+## Health Snapshot
+
+*Coverage: `2026-12-05` – `2026-12-11` · Exported `2026-12-11 18:25 CET` · Full history in [[Health Metrics Log]] · Area: [[Health & Physio]]*
+
+- **Sleep & Recovery:** **7.26 h/night** (7 nights, range `5.55–8.17 h`, avg 93m Deep / 99m REM) (≈ baseline) · **RHR 66.6 bpm** (`66–69`) (+0.8 bpm vs 4-wk avg 65.8 bpm) · **HRV 76.4 ms** (`36.6–101.5`) (-6.3 ms / -8% vs 4-wk avg 82.7 ms) · Resp `14.9 br/min` · Skin temp `+0.03°C` (`-0.36` to `+0.38°C`)
+- **Activity & Workouts:** **8,064 steps/day** (6 completed days, excl. partial `2026-12-11`, range `2,651–15,276`) (+558 vs 4-wk avg 7,506) · `5.9 km/day` · `2,980 kcal/day` total burn · **Workouts:** Fullbody (`Tue Dec 08`, 30m, Hevy), Racket sports (`Thu Dec 10`, 32m, Fitbit), Fullbody (`Thu Dec 10`, 24m, Hevy) + 6 tracked walks
+- **Nutrition & Weight:** Nutrition logged on 2 days (`Dec 05`, `Dec 08`): avg ~1,370 kcal/day (`P 47g · C 142g · F 66g`)
+- **Recovery & Physio Signals:** Short sleep (<6 h) on `Wed Dec 09` (5.55 h); Late-week RHR uptick (≥+3 bpm vs 4-wk avg `65.8`): `Fri Dec 11` (69 bpm); Single-day HRV dip (>35% below 4-wk avg `82.7 ms`): `Sat Dec 05` (36.6 ms); Consistent strength work (2 sessions logged — check load & soreness alongside [[Health & Physio]])
+
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
