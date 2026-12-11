@@ -2,7 +2,7 @@
 tags:
   - project
 created: 2026-12-11
-status: active
+status:
 aliases:
 ---
 
