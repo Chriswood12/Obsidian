@@ -4,7 +4,7 @@ tags:
   - sci-fi
   - dune
 created: 2026-12-11
-status: to-read
+status: finished
 author: Frank Herbert
 media_type: book
 cover: "[[03 Resources/Covers/dune-messiah.jpg]]"

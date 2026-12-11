@@ -4,7 +4,7 @@ tags:
   - fantasy
   - the-witcher
 created: 2026-12-11
-status: to-read
+status: finished
 author: Andrzej Sapkowski
 media_type: book
 cover: "[[03 Resources/Covers/the-last-wish.jpg]]"

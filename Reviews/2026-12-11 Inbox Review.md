@@ -90,7 +90,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 - **Summary:** Direct `@agent` instruction from [[00 Inbox/README|00 Inbox]] requesting to change the Launchpad weather location in [[Home]] from Randers to Aarhus (`56.1567, 10.2108`). Original inbox note left untouched per [[AGENTS|Agent Rules]].
 - **Extracted Action Items & Execution:**
   - [x] Update [[Home]] Launchpad weather location, Open-Meteo coordinates, and cache key from Randers to Aarhus  [completion:: 2026-12-11]
-  - [ ] Approve archiving [[00 Inbox/Not randers|Not randers]] to [[04 Archive/README|04 Archive]]
+  - [x] Approve archiving [[00 Inbox/Not randers|Not randers]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-11]
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Not randers|Not randers]]
   - [[Home]]
@@ -106,8 +106,8 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 - **Summary:** Capture in [[00 Inbox/README|00 Inbox]] requesting to add *The Stormlight Archive* books 1–4 (`#4` still reading, almost finished), *The Lord of the Rings* trilogy, *Dune* & *Dune Messiah*, and Witcher `#1` to your [[03 Resources/Bookshelf|Bookshelf]]. Original inbox note left untouched per [[AGENTS|Agent Rules]].
 - **Extracted Action Items & Execution:**
   - [x] Create 10 book notes in [[03 Resources/Bookshelf|Bookshelf]] from [[Templates/Book|Book]] with local covers in `03 Resources/Covers/`: [[03 Resources/Books/The Way of Kings|The Way of Kings]], [[03 Resources/Books/Words of Radiance|Words of Radiance]], [[03 Resources/Books/Oathbringer|Oathbringer]] (`status: finished`), [[03 Resources/Books/Rhythm of War|Rhythm of War]] (`status: reading`), [[03 Resources/Books/The Fellowship of the Ring|The Fellowship of the Ring]], [[03 Resources/Books/The Two Towers|The Two Towers]], [[03 Resources/Books/The Return of the King|The Return of the King]], [[03 Resources/Books/Dune|Dune]], [[03 Resources/Books/Dune Messiah|Dune Messiah]], and [[03 Resources/Books/The Last Wish|The Last Wish]] (`status: to-read`)  [completion:: 2026-12-11]
-  - [ ] Confirm reading statuses (`to-read` vs `finished`) for LOTR, Dune, Dune Messiah, and confirm [[03 Resources/Books/The Last Wish|The Last Wish]] (vs *Blood of Elves*) as Witcher #1
-  - [ ] Approve archiving [[00 Inbox/Books update|Books update]] to [[04 Archive/README|04 Archive]]
+  - [x] Confirm reading statuses (`to-read` vs `finished`) for LOTR, Dune, Dune Messiah, and confirm [[03 Resources/Books/The Last Wish|The Last Wish]] (vs *Blood of Elves*) as Witcher #1  [completion:: 2026-12-11]
+  - [x] Approve archiving [[00 Inbox/Books update|Books update]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-11]
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Books update|Books update]]
   - [[03 Resources/Bookshelf|Bookshelf]]

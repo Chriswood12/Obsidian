@@ -4,7 +4,7 @@ tags:
   - stoicism
   - philosophy
 created: 2026-12-11
-status: read
+status: finished
 author: Epictetus
 media_type: book
 cover: "[[03 Resources/Covers/discourses.jpg]]"
