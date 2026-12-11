@@ -19,3 +19,6 @@ Thumbs.db
 
 # Ignore Smart Environment folder
 .smart-env
+
+# Fit conflict backup directory
+_fit/

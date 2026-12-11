@@ -29,4 +29,32 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for the test entry itself once you verify the system works (requires your explicit approval before moving).
 
 ---
+
+## [[approve weekly review actions|approve weekly review actions]] *(Check 18:10 CET)*
+
+- **Summary:** Explicit approval note from [[00 Inbox/README|00 Inbox]] approving all housekeeping tasks proposed at the bottom of [[2026-12-11 Weekly Review]] (alongside checking off the archive proposal for [[Done with voice implementation]]) and approving archival of this message once completed.
+- **Extracted Action Items:**
+  - [x] Archive [[Done with voice implementation]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]]
+  - [x] Clean up `created: 2026-12-11` and `# Improve Second Brain` on [[Improve Second Brain]], and set `status: archived` on [[Voice Notes Workflow]]
+  - [x] Remove duplicate `_fit/` backup folder and add `_fit/` to `.gitignore`
+  - [x] Delete empty legacy `Inbox/` folder
+  - [x] Create starter Area notes in [[02 Areas/README|02 Areas]]: [[Studie - Teknologi]], [[Health & Physio]], and [[Second Brain & Systems]] (linked to [[Improve Second Brain]])
+  - [x] Archive [[approve weekly review actions]] to [[04 Archive/README|04 Archive]] upon completion
+  - [ ] Verify remaining manual on-device setup steps in [[SETUP|Vault Setup]] on Mac and Pixel (Community Plugins toggle and optional `00 Inbox` default capture folder)
+- **Suggested `[[wikilinks]]`:**
+  - [[approve weekly review actions]]
+  - [[Done with voice implementation]]
+  - [[2026-12-11 Weekly Review]]
+  - [[Improve Second Brain]]
+  - [[Voice Notes Workflow]]
+  - [[Studie - Teknologi]]
+  - [[Health & Physio]]
+  - [[Second Brain & Systems]]
+  - [[02 Areas/README|02 Areas]]
+  - [[04 Archive/README|04 Archive]]
+  - [[SETUP|Vault Setup]]
+- **Recommended PARA Placement:**
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Archived directly upon completion per your explicit approval inside the note (alongside [[Done with voice implementation]]).
+
+---
 Back to [[Home]] · [[Reviews/README|Reviews]]

@@ -1,12 +1,11 @@
 ---
 tags:
   - project
-TQ_show_created_date:
-  "{ date }":
+created: 2026-12-11
 status: active
 ---
 
-# {{title}}
+# Improve Second Brain
 
 ## Goal / Definition of Done
 
@@ -22,7 +21,7 @@ What does "finished" look like for this project?
 
 ## Related
 
-- Area: 
+- Area: [[Second Brain & Systems]]
 - Resources: 
 
 ---
