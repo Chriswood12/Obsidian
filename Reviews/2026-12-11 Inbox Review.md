@@ -84,4 +84,47 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 - **Direct `@agent` Requests (`19:02 CET`):** Created [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]] and [[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]] from [[Templates/Resource|Resource]] and linked both in [[Improve Second Brain]] (open project checkboxes left untouched for your review).
 
 ---
+
+## [[00 Inbox/Not randers|Not randers]] *(Check 19:07 CET)*
+
+- **Summary:** Direct `@agent` instruction from [[00 Inbox/README|00 Inbox]] requesting to change the Launchpad weather location in [[Home]] from Randers to Aarhus (`56.1567, 10.2108`). Original inbox note left untouched per [[AGENTS|Agent Rules]].
+- **Extracted Action Items & Execution:**
+  - [x] Update [[Home]] Launchpad weather location, Open-Meteo coordinates, and cache key from Randers to Aarhus  [completion:: 2026-12-11]
+  - [ ] Approve archiving [[00 Inbox/Not randers|Not randers]] to [[04 Archive/README|04 Archive]]
+- **Suggested `[[wikilinks]]`:**
+  - [[00 Inbox/Not randers|Not randers]]
+  - [[Home]]
+  - [[SETUP|Vault Setup]]
+  - [[04 Archive/README|04 Archive]]
+- **Recommended PARA Placement:**
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to archive once you confirm the Aarhus weather pill on [[Home]] (requires your explicit approval; optionally also let me know if you want the "Randers weather" mention in [[SETUP|Vault Setup]] updated to Aarhus).
+
+---
+
+## [[00 Inbox/Books update|Books update]] *(Check 19:07 CET)*
+
+- **Summary:** Capture in [[00 Inbox/README|00 Inbox]] requesting to add *The Stormlight Archive* books 1–4 (`#4` still reading, almost finished), *The Lord of the Rings* trilogy, *Dune* & *Dune Messiah*, and Witcher `#1` to your [[03 Resources/Bookshelf|Bookshelf]]. Original inbox note left untouched per [[AGENTS|Agent Rules]].
+- **Extracted Action Items & Execution:**
+  - [x] Create 10 book notes in [[03 Resources/Bookshelf|Bookshelf]] from [[Templates/Book|Book]] with local covers in `03 Resources/Covers/`: [[03 Resources/Books/The Way of Kings|The Way of Kings]], [[03 Resources/Books/Words of Radiance|Words of Radiance]], [[03 Resources/Books/Oathbringer|Oathbringer]] (`status: finished`), [[03 Resources/Books/Rhythm of War|Rhythm of War]] (`status: reading`), [[03 Resources/Books/The Fellowship of the Ring|The Fellowship of the Ring]], [[03 Resources/Books/The Two Towers|The Two Towers]], [[03 Resources/Books/The Return of the King|The Return of the King]], [[03 Resources/Books/Dune|Dune]], [[03 Resources/Books/Dune Messiah|Dune Messiah]], and [[03 Resources/Books/The Last Wish|The Last Wish]] (`status: to-read`)  [completion:: 2026-12-11]
+  - [ ] Confirm reading statuses (`to-read` vs `finished`) for LOTR, Dune, Dune Messiah, and confirm [[03 Resources/Books/The Last Wish|The Last Wish]] (vs *Blood of Elves*) as Witcher #1
+  - [ ] Approve archiving [[00 Inbox/Books update|Books update]] to [[04 Archive/README|04 Archive]]
+- **Suggested `[[wikilinks]]`:**
+  - [[00 Inbox/Books update|Books update]]
+  - [[03 Resources/Bookshelf|Bookshelf]]
+  - [[03 Resources/Books/The Way of Kings|The Way of Kings]]
+  - [[03 Resources/Books/Words of Radiance|Words of Radiance]]
+  - [[03 Resources/Books/Oathbringer|Oathbringer]]
+  - [[03 Resources/Books/Rhythm of War|Rhythm of War]]
+  - [[03 Resources/Books/The Fellowship of the Ring|The Fellowship of the Ring]]
+  - [[03 Resources/Books/The Two Towers|The Two Towers]]
+  - [[03 Resources/Books/The Return of the King|The Return of the King]]
+  - [[03 Resources/Books/Dune|Dune]]
+  - [[03 Resources/Books/Dune Messiah|Dune Messiah]]
+  - [[03 Resources/Books/The Last Wish|The Last Wish]]
+  - [[04 Archive/README|04 Archive]]
+- **Recommended PARA Placement:**
+  - **`03 Resources/Books/`** ([[03 Resources/Bookshelf|Bookshelf]]) — All 10 book notes and covers added non-destructively (with *Rhythm of War* marked `reading` so it appears in **Currently Reading** and on [[Home]]).
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Books update|Books update]] once you confirm the books/statuses and approve archiving.
+
+---
 Back to [[Home]] · [[Reviews/README|Reviews]]

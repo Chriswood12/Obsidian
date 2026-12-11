@@ -57,7 +57,7 @@ greetRow.createDiv({ cls: "komo-greeting", text: greetingText });
 
 const weatherPill = greetRow.createDiv({
   cls: "komo-weather-pill",
-  text: "Randers · Loading…",
+  text: "Aarhus · Loading…",
 });
 
 function weatherLabel(code) {
@@ -72,19 +72,19 @@ function weatherLabel(code) {
 }
 
 async function loadWeather() {
-  const CACHE_KEY = "komo-weather-v1";
+  const CACHE_KEY = "komo-weather-aarhus-v1";
   const TTL = 15 * 60 * 1000;
   try {
     const cachedRaw = localStorage.getItem(CACHE_KEY);
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
       if (Date.now() - cached.ts < TTL && typeof cached.temp === "number") {
-        weatherPill.textContent = `Randers · ${weatherLabel(cached.code)} ${Math.round(cached.temp)}°C`;
+        weatherPill.textContent = `Aarhus · ${weatherLabel(cached.code)} ${Math.round(cached.temp)}°C`;
         return;
       }
     }
     const res = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=56.4607&longitude=10.0364&current=temperature_2m,weather_code&timezone=Europe%2FCopenhagen"
+      "https://api.open-meteo.com/v1/forecast?latitude=56.1567&longitude=10.2108&current=temperature_2m,weather_code&timezone=Europe%2FCopenhagen"
     );
     if (!res.ok) throw new Error("Weather HTTP " + res.status);
     const data = await res.json();
@@ -95,12 +95,12 @@ async function loadWeather() {
         CACHE_KEY,
         JSON.stringify({ ts: Date.now(), temp, code })
       );
-      weatherPill.textContent = `Randers · ${weatherLabel(code)} ${Math.round(temp)}°C`;
+      weatherPill.textContent = `Aarhus · ${weatherLabel(code)} ${Math.round(temp)}°C`;
     } else {
-      weatherPill.textContent = "Randers · Unavailable";
+      weatherPill.textContent = "Aarhus · Unavailable";
     }
   } catch (_) {
-    weatherPill.textContent = "Randers · Offline";
+    weatherPill.textContent = "Aarhus · Offline";
   }
 }
 void loadWeather();
