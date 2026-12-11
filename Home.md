@@ -8,7 +8,24 @@ cssclasses:
 ---
 
 ```dataviewjs
-// ── KOMOREBI STOIC LAUNCHPAD: HERO + DAILY STOIC QUOTE ──────────────────────
+// ── KOMOREBI STOIC LAUNCHPAD: FIT CSS AUTO-LOADER + HERO + STOIC QUOTE ─────
+async function ensureSyncedStyle(id, vaultPath) {
+  try {
+    const f = app.vault.getAbstractFileByPath(vaultPath);
+    if (!f) return;
+    const css = await app.vault.cachedRead(f);
+    let el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement("style");
+      el.id = id;
+      document.head.appendChild(el);
+    }
+    if (el.textContent !== css) el.textContent = css;
+  } catch (_) {}
+}
+await ensureSyncedStyle("komo-launchpad-style", "Templates/Styles/launchpad-komorebi.css");
+await ensureSyncedStyle("komo-media-shelves-style", "Templates/Styles/media-shelves.css");
+
 const root = dv.container.createDiv({ cls: "komo-hero-wrap" });
 const hero = root.createDiv({ cls: "komo-hero" });
 
@@ -71,8 +88,27 @@ function weatherLabel(code) {
   return "⛈️ Storm";
 }
 
+async function fetchJsonSafe(url) {
+  try {
+    const reqFn =
+      typeof requestUrl === "function"
+        ? requestUrl
+        : typeof require === "function"
+          ? require("obsidian")?.requestUrl
+          : null;
+    if (typeof reqFn === "function") {
+      const r = await reqFn({ url });
+      if (r && r.json) return r.json;
+      if (r && r.text) return JSON.parse(r.text);
+    }
+  } catch (_) {}
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Weather HTTP " + res.status);
+  return await res.json();
+}
+
 async function loadWeather() {
-  const CACHE_KEY = "komo-weather-aarhus-v1";
+  const CACHE_KEY = "komo-weather-aarhus-v2";
   const TTL = 15 * 60 * 1000;
   try {
     const cachedRaw = localStorage.getItem(CACHE_KEY);
@@ -83,11 +119,9 @@ async function loadWeather() {
         return;
       }
     }
-    const res = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=56.1567&longitude=10.2108&current=temperature_2m,weather_code&timezone=Europe%2FCopenhagen"
+    const data = await fetchJsonSafe(
+      "https://api.open-meteo.com/v1/forecast?latitude=56.1629&longitude=10.2039&current=temperature_2m,weather_code&timezone=Europe%2FCopenhagen"
     );
-    if (!res.ok) throw new Error("Weather HTTP " + res.status);
-    const data = await res.json();
     const temp = data?.current?.temperature_2m;
     const code = data?.current?.weather_code ?? 0;
     if (typeof temp === "number") {
@@ -253,6 +287,11 @@ function safeIcon(el, iconName, fallbackText) {
   }
   if (!el.firstChild) el.textContent = fallbackText;
 }
+function showNotice(msg) {
+  try {
+    if (typeof Notice === "function") new Notice(msg);
+  } catch (_) {}
+}
 
 // ════════════════════════════════════════════════════════════════════════════
 // LEFT COLUMN: POMODORO TIMER + QUICK LAUNCH + FOCUS MANTRA
@@ -342,14 +381,18 @@ const ringWrap = pomoWrap.createDiv({ cls: "komo-pomo-ring-wrap" });
 const svgNS = "http://www.w3.org/2000/svg";
 const svgEl = document.createElementNS(svgNS, "svg");
 svgEl.setAttribute("class", "komo-pomo-svg");
+svgEl.setAttribute("width", "148");
+svgEl.setAttribute("height", "148");
 svgEl.setAttribute("viewBox", "0 0 120 120");
 const trackEl = document.createElementNS(svgNS, "circle");
 trackEl.setAttribute("class", "komo-pomo-track");
+trackEl.setAttribute("fill", "none");
 trackEl.setAttribute("cx", "60");
 trackEl.setAttribute("cy", "60");
 trackEl.setAttribute("r", "52");
 const progEl = document.createElementNS(svgNS, "circle");
 progEl.setAttribute("class", "komo-pomo-progress");
+progEl.setAttribute("fill", "none");
 progEl.setAttribute("cx", "60");
 progEl.setAttribute("cy", "60");
 progEl.setAttribute("r", "52");
@@ -382,11 +425,11 @@ function finishPomoSession() {
     pomo.sessions += 1;
     pomo.mode = "short";
     pomo.remaining = MODES.short.secs;
-    new Notice("🍅 Focus block finished! Take a 5-minute break.");
+    showNotice("🍅 Focus block finished! Take a 5-minute break.");
   } else {
     pomo.mode = "focus";
     pomo.remaining = MODES.focus.secs;
-    new Notice("⚡ Break complete! Ready for the next focus block.");
+    showNotice("⚡ Break complete! Ready for the next focus block.");
   }
   playBell();
   savePomo(pomo);
@@ -821,7 +864,7 @@ for (let i = 0; i < totalDays; i++) {
       if (app.vault.getAbstractFileByPath(target)) {
         app.workspace.openLinkText(target, "Home.md", false);
       } else {
-        new Notice(`No daily note yet for ${iso}`);
+        showNotice(`No daily note yet for ${iso}`);
       }
     });
   }
@@ -905,7 +948,7 @@ if (inboxNotes.length === 0) {
     main.createDiv({ cls: "komo-list-name", text: p.file.name });
     row.createDiv({
       cls: "komo-list-meta",
-      text: p.file.mtime.toFormat("MM-dd"),
+      text: p.file.mtime?.toFormat ? p.file.mtime.toFormat("MM-dd") : "",
     });
     row.addEventListener("click", () =>
       app.workspace.openLinkText(p.file.path, "Home.md", false)
