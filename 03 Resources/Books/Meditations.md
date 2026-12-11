@@ -1,0 +1,36 @@
+---
+tags:
+  - book
+  - stoicism
+  - philosophy
+created: 2026-12-11
+status: reading
+author: Marcus Aurelius
+media_type: book
+cover: "[[03 Resources/Covers/meditations.jpg]]"
+rating: 5
+---
+
+# Meditations
+
+> "You have power over your mind — not outside events. Realize this, and you will find strength." — Marcus Aurelius
+
+Private philosophical journals of Roman Emperor Marcus Aurelius, written during military campaigns as reminders to practice humility, clarity, and duty. Widely regarded as one of the clearest handbooks for Stoic self-discipline in everyday life.
+
+## Key Takeaways
+
+- Focus energy strictly on your own choices, judgments, and actions.
+- Treat obstacles as raw material for practicing patience and character.
+- Remind yourself every morning what kind of people and friction you will meet, and respond without bitterness.
+
+## Favorite Passages
+
+- "Waste no more time arguing about what a good man should be. Be one."
+- "The impediment to action advances action. What stands in the way becomes the way."
+
+## Reflections
+
+- 
+
+---
+Back to [[03 Resources/Bookshelf|Bookshelf]] · [[03 Resources/Stoic Quotes|Stoic Quotes]] · [[Home]]

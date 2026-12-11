@@ -1,0 +1,39 @@
+filters:
+  and:
+    - file.inFolder("03 Resources/Shows & Movies")
+    - 'file.name != "README"'
+formulas:
+  coverImage: 'if(cover, cover, image)'
+  stars: 'if(rating == 5, "★★★★★", if(rating == 4, "★★★★☆", if(rating == 3, "★★★☆☆", if(rating == 2, "★★☆☆☆", if(rating == 1, "★☆☆☆☆", if(personalRating, personalRating + "/10", "Unrated"))))))'
+  kind: 'if(media_type, media_type, type)'
+  displayStatus: 'if(status, status, if(watched, "watched", "watchlist"))'
+properties:
+  formula.kind:
+    displayName: Type
+  formula.displayStatus:
+    displayName: Status
+  formula.stars:
+    displayName: Rating
+  note.watched_with:
+    displayName: Watched With
+views:
+  - type: cards
+    name: Cinema Film Strips
+    image: formula.coverImage
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 185
+    order:
+      - file.name
+      - formula.kind
+      - formula.displayStatus
+      - formula.stars
+  - type: table
+    name: Watchlist & Log
+    order:
+      - file.name
+      - formula.kind
+      - formula.displayStatus
+      - formula.stars
+      - note.watched_with
+      - note.tags

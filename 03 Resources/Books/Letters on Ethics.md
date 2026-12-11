@@ -1,0 +1,35 @@
+---
+tags:
+  - book
+  - stoicism
+  - philosophy
+created: 2026-12-11
+status: to-read
+author: Seneca
+media_type: book
+cover: "[[03 Resources/Covers/letters-on-ethics.jpg]]"
+rating: 0
+---
+
+# Letters on Ethics
+
+> "We suffer more often in imagination than in reality." — Seneca
+
+A collection of 124 deeply human letters from Seneca to his friend Lucilius on time, anxiety, friendship, wealth, and facing mortality without flinching. Practical, warm, and surprisingly modern in how it dissects overthinking and distraction.
+
+## Key Takeaways
+
+- Guard your time fiercely; we waste years worrying about the future or pleasing the crowd.
+- Practice voluntary discomfort occasionally so fear of losing comfort loses its grip.
+
+## Favorite Passages
+
+- "Begin at once to live, and count each separate day as a separate life."
+- "Luck is what happens when preparation meets opportunity."
+
+## Reflections
+
+- 
+
+---
+Back to [[03 Resources/Bookshelf|Bookshelf]] · [[03 Resources/Stoic Quotes|Stoic Quotes]] · [[Home]]

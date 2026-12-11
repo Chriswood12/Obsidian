@@ -1,0 +1,18 @@
+{
+  "sfwFilter": true,
+  "templates": true,
+  "customDateFormat": "YYYY-MM-DD",
+  "openNoteInNewTab": true,
+  "useDefaultFrontMatter": true,
+  "enableTemplaterIntegration": false,
+  "imageDownload": true,
+  "imageFolder": "03 Resources/Covers",
+  "movieTemplate": "Templates/Show or Movie.md",
+  "seriesTemplate": "Templates/Show or Movie.md",
+  "seasonTemplate": "Templates/Show or Movie.md",
+  "bookTemplate": "Templates/Book.md",
+  "movieFolder": "03 Resources/Shows & Movies",
+  "seriesFolder": "03 Resources/Shows & Movies",
+  "seasonFolder": "03 Resources/Shows & Movies",
+  "bookFolder": "03 Resources/Books"
+}

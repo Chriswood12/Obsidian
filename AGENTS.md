@@ -17,6 +17,7 @@ This repository is an Obsidian vault managed as an automated second brain. All A
      ---
      ```
    - Avoid adding redundant, noisy, or unrequested metadata fields.
+   - *Approved media exception:* Media notes in `03 Resources/Books/` and `03 Resources/Shows & Movies/` may include `author`/`creator`, `cover`, `rating`, `media_type`, and `watched_with` to power Obsidian Bases shelves.
 
 3. **Never rename, move, or delete existing files without explicit approval**
    - Do not rename, relocate, or delete any existing notes, folders, or attachments unless the user explicitly approves the specific change.

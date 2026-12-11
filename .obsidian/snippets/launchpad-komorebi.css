@@ -1,0 +1,861 @@
+/* ============================================================================
+   Komorebi Stoic Launchpad — Scoped strictly to .dashboard-layout (Home.md)
+   Harmonizes with AnuPpuccin / Catppuccin Mocha & stays mobile-ready on Pixel
+   ============================================================================ */
+
+.dashboard-layout {
+  --file-line-width: 1240px;
+  --komo-bg: var(--background-primary, #1e1e2e);
+  --komo-card: color-mix(in srgb, var(--background-secondary, #181825) 86%, transparent);
+  --komo-card-solid: var(--background-secondary, #181825);
+  --komo-surface: color-mix(in srgb, var(--background-modifier-hover, #313244) 65%, transparent);
+  --komo-border: var(--background-modifier-border, rgba(205, 214, 244, 0.12));
+  --komo-text: var(--text-normal, #cdd6f4);
+  --komo-muted: var(--text-muted, #a6adc8);
+  --komo-accent: var(--interactive-accent, #cba6f7);
+  --komo-gold: #f9e2af;
+  --komo-green: #a6e3a1;
+  --komo-blue: #89b4fa;
+  --komo-pink: #f5c2e7;
+  --komo-peach: #fab387;
+  --komo-teal: #94e2d5;
+  --komo-mauve: #cba6f7;
+  --komo-red: #f38ba8;
+}
+
+.theme-light .dashboard-layout {
+  --komo-gold: #b4730c;
+  --komo-green: #2c7a3f;
+  --komo-blue: #1e66f5;
+  --komo-pink: #b54592;
+  --komo-peach: #c65814;
+  --komo-teal: #17827d;
+  --komo-mauve: #7c3aed;
+  --komo-red: #c92a42;
+}
+
+/* Hide redundant inline title & properties in Reading View only on dashboard */
+.markdown-preview-view.dashboard-layout .inline-title,
+.markdown-preview-view.dashboard-layout .metadata-container {
+  display: none;
+}
+
+.markdown-preview-view.dashboard-layout .markdown-preview-sizer {
+  max-width: 1240px !important;
+  margin: 0 auto;
+  padding-top: 12px !important;
+  padding-bottom: 48px !important;
+}
+
+/* ── HERO HEADER ───────────────────────────────────────────────────────────── */
+.komo-hero-wrap {
+  margin-bottom: 14px;
+}
+
+.komo-hero {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1.2fr;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--komo-card);
+  border: 1px solid var(--komo-border);
+  backdrop-filter: blur(10px);
+}
+
+.komo-brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, var(--komo-mauve), var(--komo-pink), var(--komo-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.komo-brand-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--komo-muted);
+  letter-spacing: 0.03em;
+}
+
+.komo-clock-box {
+  text-align: center;
+}
+
+.komo-time {
+  font-family: var(--font-monospace, monospace);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--komo-text);
+  line-height: 1.05;
+}
+
+.komo-date {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--komo-muted);
+}
+
+.komo-hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.komo-greet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.komo-greeting {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--komo-text);
+}
+
+.komo-weather-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--komo-blue);
+  background: color-mix(in srgb, var(--komo-blue) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--komo-blue) 28%, transparent);
+}
+
+.komo-stats-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.komo-stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+  font-size: 12px;
+}
+
+.komo-stat-num {
+  font-family: var(--font-monospace, monospace);
+  font-weight: 700;
+  color: var(--komo-text);
+}
+
+.komo-stat-lbl {
+  font-size: 11px;
+  color: var(--komo-muted);
+}
+
+.komo-divider {
+  height: 2px;
+  margin: 12px 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--komo-mauve), var(--komo-gold), var(--komo-pink), transparent);
+  opacity: 0.55;
+}
+
+/* ── DAILY STOIC QUOTE BANNER ──────────────────────────────────────────────── */
+.komo-quote-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--komo-gold) 8%, var(--komo-card-solid)),
+    var(--komo-card)
+  );
+  border: 1px solid color-mix(in srgb, var(--komo-gold) 28%, var(--komo-border));
+}
+
+.komo-quote-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.komo-quote-mark {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--komo-gold);
+  font-family: Georgia, serif;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.komo-quote-text {
+  font-size: 15px;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--komo-text);
+}
+
+.komo-quote-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--komo-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.komo-quote-link {
+  color: var(--komo-gold);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.komo-quote-link:hover {
+  text-decoration: underline;
+}
+
+.komo-quote-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.komo-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--komo-surface);
+  color: var(--komo-text);
+  border: 1px solid var(--komo-border);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.komo-btn-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--komo-gold);
+}
+
+/* ── MAIN 3-COLUMN BENTO GRID ──────────────────────────────────────────────── */
+.komo-bento {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr) 295px;
+  gap: 16px;
+  align-items: start;
+}
+
+.komo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.komo-card {
+  background: var(--komo-card);
+  border: 1px solid var(--komo-border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  transition: border-color 0.2s ease;
+}
+
+.komo-card:hover {
+  border-color: color-mix(in srgb, var(--komo-accent) 32%, var(--komo-border));
+}
+
+.komo-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.komo-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--komo-muted);
+}
+
+.komo-card-sublink {
+  font-size: 11px;
+  color: var(--komo-accent);
+  cursor: pointer;
+}
+
+.komo-card-sublink:hover {
+  text-decoration: underline;
+}
+
+/* ── POMODORO TIMER ────────────────────────────────────────────────────────── */
+.komo-pomo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.komo-pomo-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.komo-pomo-mode {
+  padding: 5px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  background: var(--komo-surface);
+  color: var(--komo-muted);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.komo-pomo-mode.is-active {
+  color: var(--komo-text);
+  background: color-mix(in srgb, var(--komo-red) 16%, transparent);
+  border-color: color-mix(in srgb, var(--komo-red) 45%, transparent);
+}
+
+.komo-pomo-ring-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.komo-pomo-svg {
+  width: 148px;
+  height: 148px;
+  transform: rotate(-90deg);
+}
+
+.komo-pomo-track {
+  fill: none;
+  stroke: var(--komo-surface);
+  stroke-width: 7;
+}
+
+.komo-pomo-progress {
+  fill: none;
+  stroke: var(--komo-red);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease, stroke 0.2s ease;
+}
+
+.komo-pomo.is-break .komo-pomo-progress {
+  stroke: var(--komo-teal);
+}
+
+.komo-pomo-center {
+  position: absolute;
+  text-align: center;
+}
+
+.komo-pomo-clock {
+  font-family: var(--font-monospace, monospace);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--komo-text);
+  line-height: 1;
+}
+
+.komo-pomo-status {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--komo-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.komo-pomo-controls {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.komo-pomo-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  border: 1px solid var(--komo-border);
+  background: var(--komo-surface);
+  color: var(--komo-text);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.komo-pomo-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--komo-accent);
+}
+
+.komo-pomo-btn.is-primary {
+  background: color-mix(in srgb, var(--komo-red) 20%, transparent);
+  border-color: color-mix(in srgb, var(--komo-red) 45%, transparent);
+}
+
+.komo-pomo.is-break .komo-pomo-btn.is-primary {
+  background: color-mix(in srgb, var(--komo-teal) 20%, transparent);
+  border-color: color-mix(in srgb, var(--komo-teal) 45%, transparent);
+}
+
+.komo-pomo-sessions {
+  font-size: 11px;
+  color: var(--komo-muted);
+  text-align: center;
+}
+
+/* ── QUICK LAUNCH SYSTEM BAR ───────────────────────────────────────────────── */
+.komo-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.komo-act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.komo-act-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--komo-accent);
+  background: color-mix(in srgb, var(--komo-accent) 12%, var(--komo-surface));
+}
+
+.komo-act-icon {
+  display: flex;
+  color: var(--komo-accent);
+}
+
+.komo-act-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--komo-text);
+  text-align: center;
+}
+
+/* ── FOCUS MANTRA ──────────────────────────────────────────────────────────── */
+.komo-mantra-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--komo-surface);
+  border: 1px dashed var(--komo-border);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--komo-text);
+  outline: none;
+  cursor: text;
+}
+
+.komo-mantra-box:focus {
+  border-color: var(--komo-gold);
+  border-style: solid;
+}
+
+/* ── LAUNCHPAD HUBS (2x4 GRID) ─────────────────────────────────────────────── */
+.komo-hubs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.komo-hub-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.komo-hub-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--hub-color, var(--komo-accent));
+  opacity: 0.85;
+}
+
+.komo-hub-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--hub-color, var(--komo-accent));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.komo-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.komo-hub-icon {
+  display: flex;
+  color: var(--hub-color, var(--komo-accent));
+}
+
+.komo-hub-count {
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hub-color, var(--komo-accent)) 15%, transparent);
+  color: var(--hub-color, var(--komo-accent));
+}
+
+.komo-hub-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--komo-text);
+}
+
+.komo-hub-sub {
+  font-size: 11px;
+  color: var(--komo-muted);
+}
+
+/* ── NOW READING & WATCHING COVER STRIP ────────────────────────────────────── */
+.komo-shelf-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 14px;
+}
+
+.komo-shelf-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.komo-book-cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #313244, #181825);
+  box-shadow:
+    inset 1px 1px 0 1px rgba(255, 255, 255, 0.16),
+    -4px 4px 12px rgba(0, 0, 0, 0.36);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.komo-book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(255, 255, 255, 0.25) 2%,
+    transparent 7%,
+    rgba(0, 0, 0, 0.16) 9%,
+    transparent 20%
+  );
+}
+
+.komo-book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.komo-book-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--komo-gold);
+}
+
+.komo-shelf-item:hover .komo-book-cover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    inset 1px 1px 0 1px rgba(255, 255, 255, 0.22),
+    -6px 10px 20px rgba(0, 0, 0, 0.45);
+}
+
+.komo-shelf-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(17, 17, 27, 0.85);
+  color: var(--komo-gold);
+  border: 1px solid rgba(249, 226, 175, 0.35);
+}
+
+.komo-shelf-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--komo-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.komo-shelf-author {
+  font-size: 11px;
+  color: var(--komo-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── ACTIVITY HEATMAP ──────────────────────────────────────────────────────── */
+.komo-heatmap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.komo-heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.komo-hm-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--komo-surface);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.komo-hm-cell:hover {
+  transform: scale(1.22);
+  border-color: var(--komo-text);
+}
+
+.komo-hm-cell.lvl-1 { background: color-mix(in srgb, var(--komo-green) 28%, var(--komo-surface)); }
+.komo-hm-cell.lvl-2 { background: color-mix(in srgb, var(--komo-green) 52%, var(--komo-surface)); }
+.komo-hm-cell.lvl-3 { background: color-mix(in srgb, var(--komo-green) 76%, var(--komo-surface)); }
+.komo-hm-cell.lvl-4 { background: var(--komo-green); }
+.komo-hm-cell.is-today { outline: 1.5px solid var(--komo-gold); outline-offset: 1px; }
+
+.komo-hm-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--komo-muted);
+}
+
+.komo-hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── RIGHT COLUMN LISTS ────────────────────────────────────────────────────── */
+.komo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.komo-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--komo-surface);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.1s ease;
+}
+
+.komo-list-row:hover {
+  border-color: var(--komo-accent);
+  transform: translateX(2px);
+}
+
+.komo-list-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.komo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.komo-list-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--komo-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.komo-list-meta {
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  color: var(--komo-muted);
+  flex-shrink: 0;
+}
+
+.komo-empty {
+  font-size: 12px;
+  color: var(--komo-muted);
+  padding: 6px 2px;
+}
+
+/* ── TASKS BLOCK CARD ──────────────────────────────────────────────────────── */
+.dashboard-layout .block-language-tasks {
+  background: var(--komo-card);
+  border: 1px solid var(--komo-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-top: 4px;
+}
+
+.komo-section-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--komo-muted);
+  margin: 14px 2px 6px;
+}
+
+.komo-footer-links {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--komo-border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--komo-muted);
+}
+
+/* ── RESPONSIVE BREAKPOINTS (TABLET & PIXEL MOBILE) ────────────────────────── */
+@media (max-width: 1100px) {
+  .komo-bento {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .komo-col-right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .komo-hubs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .komo-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 12px;
+  }
+  .komo-hero-right {
+    align-items: center;
+  }
+  .komo-greet-row,
+  .komo-stats-row {
+    justify-content: center;
+  }
+  .komo-quote-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .komo-bento {
+    grid-template-columns: 1fr;
+  }
+  .komo-col-right {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .komo-hubs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .komo-shelf-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,3 +1,9 @@
 {
-  "showRibbon": true
+  "showRibbon": true,
+  "theme": "obsidian",
+  "cssTheme": "AnuPpuccin",
+  "enabledCssSnippets": [
+    "launchpad-komorebi",
+    "media-shelves"
+  ]
 }

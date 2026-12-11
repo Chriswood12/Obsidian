@@ -1,0 +1,107 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": false,
+  "showAllFolderIcons": false,
+  "minimalFolderIcons": true,
+  "showMarkdownTabIcons": true,
+  "showTitleIcons": true,
+  "showTagPillIcons": false,
+  "showMenuActions": true,
+  "showSuggestionIcons": false,
+  "showQuickSwitcherIcons": true,
+  "showMoveFileIcons": true,
+  "showItemName": "desktop",
+  "useSearchKeywords": "on",
+  "maxSearchResults": 100,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "maxBackups": 2,
+  "dialogState": {
+    "iconMode": true,
+    "emojiMode": false,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "00 Inbox": {
+      "icon": "lucide-inbox",
+      "color": "orange"
+    },
+    "01 Projects": {
+      "icon": "lucide-rocket",
+      "color": "green"
+    },
+    "02 Areas": {
+      "icon": "lucide-compass",
+      "color": "cyan"
+    },
+    "03 Resources": {
+      "icon": "lucide-library",
+      "color": "purple"
+    },
+    "03 Resources/Books": {
+      "icon": "lucide-book-open",
+      "color": "yellow"
+    },
+    "03 Resources/Books.base": {
+      "icon": "lucide-library-big",
+      "color": "yellow"
+    },
+    "03 Resources/Bookshelf.md": {
+      "icon": "lucide-book-marked",
+      "color": "yellow"
+    },
+    "03 Resources/Cinema.md": {
+      "icon": "lucide-film",
+      "color": "pink"
+    },
+    "03 Resources/Covers": {
+      "icon": "lucide-image",
+      "color": "gray"
+    },
+    "03 Resources/Shows & Movies": {
+      "icon": "lucide-clapperboard",
+      "color": "pink"
+    },
+    "03 Resources/Shows & Movies.base": {
+      "icon": "lucide-popcorn",
+      "color": "pink"
+    },
+    "03 Resources/Stoic Quotes.md": {
+      "icon": "lucide-scroll-text",
+      "color": "yellow"
+    },
+    "04 Archive": {
+      "icon": "lucide-archive",
+      "color": "gray"
+    },
+    "Daily": {
+      "icon": "lucide-calendar-days",
+      "color": "blue"
+    },
+    "Home.md": {
+      "icon": "lucide-sparkles",
+      "color": "pink"
+    },
+    "Reviews": {
+      "icon": "lucide-wand-sparkles",
+      "color": "purple"
+    },
+    "Templates": {
+      "icon": "lucide-layout-template",
+      "color": "cyan"
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": []
+}
