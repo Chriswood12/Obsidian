@@ -1,11 +1,11 @@
 filters:
   and:
     - file.inFolder("03 Resources/Books")
-    - 'file.name != "README"'
+    - file.name != "README"
 formulas:
-  coverImage: 'if(cover, cover, image)'
-  stars: 'if(rating == 5, "★★★★★", if(rating == 4, "★★★★☆", if(rating == 3, "★★★☆☆", if(rating == 2, "★★☆☆☆", if(rating == 1, "★☆☆☆☆", if(personalRating, personalRating + "/10", "Unrated"))))))'
-  displayStatus: 'if(status, status, if(read, "finished", "to-read"))'
+  coverImage: if(cover, cover, image)
+  stars: if(rating == 5, "★★★★★", if(rating == 4, "★★★★☆", if(rating == 3, "★★★☆☆", if(rating == 2, "★★☆☆☆", if(rating == 1, "★☆☆☆☆", if(personalRating, personalRating + "/10", "Unrated"))))))
+  displayStatus: if(status, status, if(read, "finished", "to-read"))
 properties:
   note.author:
     displayName: Author
@@ -16,34 +16,34 @@ properties:
 views:
   - type: cards
     name: Hardcover Bookshelf
+    order:
+      - file.name
+      - author
+      - formula.displayStatus
+      - formula.stars
     image: formula.coverImage
     imageFit: cover
     imageAspectRatio: 1.5
     cardSize: 175
-    order:
-      - file.name
-      - note.author
-      - formula.displayStatus
-      - formula.stars
   - type: cards
     name: Currently Reading
     filters:
       and:
-        - 'status == "reading"'
+        - status == "reading"
+    order:
+      - file.name
+      - author
+      - formula.stars
     image: formula.coverImage
     imageFit: cover
     imageAspectRatio: 1.5
     cardSize: 175
-    order:
-      - file.name
-      - note.author
-      - formula.stars
   - type: table
     name: Reading Log
     order:
       - file.name
-      - note.author
+      - author
       - formula.displayStatus
       - formula.stars
-      - note.tags
-      - note.created
+      - tags
+      - created
