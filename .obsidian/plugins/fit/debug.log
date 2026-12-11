@@ -1,0 +1,767 @@
+﻿[2026-12-11T15:33:34.027Z] [Plugin] Starting plugin initialization
+[2026-12-11T15:33:34.028Z] .. 📦 [Cache] Loaded SHA caches from storage: {
+  "source": "plugin data.json",
+  "localShaCount": 0,
+  "remoteShaCount": 0,
+  "lastCommit": null
+}
+[2026-12-11T15:33:34.030Z] [Plugin] Plugin initialization completed successfully
+[2026-12-11T15:34:31.035Z] [Plugin] Manual sync requested
+[2026-12-11T15:34:31.045Z] 🚀 [SYNC START] Manual sync requested
+[2026-12-11T15:34:31.046Z] 🔄 [Sync] Checking local and remote changes (parallel)...
+[2026-12-11T15:34:31.046Z] .. 💾 [LocalVault] Scanning files...
+[2026-12-11T15:34:31.046Z] .. ☁️ [RemoteVault] Fetching from GitHub...
+[2026-12-11T15:34:31.061Z] ... 💾 [LocalVault] Scanned 16 files
+[2026-12-11T15:34:31.710Z] ... ⬇️ [RemoteVault] Fetching initial state from GitHub (391a990)...
+[2026-12-11T15:34:32.369Z] ... ☁️ [RemoteVault] Fetched 35 files
+[2026-12-11T15:34:32.369Z] [Fit] Remote changes detected: {
+  "ADDED": 35,
+  "MODIFIED": 0,
+  "REMOVED": 0,
+  "total": 35
+}
+[2026-12-11T15:34:32.369Z] .. ✅ [Sync] Change detection complete
+[2026-12-11T15:34:32.369Z] 🔄 [FitSync] Syncing changes (16 local, 35 remote): {
+  "local": {
+    "ADDED": [
+      "Reviews/README.md",
+      "Templates/Weekly Review.md",
+      "Templates/Resource.md",
+      "Templates/README.md",
+      "Templates/Project.md",
+      "Templates/Daily Note.md",
+      "SETUP.md",
+      "AGENTS.md",
+      "Home.md",
+      "Daily/README.md",
+      "Daily/2026-12-11.md",
+      "04 Archive/README.md",
+      "03 Resources/README.md",
+      "02 Areas/README.md",
+      "01 Projects/README.md",
+      "00 Inbox/README.md"
+    ]
+  },
+  "remote": {
+    "ADDED": [
+      ".gitignore",
+      ".obsidian/community-plugins.json",
+      ".obsidian/daily-notes.json",
+      ".obsidian/plugins/dataview/main.js",
+      ".obsidian/plugins/dataview/manifest.json",
+      ".obsidian/plugins/dataview/styles.css",
+      ".obsidian/plugins/obsidian-tasks-plugin/main.js",
+      ".obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+      ".obsidian/plugins/obsidian-tasks-plugin/styles.css",
+      ".obsidian/plugins/smart-connections/main.js",
+      ".obsidian/plugins/smart-connections/manifest.json",
+      ".obsidian/plugins/smart-connections/styles.css",
+      ".obsidian/plugins/templater-obsidian/data.json",
+      ".obsidian/plugins/templater-obsidian/main.js",
+      ".obsidian/plugins/templater-obsidian/manifest.json",
+      ".obsidian/plugins/templater-obsidian/styles.css",
+      ".obsidian/templates.json",
+      "00 Inbox/README.md",
+      "01 Projects/README.md",
+      "02 Areas/README.md",
+      "03 Resources/README.md",
+      "04 Archive/README.md",
+      "AGENTS.md",
+      "Daily/2026-12-11.md",
+      "Daily/README.md",
+      "Home.md",
+      "Inbox/.gitkeep",
+      "Reviews/.gitkeep",
+      "Reviews/README.md",
+      "SETUP.md",
+      "Templates/Daily Note.md",
+      "Templates/Project.md",
+      "Templates/README.md",
+      "Templates/Resource.md",
+      "Templates/Weekly Review.md"
+    ]
+  }
+}
+[2026-12-11T15:34:32.372Z] [FitSync] Conflict detection complete: {
+  "safeLocal": 0,
+  "safeRemote": 0,
+  "clashes": 35
+}
+[2026-12-11T15:34:34.005Z] .. ⬇️ [Pull] Applied remote changes to local: {
+  "filesWritten": 0,
+  "filesDeleted": 0,
+  "clashesWrittenToFit": 35
+}
+[2026-12-11T15:34:34.005Z] [FitSync] Updated local state with SHAs from written files: {
+  "filesProcessed": 19,
+  "totalFilesInState": 35
+}
+[2026-12-11T15:34:34.005Z] .. 📦 [Cache] Updating SHA cache after sync: {
+  "localChanges": 35,
+  "remoteChanges": 35,
+  "commitChanged": true,
+  "warnings": [
+    "Local SHA cache jumped from 0 to 35 files - possible recovery from empty cache or first sync"
+  ],
+  "localOpsApplied": 35,
+  "remoteOpsPushed": 0
+}
+[2026-12-11T15:34:34.008Z] .. 📦 [Cache] Loaded SHA caches from storage: {
+  "source": "plugin data.json",
+  "localShaCount": 19,
+  "remoteShaCount": 35,
+  "lastCommit": "391a9901d70b9b683e383a8b8fa93b1595f7e773"
+}
+[2026-12-11T15:34:34.008Z] [FitSync] Sync completed with conflicts: {
+  "conflictCount": 35,
+  "conflicts": [
+    {
+      "path": "Reviews/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Templates/Weekly Review.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Templates/Resource.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Templates/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Templates/Project.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Templates/Daily Note.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "SETUP.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "AGENTS.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Home.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Daily/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Daily/2026-12-11.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "04 Archive/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "03 Resources/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "02 Areas/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "01 Projects/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": "00 Inbox/README.md",
+      "local": "ADDED",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".gitignore",
+      "local": "untracked",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/community-plugins.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/daily-notes.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/main.js",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/manifest.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/styles.css",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/main.js",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/styles.css",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/main.js",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/manifest.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/styles.css",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/data.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/main.js",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/manifest.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/styles.css",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": ".obsidian/templates.json",
+      "local": "protected",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Inbox/.gitkeep",
+      "local": "untracked",
+      "remote": "ADDED"
+    },
+    {
+      "path": "Reviews/.gitkeep",
+      "local": "untracked",
+      "remote": "ADDED"
+    }
+  ]
+}
+[2026-12-11T15:34:34.008Z] [FitSync] 16 path(s) blocked by sync policy: {
+  "protectedPaths": [
+    ".obsidian/community-plugins.json",
+    ".obsidian/daily-notes.json",
+    ".obsidian/plugins/dataview/main.js",
+    ".obsidian/plugins/dataview/manifest.json",
+    ".obsidian/plugins/dataview/styles.css",
+    ".obsidian/plugins/obsidian-tasks-plugin/main.js",
+    ".obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+    ".obsidian/plugins/obsidian-tasks-plugin/styles.css",
+    ".obsidian/plugins/smart-connections/main.js",
+    ".obsidian/plugins/smart-connections/manifest.json",
+    ".obsidian/plugins/smart-connections/styles.css",
+    ".obsidian/plugins/templater-obsidian/data.json",
+    ".obsidian/plugins/templater-obsidian/main.js",
+    ".obsidian/plugins/templater-obsidian/manifest.json",
+    ".obsidian/plugins/templater-obsidian/styles.css",
+    ".obsidian/templates.json"
+  ]
+}
+[2026-12-11T15:34:34.008Z] ✅ [SYNC COMPLETE] Success with conflicts: {
+  "duration": "2.96s",
+  "totalOperations": 35,
+  "conflicts": 35,
+  "changes": [
+    {
+      "heading": "Local file updates:",
+      "changes": [
+        {
+          "path": "_fit/Reviews/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Templates/Weekly Review.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Templates/Resource.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Templates/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Templates/Project.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Templates/Daily Note.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/SETUP.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/AGENTS.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Home.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Daily/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Daily/2026-12-11.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/04 Archive/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/03 Resources/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/02 Areas/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/01 Projects/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/00 Inbox/README.md",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.gitignore",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/community-plugins.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/daily-notes.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/dataview/main.js",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/dataview/manifest.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/dataview/styles.css",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/obsidian-tasks-plugin/main.js",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/obsidian-tasks-plugin/styles.css",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/smart-connections/main.js",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/smart-connections/manifest.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/smart-connections/styles.css",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/templater-obsidian/data.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/templater-obsidian/main.js",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/templater-obsidian/manifest.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/plugins/templater-obsidian/styles.css",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/.obsidian/templates.json",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Inbox/.gitkeep",
+          "type": "ADDED"
+        },
+        {
+          "path": "_fit/Reviews/.gitkeep",
+          "type": "ADDED"
+        }
+      ]
+    },
+    {
+      "heading": "Remote file updates:",
+      "changes": []
+    }
+  ],
+  "unresolvedConflicts": [
+    {
+      "path": "Reviews/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Templates/Weekly Review.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Templates/Resource.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Templates/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Templates/Project.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Templates/Daily Note.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "SETUP.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "AGENTS.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Home.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Daily/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Daily/2026-12-11.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "04 Archive/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "03 Resources/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "02 Areas/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "01 Projects/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "00 Inbox/README.md",
+      "localState": "ADDED",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".gitignore",
+      "localState": "untracked",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/community-plugins.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/daily-notes.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/main.js",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/manifest.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/styles.css",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/main.js",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/manifest.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-tasks-plugin/styles.css",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/main.js",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/manifest.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/smart-connections/styles.css",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/data.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/main.js",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/manifest.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/styles.css",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": ".obsidian/templates.json",
+      "localState": "protected",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Inbox/.gitkeep",
+      "localState": "untracked",
+      "remoteOp": "ADDED"
+    },
+    {
+      "path": "Reviews/.gitkeep",
+      "localState": "untracked",
+      "remoteOp": "ADDED"
+    }
+  ]
+}
+[2026-12-11T15:34:42.176Z] [Plugin] Manual sync requested
+[2026-12-11T15:34:42.186Z] 🚀 [SYNC START] Manual sync requested
+[2026-12-11T15:34:42.187Z] 🔄 [Sync] Checking local and remote changes (parallel)...
+[2026-12-11T15:34:42.187Z] .. 💾 [LocalVault] Scanning files...
+[2026-12-11T15:34:42.187Z] .. ☁️ [RemoteVault] Fetching from GitHub...
+[2026-12-11T15:34:42.199Z] ... 💾 [LocalVault] Scanned 32 files
+[2026-12-11T15:34:42.915Z] ... ⬇️ [RemoteVault] Fetching initial state from GitHub (391a990)...
+[2026-12-11T15:34:43.635Z] ... ☁️ [RemoteVault] Fetched 35 files
+[2026-12-11T15:34:43.635Z] .. ✅ [Sync] Change detection complete
+[2026-12-11T15:34:43.636Z] [FitSync] Conflict detection complete: {
+  "safeLocal": 0,
+  "safeRemote": 0,
+  "clashes": 0
+}
+[2026-12-11T15:34:43.636Z] .. 📦 [Cache] Updating SHA cache after sync: {
+  "localChanges": 19,
+  "remoteChanges": 0,
+  "commitChanged": false,
+  "localOpsApplied": 0,
+  "remoteOpsPushed": 0
+}
+[2026-12-11T15:34:43.638Z] .. 📦 [Cache] Loaded SHA caches from storage: {
+  "source": "plugin data.json",
+  "localShaCount": 16,
+  "remoteShaCount": 35,
+  "lastCommit": "391a9901d70b9b683e383a8b8fa93b1595f7e773"
+}
+[2026-12-11T15:34:43.638Z] ✅ [SYNC COMPLETE] Success: {
+  "duration": "1.45s",
+  "totalOperations": 0,
+  "conflicts": 0
+}
+[2026-12-11T15:39:21.801Z] [Plugin] Auto sync requested
+[2026-12-11T15:39:21.810Z] 🚀 [SYNC START] Auto sync requested
+[2026-12-11T15:39:21.810Z] 🔄 [Sync] Checking local and remote changes (parallel)...
+[2026-12-11T15:39:21.810Z] .. 💾 [LocalVault] Scanning files...
+[2026-12-11T15:39:21.810Z] .. ☁️ [RemoteVault] Fetching from GitHub...
+[2026-12-11T15:39:21.829Z] ... 💾 [LocalVault] Scanned 32 files
+[2026-12-11T15:39:22.470Z] ... ⬇️ [RemoteVault] Fetching initial state from GitHub (391a990)...
+[2026-12-11T15:39:23.022Z] ... ☁️ [RemoteVault] Fetched 35 files
+[2026-12-11T15:39:23.022Z] .. ✅ [Sync] Change detection complete
+[2026-12-11T15:39:23.022Z] 🔄 [FitSync] Syncing changes (1 local, 0 remote): {
+  "local": {
+    "MODIFIED": [
+      "Daily/2026-12-11.md"
+    ]
+  }
+}
+[2026-12-11T15:39:23.023Z] [FitSync] Conflict detection complete: {
+  "safeLocal": 1,
+  "safeRemote": 0,
+  "clashes": 0
+}
+[2026-12-11T15:39:23.611Z] ... 📦 [RemoteVault] Using cached state (391a990)
+[2026-12-11T15:39:27.080Z] .. ⬆️ [Push] Pushed 1 changes to remote
+[2026-12-11T15:39:27.080Z] .. 📦 [Cache] Updating SHA cache after sync: {
+  "localChanges": 16,
+  "remoteChanges": 0,
+  "commitChanged": true,
+  "localOpsApplied": 0,
+  "remoteOpsPushed": 1
+}
+[2026-12-11T15:39:27.083Z] .. 📦 [Cache] Loaded SHA caches from storage: {
+  "source": "plugin data.json",
+  "localShaCount": 16,
+  "remoteShaCount": 35,
+  "lastCommit": "3988414f6cf4a3622bcfb95c34c5963341b4e777"
+}
+[2026-12-11T15:39:27.083Z] ✅ [SYNC COMPLETE] Success: {
+  "duration": "5.27s",
+  "totalOperations": 1,
+  "conflicts": 0,
+  "changes": [
+    {
+      "heading": "Local file updates:",
+      "changes": []
+    },
+    {
+      "heading": "Remote file updates:",
+      "changes": [
+        {
+          "path": "Daily/2026-12-11.md",
+          "type": "MODIFIED"
+        }
+      ]
+    }
+  ]
+}
+[2026-12-11T15:40:00.498Z] [Plugin] Manual sync requested
+[2026-12-11T15:40:00.505Z] 🚀 [SYNC START] Manual sync requested
+[2026-12-11T15:40:00.505Z] 🔄 [Sync] Checking local and remote changes (parallel)...
+[2026-12-11T15:40:00.505Z] .. 💾 [LocalVault] Scanning files...
+[2026-12-11T15:40:00.505Z] .. ☁️ [RemoteVault] Fetching from GitHub...
+[2026-12-11T15:40:00.519Z] ... 💾 [LocalVault] Scanned 32 files
+[2026-12-11T15:40:01.482Z] ... ⬇️ [RemoteVault] Fetching initial state from GitHub (3988414)...
+[2026-12-11T15:40:02.307Z] ... ☁️ [RemoteVault] Fetched 35 files
+[2026-12-11T15:40:02.307Z] .. ✅ [Sync] Change detection complete
+[2026-12-11T15:40:02.307Z] [FitSync] Conflict detection complete: {
+  "safeLocal": 0,
+  "safeRemote": 0,
+  "clashes": 0
+}
+[2026-12-11T15:40:02.308Z] .. 📦 [Cache] Updating SHA cache after sync: {
+  "localChanges": 16,
+  "remoteChanges": 0,
+  "commitChanged": false,
+  "localOpsApplied": 0,
+  "remoteOpsPushed": 0
+}
+[2026-12-11T15:40:02.313Z] .. 📦 [Cache] Loaded SHA caches from storage: {
+  "source": "plugin data.json",
+  "localShaCount": 16,
+  "remoteShaCount": 35,
+  "lastCommit": "3988414f6cf4a3622bcfb95c34c5963341b4e777"
+}
+[2026-12-11T15:40:02.313Z] ✅ [SYNC COMPLETE] Success: {
+  "duration": "1.81s",
+  "totalOperations": 0,
+  "conflicts": 0
+}

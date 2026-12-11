@@ -2,5 +2,7 @@
   "dataview",
   "templater-obsidian",
   "obsidian-tasks-plugin",
-  "smart-connections"
+  "smart-connections",
+  "fit",
+  "obsidian-git"
 ]

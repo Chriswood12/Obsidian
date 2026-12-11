@@ -13,3 +13,9 @@
 # OS metadata files
 .DS_Store
 Thumbs.db
+
+
+
+
+# Ignore Smart Environment folder
+.smart-env
