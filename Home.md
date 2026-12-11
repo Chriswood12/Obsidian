@@ -947,13 +947,27 @@ if (logItems.length === 0) {
 }
 ```
 
-<div class="komo-section-heading">Open Tasks Across Your Vault</div>
+<div class="komo-section-heading">Upcoming &amp; Due Tasks</div>
 
 ```tasks
 not done
+has due date
 path does not include Templates
-limit 12
-short mode
+path does not include 04 Archive
+sort by due
+limit 20
+```
+
+<div class="komo-section-heading">Other Open Tasks Across Your Vault</div>
+
+```tasks
+not done
+no due date
+path does not include Templates
+path does not include 04 Archive
+group by filename
+hide backlink
+limit 15
 ```
 
 <div class="komo-footer-links">
