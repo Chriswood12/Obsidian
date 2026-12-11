@@ -57,4 +57,22 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Archived directly upon completion per your explicit approval inside the note (alongside [[Done with voice implementation]]).
 
 ---
+
+## [[00 Inbox/Untitled|Untitled]] *(Check 18:29 CET)*
+
+- **Summary:** Quick mobile capture (`"Husk at købe skrive et kort til Annes fødselsdag"`) reminding you to buy and write a birthday card for Anne's birthday (Thursday `2026-12-17`, per [[2026-12-11 Weekly Review]]). Original note left untouched in [[00 Inbox/README|00 Inbox]] per [[AGENTS|Agent Rules]].
+- **Extracted Action Items:**
+  - [ ] Køb og skriv et kort til Annes fødselsdag (from [[00 Inbox/Untitled|Untitled]])  [due:: 2026-12-17]
+- **Suggested `[[wikilinks]]`:**
+  - [[00 Inbox/Untitled|Untitled]]
+  - [[2026-12-11 Weekly Review]]
+  - [[Daily/2026-12-11|2026-12-11]]
+  - [[00 Inbox/README|00 Inbox]]
+  - [[04 Archive/README|04 Archive]]
+- **Recommended PARA Placement:**
+  - **`Reviews` / `Daily` (Action Item)** — Simple time-bound errand rather than a standalone project or long-term resource; the task is tracked above with `[due:: 2026-12-17]` and complements the birthday prep item in [[2026-12-11 Weekly Review]].
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Suggested destination for [[00 Inbox/Untitled|Untitled]] once you are satisfied the task above is captured (or reply to rename it to `Annes fødselsdag kort` instead; requires your explicit approval):
+    - [ ] Archive [[00 Inbox/Untitled|Untitled]] to [[04 Archive/README|04 Archive]]
+
+---
 Back to [[Home]] · [[Reviews/README|Reviews]]
