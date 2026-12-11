@@ -127,4 +127,71 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Books update|Books update]] once you confirm the books/statuses and approve archiving.
 
 ---
+
+## [[00 Inbox/Untitled 1|Untitled 1]] *(Check 20:00 CET)*
+
+- **Summary:** Mobile photo capture from Pixel ([[00 Inbox/Untitled 1|Untitled 1]] embedding [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|handwritten note photo]]) containing handwritten Danish `Teknologi` notes titled *"Teknologi Rettelser / Afvigelser"* (drawings, bill of materials, operations sheet, and weekend assignment completion). Original note and photo left untouched in [[00 Inbox/README|00 Inbox]] per [[AGENTS|Agent Rules]].
+- **Transcribed Text:**
+  - *Teknologi Rettelser / Afvigelser*
+  - Domino i sokkel på tegninger
+  - Lav opgave færdig i weekend
+  - Ret kantliste materialeseddel
+  - Husk egalisering operationskort
+  - Formatering plan før
+  - operationskort kantliste
+- **Extracted Action Items:**
+  - [ ] Lav `Teknologi`-opgave færdig i weekenden (from [[00 Inbox/Untitled 1|Untitled 1]])  [due:: 2026-12-13]
+  - [ ] Ret Domino i sokkel på tegninger ([[Studie - Teknologi]])
+  - [ ] Ret kantliste i materialeseddel ([[Studie - Teknologi]])
+  - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])
+  - [ ] Approve filing/renaming [[00 Inbox/Untitled 1|Untitled 1]] (and photo [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]]) to [[03 Resources/README|03 Resources]] or archiving to [[04 Archive/README|04 Archive]]
+- **Suggested `[[wikilinks]]`:**
+  - [[00 Inbox/Untitled 1|Untitled 1]]
+  - [[Studie - Teknologi]]
+  - [[Daily/2026-12-11|2026-12-11]]
+  - [[03 Resources/README|03 Resources]]
+  - [[04 Archive/README|04 Archive]]
+- **Recommended PARA Placement:**
+  - **`02 Areas` / `03 Resources`** ([[Studie - Teknologi]] / [[03 Resources/README|03 Resources]]) — Keep the transcribed checklist and photo under a named resource note such as `03 Resources/Teknologi Rettelser og Afvigelser.md` linked from [[Studie - Teknologi]], or archive [[00 Inbox/Untitled 1|Untitled 1]] to [[04 Archive/README|04 Archive]] once the weekend corrections are completed (requires your explicit approval).
+
+---
+
+## [[00 Inbox/implement|implement]] *(Check 20:00 CET)*
+
+- **Summary:** Direct `@agent try implementation of this:` request in [[00 Inbox/README|00 Inbox]] asking to implement two automations from [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]: **Gmail Action & Deadline Triage** and **Weekly Review Auto-Carryover** into Monday's [[Daily/README|Daily]] note. Original inbox note left untouched per [[AGENTS|Agent Rules]]. *(Note: the earlier entry above labeled `implement` at 18:29 CET originally referenced the already-archived birthday-card note [[04 Archive/Untitled|Untitled]] before an Obsidian link rename; this new `@agent` note was NOT archived.)*
+- **Implementation Status & Test Results:**
+  - **Scheduled trigger update requires interactive approval:** Autonomous hourly checks are not permitted to modify scheduled trigger definitions (`update_trigger` requires interactive user confirmation), so the **Morning Second Brain Briefing** schedule could not be updated automatically from this background run.
+  - **Live Gmail Action & Deadline Triage dry-run (`2026-12-11`):** Scanned recent unread/starred non-promotional inbox emails (`in:inbox -from:me`, `is:starred`, plus `msn26gr2` and `ProTreatment`) in read-only mode:
+    - *DCC Energi A/S* (`Faktura F136920`, 248,23 kr.): paid automatically via Betalingsservice on `2027-01-01` (no manual action required).
+    - *New Things Lab B.V.* (`#NTL34415`): shipping address update to `Skanderborgvej 86, 2.4, 8000 Aarhus C` confirmed (no action required).
+    - No `msn26gr2` or `ProTreatment` emails in the last 14 days.
+  - **Next step to activate both automations:** Confirm in an interactive chat to add **Gmail Action & Deadline Triage** and **Monday Weekly Review Auto-Carryover** to your **Morning Second Brain Briefing** scheduled prompt (and optionally update the **Hourly vault check** git filter so non-hourly `Antigravity` commits like the Sunday Health Data sync do not mask human edits).
+- **Extracted Action Items:**
+  - [ ] Confirm in interactive chat to update **Morning Second Brain Briefing** with Gmail triage + Monday Weekly Review carryover (from [[00 Inbox/implement|implement]])
+  - [ ] Approve archiving [[00 Inbox/implement|implement]] to [[04 Archive/README|04 Archive]]
+- **Suggested `[[wikilinks]]`:**
+  - [[00 Inbox/implement|implement]]
+  - [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]
+  - [[Improve Second Brain]]
+  - [[2026-12-11 Weekly Review]]
+  - [[04 Archive/README|04 Archive]]
+- **Recommended PARA Placement:**
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to archive once you apply the Morning Briefing trigger update in an interactive chat (requires your explicit approval).
+
+---
+
+## Hourly Vault Check *(20:00 CET)*
+
+- **Executed Moves (Explicitly Approved):**
+  - Moved [[04 Archive/Not randers|Not randers]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] per your checked approval above.
+  - Moved [[04 Archive/Books update|Books update]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] per your checked approval above.
+- **Triaged New Inbox Notes:**
+  - [[00 Inbox/Untitled 1|Untitled 1]] (Pixel handwritten `Teknologi Rettelser / Afvigelser` photo) and [[00 Inbox/implement|implement]] (`@agent try implementation of this:`) — both summarized above with original files untouched.
+- **Inspected (No Automated Edits Needed):**
+  - Reading status updates (`read` / `finished`) across [[03 Resources/Bookshelf|Bookshelf]] book notes.
+  - Pixel mobile launchpad CSS auto-loading and Aarhus weather updates in [[Home]], [[03 Resources/Bookshelf|Bookshelf]], and [[03 Resources/Cinema|Cinema]].
+  - Checked-off scoping task in [[2026-12-11 Weekly Review]].
+  - Updates in [[Improve Second Brain]]: your `19:20` edit added `remember to research using notebooklm...` and `health connect - under implementation` (subsequently implemented in [[03 Resources/Health Metrics Log|Health Metrics Log]] and [[Health & Physio]]) and cleared the `## Notes` / `## Related` links added at `19:03` (`[[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]`, `[[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]]`). Both resource notes remain intact in [[03 Resources/README|03 Resources]]; reply if you want them re-linked or the completed checkboxes checked off.
+
+---
 Back to [[Home]] · [[Reviews/README|Reviews]]
