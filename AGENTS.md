@@ -28,7 +28,7 @@ This repository is an Obsidian vault managed as an automated second brain. All A
 
 ## Task Formatting & Plain-English Due Dates
 
-All automated workflows MUST read `AGENTS.md` on every run and follow these rules when converting plain-English tasks or dates written in notes:
+All automated workflows (Hourly Vault Check, Morning Briefing, and Weekly Review) MUST read `AGENTS.md` on every run, actively scan inspected or recent notes for plain-English tasks, dates, and recurrences, and treat applying the non-destructive conversion rules below as pre-approved actionable follow-through (not plain journaling):
 
 1. **Structured Task Syntax (Obsidian Tasks — Dataview Format)**
    - Use Dataview inline fields on `- [ ]` tasks (two spaces before each bracketed field, matching Obsidian Tasks' Dataview format and Dataview queries):
