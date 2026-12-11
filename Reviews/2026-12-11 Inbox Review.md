@@ -14,8 +14,8 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 
 - **Summary:** A test capture verifying the mobile capture and Git sync setup, combined with an initial goal to figure out how to capture and use voice notes in the vault.
 - **Extracted Action Items:**
-  - [ ] Research and test a voice-note capture workflow (e.g., Pixel voice recording / transcription landing in [[00 Inbox/README|00 Inbox]])
-  - [ ] Confirm end-to-end vault sync and triage flow, then archive [[First test entry|First test entry]] once approved
+  - [x] Research and test a voice-note capture workflow (e.g., Pixel voice recording / transcription landing in [[00 Inbox/README|00 Inbox]])  [completion:: 2026-12-11]
+  - [x] Confirm end-to-end vault sync and triage flow, then archive [[First test entry|First test entry]] once approved  [completion:: 2026-12-11]
 - **Suggested `[[wikilinks]]`:**
   - [[First test entry|First test entry]]
   - [[Voice Notes Workflow]] *(proposed project note)*
