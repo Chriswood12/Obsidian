@@ -88,7 +88,7 @@ status: draft
 
 - [ ] Enjoy Saturday's `Genbrugs dag pica pica date` (`2026-12-12`) and close out carry-forward item `Tillad timere` from [[Daily/2026-12-11|2026-12-11]]
 - [ ] Finalize gift, card, and celebration plans for Anne's birthday (`Thu 2026-12-17`)
-- [ ] Scope [[Improve Second Brain]]: define Goal / Definition of Done, add 2–3 concrete next actions, and fix project template date/title expansion
+- [x] Scope [[Improve Second Brain]]: define Goal / Definition of Done, add 2–3 concrete next actions, and fix project template date/title expansion  [completion:: 2026-12-11]
 - [ ] Attend physio with Louise Krog at ProTreatment Aarhus N (`Mon 2026-12-14 15:30`) and log any follow-up exercises
 - [ ] Keep a lightweight daily note habit in [[Daily/README|Daily]] during Uge 51 and decide on the inbox & housekeeping proposals below
 

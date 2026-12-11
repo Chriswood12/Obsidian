@@ -27,7 +27,7 @@ status: draft
   - `@agent project` — scaffold a new project in [[01 Projects/README|01 Projects]] from [[Templates/Project|Project]]
   - `@agent resource: <topic>` — draft a structured note in [[03 Resources/README|03 Resources]] from [[Templates/Resource|Resource]]
   - `@agent summarize` — summarize a messy note into [[Reviews/README|Reviews]]
-- **Gmail Action & Deadline Triage:** During Morning Briefing or Hourly Check, scan starred/unread important emails (e.g., `msn26gr2` school notices, ProTreatment physio confirmations, receipts with deadlines) and propose extracted `- [ ] ...  [due:: YYYY-MM-DD]` tasks in [[Reviews/README|Reviews]].
+- **Gmail Action & Deadline Triage:** During Morning Briefing or Hourly Check, scan  starred/unread important emails (e.g., `msn26gr2` school notices, ProTreatment physio confirmations, receipts with deadlines) and propose extracted `- [ ] ...  [due:: YYYY-MM-DD]` tasks in [[Reviews/README|Reviews]].
 - **Weekly Review Auto-Carryover:** Automatically roll unresolved `## Priorities for Next Week` or stalled [[01 Projects/README|01 Projects]] items into Monday's [[Daily/README|Daily]] note so nothing slips between weeks.
 
 ### 2. Mobile Capture & Voice Shortcuts (Pixel)
