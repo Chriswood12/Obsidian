@@ -3,6 +3,7 @@ tags:
   - project
 created: 2026-12-11
 status: active
+aliases:
 ---
 
 # Voice Notes Workflow
@@ -12,11 +13,12 @@ status: active
 Implementing transcribed voice notes 
 ## Next Actions
 
-- [ ] check pixel voice notes transcription and which folder it saves to 
+- [x] check pixel voice notes transcription and which folder it saves to 
 
 ## Notes
 
-- 
+-  figures that in keyboard transcription was just as good as recorder app 
+- seems mostly done
 
 ## Related
 
