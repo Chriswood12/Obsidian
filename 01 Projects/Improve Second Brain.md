@@ -17,7 +17,7 @@ What does "finished" look like for this project?
 - [x] improve automation somehow @agent suggest ideas  [completion:: 2026-12-11]
 - [ ] @agent reasearch ui improvements for obsidian
 - [ ] remember to research using notebooklm resources for optimizing obsidian and importing them into rescourses
-- [ ] health connect - under implementation
+- [x] health connect - under implementation  [completion:: 2026-12-11]
 
 ## Notes
 
@@ -25,7 +25,7 @@ What does "finished" look like for this project?
 
 ## Related
 
-- Area: [[Second Brain & Systems]]
+- Area: [[Second  & Systems]]
 - Resources: 
 
 ---

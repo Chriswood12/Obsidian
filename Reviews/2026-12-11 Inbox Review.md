@@ -38,7 +38,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [x] Clean up `created: 2026-12-11` and `# Improve Second Brain` on [[Improve Second Brain]], and set `status: archived` on [[Voice Notes Workflow]]
   - [x] Remove duplicate `_fit/` backup folder and add `_fit/` to `.gitignore`
   - [x] Delete empty legacy `Inbox/` folder
-  - [x] Create starter Area notes in [[02 Areas/README|02 Areas]]: [[Studie - Teknologi]], [[Health & Physio]], and [[Second Brain & Systems]] (linked to [[Improve Second Brain]])
+  - [x] Create starter Area notes in [[02 Areas/README|02 Areas]]: [[Studie - Teknologi]], [[Health & Physio]], and [[Second  & Systems]] (linked to [[Improve Second Brain]])
   - [x] Archive [[approve weekly review actions]] to [[04 Archive/README|04 Archive]] upon completion
   - [x] Verify remaining manual on-device setup steps in [[SETUP|Vault Setup]] on Mac and Pixel (Community Plugins toggle and optional `00 Inbox` default capture folder)  [completion:: 2026-12-11]
 - **Suggested `[[wikilinks]]`:**
@@ -49,7 +49,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [[Voice Notes Workflow]]
   - [[Studie - Teknologi]]
   - [[Health & Physio]]
-  - [[Second Brain & Systems]]
+  - [[Second  & Systems]]
   - [[02 Areas/README|02 Areas]]
   - [[04 Archive/README|04 Archive]]
   - [[SETUP|Vault Setup]]
