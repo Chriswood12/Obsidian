@@ -46,7 +46,7 @@ status: draft
 ## Related Notes
 
 - [[Improve Second Brain]]
-- [[Second  & Systems]]
+- [[Second Brain & Systems]]
 - [[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]]
 - [[AGENTS|Agent Rules]]
 - [[Home]]

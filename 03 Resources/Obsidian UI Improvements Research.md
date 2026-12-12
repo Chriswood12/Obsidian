@@ -51,7 +51,7 @@ status: draft
 ## Related Notes
 
 - [[Improve Second Brain]]
-- [[Second  & Systems]]
+- [[Second Brain & Systems]]
 - [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]
 - [[Home]]
 - [[03 Resources/Bookshelf|Bookshelf]]

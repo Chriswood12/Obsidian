@@ -25,7 +25,7 @@ What does "finished" look like for this project?
 
 ## Related
 
-- Area: [[Second  & Systems]]
+- Area: [[Second Brain & Systems]]
 - Resources: 
 
 ---

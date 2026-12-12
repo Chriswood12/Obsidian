@@ -16,6 +16,7 @@ Ongoing coursework, classes, and study routines for `msn26gr2` (`Teknologi`, Lok
 
 ## Related
 
+- Projects: [[Søg læreplads]]
 - Reviews: [[2026-12-11 Weekly Review]]
 - Daily: [[Daily/2026-12-11|2026-12-11]]
 
