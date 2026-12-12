@@ -8,7 +8,7 @@ Your Obsidian Second Brain foundation and **Komorebi Stoic Launchpad** are ready
 
 | Folder / File                          | Purpose                                                                                             |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [[Home]]                               | Komorebi Stoic Launchpad: clock, Randers weather, Stoic quote, Pomodoro, hubs, covers, and heatmap |
+| [[Home]]                               | Komorebi Stoic Launchpad: clock, Aarhus weather, Stoic quote, Pomodoro, hubs, covers, and heatmap |
 | [[00 Inbox/README\|00 Inbox/]]         | Quick capture landing zone (especially on mobile)                                                   |
 | [[01 Projects/README\|01 Projects/]]   | Active efforts with a clear finish line (`status: active`)                                          |
 | [[02 Areas/README\|02 Areas/]]         | Ongoing responsibilities, habits, and routines                                                      |
