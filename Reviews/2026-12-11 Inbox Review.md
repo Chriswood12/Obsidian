@@ -167,8 +167,8 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
     - No `msn26gr2` or `ProTreatment` emails in the last 14 days.
   - **Next step to activate both automations:** Confirm in an interactive chat to add **Gmail Action & Deadline Triage** and **Monday Weekly Review Auto-Carryover** to your **Morning Second Brain Briefing** scheduled prompt (and optionally update the **Hourly vault check** git filter so non-hourly `Antigravity` commits like the Sunday Health Data sync do not mask human edits).
 - **Extracted Action Items:**
-  - [ ] Confirm in interactive chat to update **Morning Second Brain Briefing** with Gmail triage + Monday Weekly Review carryover (from [[00 Inbox/implement|implement]])
-  - [ ] Approve archiving [[00 Inbox/implement|implement]] to [[04 Archive/README|04 Archive]]
+  - [x] Confirm in interactive chat to update **Morning Second Brain Briefing** with Gmail triage + Monday Weekly Review carryover (from [[00 Inbox/implement|implement]])  [completion:: 2026-12-12]
+  - [x] Approve archiving [[00 Inbox/implement|implement]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/implement|implement]]
   - [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]
