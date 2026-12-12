@@ -144,7 +144,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [ ] Ret Domino i sokkel på tegninger ([[Studie - Teknologi]])
   - [ ] Ret kantliste i materialeseddel ([[Studie - Teknologi]])
   - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])
-  - [ ] Approve filing/renaming [[00 Inbox/Untitled 1|Untitled 1]] (and photo [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]]) to [[03 Resources/README|03 Resources]] or archiving to [[04 Archive/README|04 Archive]]
+  - [x] Approve filing/renaming [[00 Inbox/Untitled 1|Untitled 1]] (and photo [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]]) to [[03 Resources/README|03 Resources]] or archiving to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Untitled 1|Untitled 1]]
   - [[Studie - Teknologi]]

@@ -51,9 +51,9 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
 
 *Per [[AGENTS|Agent Rules]], none of the renames, moves, or new files below were executed automatically. Check `- [x]` on any item you want applied on the next check:*
 
-- [ ] Create project note `01 Projects/Søg læreplads.md` from [[Templates/Project|Project]] linked to [[Studie - Teknologi]] with the five apprenticeship targets from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]]
-- [ ] Archive [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]] and [[00 Inbox/Screenshot_20261211-194044.png|Screenshot_20261211-194044.png]] to [[04 Archive/README|04 Archive]]
-- [ ] Rename [[02 Areas/Second  & Systems|Second  & Systems]] back to `02 Areas/Second Brain & Systems.md` and restore `[[Second Brain & Systems]]` wikilinks (Pixel edit in commit `f1c2789` appears to have accidentally removed `Brain`, leaving two spaces while the note heading remains `# Second Brain & Systems`)
+- [x] Create project note `01 Projects/Søg læreplads.md` from [[Templates/Project|Project]] linked to [[Studie - Teknologi]] with the five apprenticeship targets from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]]  [completion:: 2026-12-12]
+- [x] Archive [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]] and [[00 Inbox/Screenshot_20261211-194044.png|Screenshot_20261211-194044.png]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
+- [x] Rename [[02 Areas/Second  & Systems|Second  & Systems]] back to `02 Areas/Second Brain & Systems.md` and restore `[[Second Brain & Systems]]` wikilinks (Pixel edit in commit `f1c2789` appears to have accidentally removed `Brain`, leaving two spaces while the note heading remains `# Second Brain & Systems`)  [completion:: 2026-12-12]
 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
