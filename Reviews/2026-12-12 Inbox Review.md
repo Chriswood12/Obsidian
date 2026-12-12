@@ -35,7 +35,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
 - **Recommended PARA Placement:**
   - **`01 Projects`** ([[01 Projects/README|01 Projects]]) — Best fit for a dedicated `[[Søg læreplads]]` project built from [[Templates/Project|Project]] and linked to [[Studie - Teknologi]] so you can track applications, contacts, and interview follow-ups across all five companies.
   - **`02 Areas`** ([[Studie - Teknologi]]) — Parent study area covering your `msn26gr2` coursework and apprenticeship preparation.
-  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]] and [[00 Inbox/Screenshot_20261211-194044.png|Screenshot_20261211-194044.png]] once moved into a project note or completed (requires your explicit approval).
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]] and [[00 Inbox/Screenshot_20261211-194044.png|Screenshot_20261211-194044.png]] once moved into a project note or completed (requires your explicit approval). @agent approve 
 
 ---
 
@@ -69,7 +69,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
   - [[Reviews/2026-12-11 Weekly Review|2026-12-11 Weekly Review]]: Checked off Saturday's `Genbrugs dag pica pica date` priority and reopened `Scope [[Improve Second Brain]]`.
 - **Needs Clarification (`[[00 Inbox/Untitled 1|Untitled 1]]` — Left Untouched in [[00 Inbox/README|00 Inbox]]):**
   - You checked off `Approve filing/renaming Untitled 1 (and photo) to 03 Resources or archiving to 04 Archive` in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]]. Because that item offered two different destinations (`03 Resources` vs. `04 Archive`) and the four `Teknologi` action items (`[due:: 2026-12-13]`) are still open, neither move was executed automatically. Check **one** exact option below for the next run:
-    - [ ] Option A — Create `03 Resources/Teknologi Rettelser og Afvigelser.md` from [[Templates/Resource|Resource]] with the transcribed checklist + photo moved to `03 Resources/JPEG_20261211_192648_7175377949987302685.jpg` (linked from [[Studie - Teknologi]]), and archive [[00 Inbox/Untitled 1|Untitled 1]] to [[04 Archive/README|04 Archive]]
+    - [x] Option A — Create `03 Resources/Teknologi Rettelser og Afvigelser.md` from [[Templates/Resource|Resource]] with the transcribed checklist + photo moved to `03 Resources/JPEG_20261211_192648_7175377949987302685.jpg` (linked from [[Studie - Teknologi]]), and archive [[00 Inbox/Untitled 1|Untitled 1]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
     - [ ] Option B — Archive [[00 Inbox/Untitled 1|Untitled 1]] and [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]] directly to [[04 Archive/README|04 Archive]] without creating a resource note
 
 ---

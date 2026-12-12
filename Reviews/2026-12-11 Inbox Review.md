@@ -97,7 +97,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [[SETUP|Vault Setup]]
   - [[04 Archive/README|04 Archive]]
 - **Recommended PARA Placement:**
-  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to archive once you confirm the Aarhus weather pill on [[Home]] (requires your explicit approval; optionally also let me know if you want the "Randers weather" mention in [[SETUP|Vault Setup]] updated to Aarhus).
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to archive once you confirm the Aarhus weather pill on [[Home]] (requires your explicit approval; optionally also let me know if you want the "Randers weather" mention in [[SETUP|Vault Setup]] updated to Aarhus). @agent approve
 
 ---
 
@@ -124,7 +124,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - [[04 Archive/README|04 Archive]]
 - **Recommended PARA Placement:**
   - **`03 Resources/Books/`** ([[03 Resources/Bookshelf|Bookshelf]]) — All 10 book notes and covers added non-destructively (with *Rhythm of War* marked `reading` so it appears in **Currently Reading** and on [[Home]]).
-  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Books update|Books update]] once you confirm the books/statuses and approve archiving.
+  - **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Destination for [[00 Inbox/Books update|Books update]] once you confirm the books/statuses and approve archiving. @agent approve
 
 ---
 
@@ -193,5 +193,6 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - Checked-off scoping task in [[2026-12-11 Weekly Review]].
   - Updates in [[Improve Second Brain]]: your `19:20` edit added `remember to research using notebooklm...` and `health connect - under implementation` (subsequently implemented in [[03 Resources/Health Metrics Log|Health Metrics Log]] and [[Health & Physio]]) and cleared the `## Notes` / `## Related` links added at `19:03` (`[[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]`, `[[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]]`). Both resource notes remain intact in [[03 Resources/README|03 Resources]]; reply if you want them re-linked or the completed checkboxes checked off.
 
+@agent approve all suggested actions 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
