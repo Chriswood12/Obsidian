@@ -85,23 +85,21 @@ Back to [[Home]] · [[Reviews/README|Reviews]]
 
 4 files (3 notes + 1 screenshot) are currently in [[00 Inbox/README|00 Inbox]] (all left untouched per [[AGENTS|Agent Rules]]):
 
-- **[[00 Inbox/cleanup|cleanup]]** *(NEW — arrived `2026-12-13 18:39 CET`, not yet summarized in [[Reviews/README|Reviews]]):*
+- **[[00 Inbox/cleanup|cleanup]]** *(arrived `2026-12-13 18:39 CET`; triaged at `19:00 CET` in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]], awaiting approval):*
   - **Summary:** Direct `@agent` capture requesting `@agent archive done tasks` alongside checking off the last two tasks in [[Improve Second Brain]], plus two new workstreams:
     - `vault comprehensibility update work in progress.`
     - `introducing more rescourses into agent and obsidian from notebooklm`
-  - **Extracted Action Items:**
-    - [ ] Define next actions for vault comprehensibility update and NotebookLM resource imports (from [[00 Inbox/cleanup|cleanup]])
-  - **Suggested `[[wikilinks]]`:** [[00 Inbox/cleanup|cleanup]], [[Improve Second Brain]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]], [[04 Archive/README|04 Archive]]
-  - **Recommended PARA Placement:** **`01 Projects` / `02 Areas`** — Either spin up a follow-on project note (e.g., `Vault Comprehensibility & NotebookLM`) from [[Templates/Project|Project]] or add these two items to [[Improve Second Brain]], then archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]] once approved below.
-- **[[00 Inbox/repository idea|repository idea]]** *(NEW — arrived `2026-12-13 18:49 CET`, not yet summarized in [[Reviews/README|Reviews]]):*
+  - **Extracted Action Items:** Tracked in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] (`Vault comprehensibility update — work in progress` and `Introduce more resources into agent and Obsidian from NotebookLM`, not duplicated as extra checkboxes here).
+  - **Suggested `[[wikilinks]]`:** [[00 Inbox/cleanup|cleanup]], [[Improve Second Brain]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]], [[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]], [[04 Archive/README|04 Archive]]
+  - **Recommended PARA Placement:** **`01 Projects`** (either continue in [[Improve Second Brain]] or spin up `01 Projects/Improve Second Brain — Phase 2.md` from [[Templates/Project|Project]]) and **`04 Archive`** ([[04 Archive/README|04 Archive]]) for [[00 Inbox/cleanup|cleanup]] once approved.
+- **[[00 Inbox/repository idea|repository idea]]** *(arrived `2026-12-13 18:49 CET`; triaged at `19:00 CET` in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]], awaiting approval):*
   - **Summary:** Idea for hosting a **Fujifilm developed photos website/gallery** using your **1 TB Google storage** instead of GitHub (due to GitHub's ~2 GB repo ceiling), with an effortless upload flow—ideally directly from Obsidian so you keep using it consistently.
-  - **Extracted Action Items:**
-    - [ ] Decide whether to promote [[00 Inbox/repository idea|repository idea]] into a draft project note or resource architecture note
-  - **Suggested `[[wikilinks]]`:** [[00 Inbox/repository idea|repository idea]], [[01 Projects/README|01 Projects]], [[03 Resources/README|03 Resources]], [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[04 Archive/README|04 Archive]]
-  - **Recommended PARA Placement:** **`01 Projects`** (future project note via [[Templates/Project|Project]] when ready to build) or **`03 Resources`** (architecture note via [[Templates/Resource|Resource]]), then archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]] once approved.
-- **[[00 Inbox/Tiramisy|Tiramisy]] + [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]]** *(triaged earlier at `11:00 CET` in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]]; awaiting archive approval):*
-  - **Update:** The **Pager launcher Morning Briefing** idea is now implemented via GitHub Actions + ntfy (`.github/workflows/morning-briefing-ntfy.yml`, `.scripts/send_morning_briefing_ntfy.py`) and checked off in [[Improve Second Brain]]. The tiramisu prep task (`Lav tiramisu onsdag aften inden Annes fødselsdag  [due:: 2026-12-16]`) remains open in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]], and birthday card prep (`[due:: 2026-12-17]`) remains open in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]].
-  - **Recommended PARA Placement:** **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to move both files once approved below.
+  - **Extracted Action Items:** Tracked in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] (`Design a low-friction Fujifilm photo website & Google storage upload workflow...` and `03 Resources` vs `01 Projects` placement decision).
+  - **Suggested `[[wikilinks]]`:** [[00 Inbox/repository idea|repository idea]], [[03 Resources/README|03 Resources]], [[01 Projects/README|01 Projects]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[03 Resources/Health Metrics Log|Health Metrics Log]], [[03 Resources/Cinema|Cinema]], [[04 Archive/README|04 Archive]]
+  - **Recommended PARA Placement:** **`03 Resources`** (`03 Resources/Fujifilm Photo Website Idea.md` from [[Templates/Resource|Resource]] while exploratory—keeping full-res photos in Drive like [[03 Resources/Health Metrics Log|Health Metrics Log]] keeps Fit sync fast) or **`01 Projects`** via [[Templates/Project|Project]], plus **`04 Archive`** for [[00 Inbox/repository idea|repository idea]] once filed.
+- **[[00 Inbox/Tiramisy|Tiramisy]] + [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]]** *(triaged at `11:00 CET` in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]]; awaiting archive approval):*
+  - **Update:** The **Pager launcher Morning Briefing** idea is now live via GitHub Actions + `ntfy` (`.github/workflows/morning-briefing-ntfy.yml`, `.scripts/send_morning_briefing_ntfy.py`) and checked off in [[Improve Second Brain]]. The tiramisu prep task (`Lav tiramisu onsdag aften inden Annes fødselsdag  [due:: 2026-12-16]`) remains open in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]], and birthday card prep (`[due:: 2026-12-17]`) remains open in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]].
+  - **Recommended PARA Placement:** **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to move both files once approved.
 
 ### Active Projects & Areas Check-In (Updated)
 
@@ -163,16 +161,17 @@ Back to [[Home]] · [[Reviews/README|Reviews]]
 
 ### Proposed Vault Housekeeping (Needs Approval)
 
-*Per [[AGENTS|Agent Rules]], none of the moves, archives, or new notes below were executed automatically. Check `- [x]` on any option you want applied on the next run:*
+*Per [[AGENTS|Agent Rules]], none of the moves, archives, or new notes below were executed automatically. Check `- [x]` on your preferred option in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] (or reply here to approve):*
 
-- **Resolve `[[00 Inbox/cleanup|cleanup]]` (`@agent archive done tasks` + 2 new tasks) & `[[Improve Second Brain]]` (0 open tasks left) — check ONE option:**
-  - [ ] Option A — Archive [[Improve Second Brain]] (`status: archived`) to [[04 Archive/README|04 Archive]], create a new project `01 Projects/Vault Comprehensibility & NotebookLM.md` from [[Templates/Project|Project]] with the two new tasks from [[00 Inbox/cleanup|cleanup]], and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]]
-  - [ ] Option B — Keep [[Improve Second Brain]] active, move its 6 completed `[x]` tasks into a clean `## Completed Log` / archive note, add the two new tasks from [[00 Inbox/cleanup|cleanup]] under `## Next Actions`, and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]]
-- **Archive `[[00 Inbox/Tiramisy|Tiramisy]]`:**
-  - [ ] Move [[00 Inbox/Tiramisy|Tiramisy]] and [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] (tiramisu task `[due:: 2026-12-16]` stays tracked in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] and Pager Morning Briefing is live)
-- **Triage `[[00 Inbox/repository idea|repository idea]]` — check ONE option:**
-  - [ ] Option A — Create a draft project note `01 Projects/Fujifilm Photo Gallery.md` from [[Templates/Project|Project]] (Google 1 TB storage + easy Obsidian upload requirements) and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]]
-  - [ ] Option B — Create a reference note `03 Resources/Fujifilm Photo Gallery Idea.md` from [[Templates/Resource|Resource]] instead of an active project, and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]]
+- **Resolve [[00 Inbox/cleanup|cleanup]] (`@agent archive done tasks` + 2 new tasks) & [[Improve Second Brain]] (all 6 tasks completed):**
+  - *Option A:* Keep [[Improve Second Brain]] `status: active`, move its 6 completed `- [x]` tasks into `04 Archive/Improve Second Brain — Completed Tasks.md`, add the 2 new tasks from [[00 Inbox/cleanup|cleanup]] under `## Next Actions`, and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]].
+  - *Option B:* Archive [[Improve Second Brain]] (`status: archived`) to [[04 Archive/README|04 Archive]] (updating [[Second Brain & Systems]]), create `01 Projects/Improve Second Brain — Phase 2.md` from [[Templates/Project|Project]] with the 2 new tasks, and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]].
+  - *Optional:* Move the 3 completed `- [x]` outreach tasks in [[01 Projects/Søg læreplads|Søg læreplads]] into its `## Notes` log while keeping [[Daily/README|Daily]] `- [x]` tasks intact to preserve [[Home]] heatmap history.
+- **Archive [[00 Inbox/Tiramisy|Tiramisy]] & [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]]:**
+  - Move both from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] (the tiramisu task `[due:: 2026-12-16]` stays tracked in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] and Pager Morning Briefing is live).
+- **File [[00 Inbox/repository idea|repository idea]]:**
+  - *Option A:* Create `03 Resources/Fujifilm Photo Website Idea.md` from [[Templates/Resource|Resource]] linked under [[Second Brain & Systems]], and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]].
+  - *Option B:* Create `01 Projects/Fujifilm Photo Website.md` from [[Templates/Project|Project]] with initial setup actions, and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]].
 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
