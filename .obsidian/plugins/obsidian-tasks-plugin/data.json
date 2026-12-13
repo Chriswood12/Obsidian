@@ -1,0 +1,8 @@
+{
+  "taskFormat": "dataview",
+  "setCreatedDate": false,
+  "setDoneDate": true,
+  "setCancelledDate": true,
+  "globalFilter": "",
+  "globalQuery": ""
+}

@@ -62,7 +62,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
 
 - **Summary:** Quick mobile capture (`"Husk at købe skrive et kort til Annes fødselsdag"`) reminding you to buy and write a birthday card for Anne's birthday (Thursday `2026-12-17`, per [[2026-12-11 Weekly Review]]). Original note left untouched in [[00 Inbox/README|00 Inbox]] per [[AGENTS|Agent Rules]].
 - **Extracted Action Items:**
-  - [ ] Køb og skriv et kort til Annes fødselsdag (from [[implement|implement]])  [due:: 2026-12-17]
+  - *(tracked in [[Reviews/2026-12-13 Weekly Review|2026-12-13 Weekly Review]])* Køb og skriv et kort til Annes fødselsdag (from [[04 Archive/Untitled|Untitled]])
 - **Suggested `[[wikilinks]]`:**
   - [[implement|implement]]
   - [[2026-12-11 Weekly Review]]
@@ -140,10 +140,10 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note left untouch
   - Formatering plan før
   - operationskort kantliste
 - **Extracted Action Items:**
-  - [ ] Lav `Teknologi`-opgave færdig i weekenden (from [[00 Inbox/Untitled 1|Untitled 1]])  [due:: 2026-12-13]
-  - [ ] Ret Domino i sokkel på tegninger ([[Studie - Teknologi]])
-  - [ ] Ret kantliste i materialeseddel ([[Studie - Teknologi]])
-  - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])
+  - *(filed in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]])* Lav `Teknologi`-opgave færdig i weekenden
+  - *(filed in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]])* Ret Domino i sokkel på tegninger
+  - *(filed in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]])* Ret kantliste i materialeseddel
+  - *(filed in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]])* Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`)
   - [x] Approve filing/renaming [[00 Inbox/Untitled 1|Untitled 1]] (and photo [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]]) to [[03 Resources/README|03 Resources]] or archiving to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Untitled 1|Untitled 1]]

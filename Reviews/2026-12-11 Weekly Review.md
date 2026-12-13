@@ -87,10 +87,10 @@ status: draft
 ## Priorities for Next Week
 
 - [x] Enjoy Saturday's `Genbrugs dag pica pica date` (`2026-12-12`) and close out carry-forward item `Tillad timere` from [[Daily/2026-12-11|2026-12-11]]  [completion:: 2026-12-12]
-- [ ] Finalize gift, card, and celebration plans for Anne's birthday (`Thu 2026-12-17`)
-- [ ] Scope [[Improve Second Brain]]: define Goal / Definition of Done, add 2–3 concrete next actions, and fix project template date/title expansion
-- [ ] Attend physio with Louise Krog at ProTreatment Aarhus N (`Mon 2026-12-14 15:30`) and log any follow-up exercises
-- [ ] Keep a lightweight daily note habit in [[Daily/README|Daily]] during Uge 51 and decide on the inbox & housekeeping proposals below
+- *(rolled into [[Reviews/2026-12-13 Weekly Review|2026-12-13 Weekly Review]])* Finalize gift, card, and celebration plans for Anne's birthday (`Thu 2026-12-17`)
+- *(rolled into [[Reviews/2026-12-13 Weekly Review|2026-12-13 Weekly Review]])* Scope [[Improve Second Brain]]: define Goal / Definition of Done, add 2–3 concrete next actions, and fix project template date/title expansion
+- *(rolled into [[Reviews/2026-12-13 Weekly Review|2026-12-13 Weekly Review]])* Attend physio with Louise Krog at ProTreatment Aarhus N (`Mon 2026-12-14 15:30`) and log any follow-up exercises
+- *(rolled into [[Reviews/2026-12-13 Weekly Review|2026-12-13 Weekly Review]])* Keep a lightweight daily note habit in [[Daily/README|Daily]] during Uge 51 and decide on the inbox & housekeeping proposals below
 
 ## Proposed Vault Housekeeping (Needs Approval) -approved
 

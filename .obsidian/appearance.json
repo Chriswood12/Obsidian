@@ -4,6 +4,7 @@
   "cssTheme": "AnuPpuccin",
   "enabledCssSnippets": [
     "launchpad-komorebi",
-    "media-shelves"
+    "media-shelves",
+    "calm-reading"
   ]
 }

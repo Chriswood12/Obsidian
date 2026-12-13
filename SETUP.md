@@ -1,60 +1,48 @@
 # Vault Setup Guide
 
-Your Obsidian Second Brain foundation and **Komorebi Stoic Launchpad** are ready. This note summarizes what is installed, how the new visual shelves and widgets work, and the quick tips to get the most out of them on your Mac and Pixel.
+Your Obsidian Second Brain is configured for calm daily reading, interactive task tracking, and automated briefings across Mac and Pixel.
 
 ---
 
 ## Vault Structure
 
-| Folder / File                          | Purpose                                                                                             |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [[Home]]                               | Komorebi Stoic Launchpad: clock, Aarhus weather, Stoic quote, Pomodoro, hubs, covers, and heatmap |
-| [[00 Inbox/README\|00 Inbox/]]         | Quick capture landing zone (especially on mobile)                                                   |
-| [[01 Projects/README\|01 Projects/]]   | Active efforts with a clear finish line (`status: active`)                                          |
-| [[02 Areas/README\|02 Areas/]]         | Ongoing responsibilities, habits, and routines                                                      |
-| [[03 Resources/README\|03 Resources/]] | Reference notes, [[03 Resources/Bookshelf\|Bookshelf]], [[03 Resources/Cinema\|Cinema]], and [[03 Resources/Stoic Quotes\|Stoic Quotes]] |
-| [[04 Archive/README\|04 Archive/]]     | Completed projects and inactive notes                                                               |
-| [[Daily/README\|Daily/]]               | Daily notes (`YYYY-MM-DD.md`)                                                                       |
-| [[Reviews/README\|Reviews/]]           | AI-generated inbox triage summaries and weekly reviews                                              |
-| [[Templates/README\|Templates/]]       | Reusable templates (`Daily Note`, `Project`, `Resource`, `Book`, `Show or Movie`, `Weekly Review`) |
-| [[AGENTS]]                             | Strict operating rules for future AI sessions                                                       |
-
-*(Note: An empty `Inbox/` folder from an earlier setup was left untouched to respect the non-destructive file rule.)*
+| Folder / File | Purpose |
+| --- | --- |
+| [[Home]] | Minimal calm dashboard: Today's schedule & priorities, upcoming deadlines, active projects, and live spaces |
+| [[00 Inbox/README\|00 Inbox/]] | Quick capture landing zone with a one-tap capture button and live queue |
+| [[01 Projects/README\|01 Projects/]] | Live project hub showing active goals and next actions (`status: active`) |
+| [[02 Areas/README\|02 Areas/]] | Live topic hubs (`Studie - Teknologi`, `Health & Physio`, `Second Brain & Systems`) |
+| [[03 Resources/README\|03 Resources/]] | Live resource index plus [[03 Resources/Bookshelf\|Bookshelf]], [[03 Resources/Cinema\|Cinema]], [[03 Resources/Stoic Quotes\|Stoic Quotes]], and [[03 Resources/Health Metrics Log\|Health Metrics Log]] |
+| [[04 Archive/README\|04 Archive/]] | Compact index of completed projects and archived captures |
+| [[Daily/README\|Daily/]] | Chronological daily log (`YYYY-MM-DD.md`) with Today shortcut |
+| [[Reviews/README\|Reviews/]] | Pending approval queue, weekly reviews, and inbox triage reports |
+| [[Templates/README\|Templates/]] | Reusable note templates (`Daily Note`, `Project`, `Resource`, `Book`, `Show or Movie`, `Weekly Review`) |
+| [[AGENTS]] | Operating rules, Dataview task syntax, and calm formatting guidelines |
 
 ---
 
-## Installed & Pre-Configured Automatically
+## Installed & Pre-Configured
 
-- **Theme & CSS Styling**
-  - **AnuPpuccin** (`v1.5.1`) — Cozy dark/light theme in `.obsidian/themes/AnuPpuccin/`
-  - `.obsidian/snippets/launchpad-komorebi.css` — Scoped 3-column bento layout, Pomodoro ring, 16-week heatmap, and Pixel mobile responsiveness on [[Home]]
-  - `.obsidian/snippets/media-shelves.css` — Scoped 3D hardcover book spines for [[03 Resources/Bookshelf|Bookshelf]] and 35mm perforated cinema frames for [[03 Resources/Cinema|Cinema]]
-  - `.obsidian/graph.json` — Color-coded Graph View groups by folder (Projects = green, Daily = blue, Reviews = mauve, Inbox = peach, Books = gold, Shows & Movies = pink)
+- **Theme & CSS Snippets**
+  - **AnuPpuccin** (`v1.5.1`) in `.obsidian/themes/AnuPpuccin/`
+  - `.obsidian/snippets/calm-reading.css` (mirrored from `Templates/Styles/calm-reading.css`) — 720px reading measure, softer spacing, subtle metadata pills, clean tables, and live hub cards
+  - `.obsidian/snippets/launchpad-komorebi.css` (mirrored from `Templates/Styles/launchpad-komorebi.css`) — Minimal calm 2-column layout for [[Home]] (mobile-first on Pixel)
+  - `.obsidian/snippets/media-shelves.css` (mirrored from `Templates/Styles/media-shelves.css`) — 3D hardcover book spines and 35mm cinema strips on [[03 Resources/Bookshelf|Bookshelf]] and [[03 Resources/Cinema|Cinema]]
 - **Core Settings**
   - `.obsidian/daily-notes.json` → Folder: `Daily`, Template: `Templates/Daily Note`, Format: `YYYY-MM-DD`
   - `.obsidian/templates.json` → Folder: `Templates`, Date: `YYYY-MM-DD`, Time: `HH:mm`
   - Core **Bases** enabled for [[03 Resources/Books.base|Books.base]] and [[03 Resources/Shows & Movies.base|Shows & Movies.base]]
 - **Community Plugins** (`.obsidian/plugins/` & `.obsidian/community-plugins.json`)
-  - **Dataview** (`dataview`) — DataviewJS enabled to power all Launchpad widgets on [[Home]]
-  - **Templater** (`templater-obsidian`) — Dynamic templates (`Templates/`)
-  - **Tasks** (`obsidian-tasks-plugin`) — Interactive task checklist on [[Home]] and across the vault
-  - **Smart Connections** (`smart-connections`) — Local AI semantic search and related-note discovery
-  - **Style Settings** (`obsidian-style-settings`) — Visual toggles and accent tweaks for AnuPpuccin
-  - **Homepage** (`homepage`) — Automatically opens [[Home]] in Reading View on startup
-  - **Iconic** (`iconic`) — Color-coded Lucide icons on folders, hubs, and tabs
-  - **Media DB** (`obsidian-media-db-plugin`) — Search books, movies, shows, anime, and games into `03 Resources/Books/` and `03 Resources/Shows & Movies/`, downloading covers to `03 Resources/Covers/`
+  - **Dataview** (`dataview`) — Powers interactive widgets on [[Home]], [[01 Projects/README|Projects]], [[02 Areas/README|Areas]], [[Reviews/README|Reviews]], and [[Daily/README|Daily]]
+  - **Tasks** (`obsidian-tasks-plugin`) — Pre-configured to `taskFormat: "dataview"` (`.obsidian/plugins/obsidian-tasks-plugin/data.json`) so `[due:: YYYY-MM-DD]` and `[completion:: YYYY-MM-DD]` sync cleanly
+  - **Templater**, **Smart Connections**, **Style Settings**, **Homepage**, **Iconic**, **Media DB**, **Fit**, and **Obsidian Git**
 - **Git & Sync Hygiene**
   - `.gitignore` excludes `.obsidian/workspace.json`, `.obsidian/workspace-mobile.json`, `.obsidian/cache`, `.obsidian/plugins/fit/data.json`, `.smart-env/`, `.trash/`, `.DS_Store`, and `Thumbs.db`.
 
 ---
 
-## How to Use Your Launchpad & Shelves
+## Quick Tips on Mac & Pixel
 
-1. **First Load on Mac & Pixel:** Once Git/Fit pulls these files, reload Obsidian (or turn on Community plugins if Restricted Mode was still active). **AnuPpuccin**, **Homepage**, **Iconic**, and the two CSS snippets activate automatically.
-2. **Pomodoro Focus Timer:** Pick `Focus` (25m), `Break` (5m), or `Long` (15m) on [[Home]] and hit **Start**. The timer persists across tab switches and chimes softly when finished.
-3. **Daily Stoic Quotes:** [[Home]] rotates a daily quote from [[03 Resources/Stoic Quotes|Stoic Quotes]] (linked back to [[03 Resources/Books/Meditations|Meditations]], [[03 Resources/Books/Letters on Ethics|Letters on Ethics]], [[03 Resources/Books/Enchiridion|Enchiridion]], and [[03 Resources/Books/Discourses|Discourses]]). Hit **🎲 Shuffle** anytime or add new quotes at the bottom of [[03 Resources/Stoic Quotes|Stoic Quotes]].
-4. **Adding Books, Shows & Movies:**
-   - Click **Add Media** in the Quick Launch box on [[Home]] (or press `Cmd/Ctrl + P` → **Media DB: Open search modal**).
-   - For movies and TV shows via TMDB/OMDb, you can optionally paste a free TMDB/OMDb key under **Settings → Media DB** on your own device (Open Library book search works with zero keys!).
-   - Or manually create a note inside `03 Resources/Books/` or `03 Resources/Shows & Movies/` using [[Templates/Book|Book]] or [[Templates/Show or Movie|Show or Movie]].
-5. **Tweak Colors Anytime:** Open **Settings → Style Settings → AnuPpuccin** to try different Catppuccin flavors (`Mocha`, `Macchiato`, `Frappé`, `Latte`) or rainbow folders without breaking anything.
+1. **Pixel Fit Sync Note:** Because Fit skips `.obsidian/`, [[Home]] and every hub note auto-load the synced CSS stylesheets directly from `Templates/Styles/`. On Pixel, if you use Obsidian's **Tasks** modal directly, make sure **Settings → Tasks → Task format** is set to **Dataview** so due dates stay consistent with your Mac and automated briefings.
+2. **Checking Off Tasks Anywhere:** You can check off tasks directly inside [[Home]], [[01 Projects/README|Projects]], [[Reviews/README|Reviews]], or any [[02 Areas/README|Area]] dashboard — it updates the source markdown file and stamps `[completion:: YYYY-MM-DD]` automatically.
+3. **Adding Books, Shows & Movies:** Press `Cmd/Ctrl + P` → **Media DB: Open search modal**, or create a note using [[Templates/Book|Book]] / [[Templates/Show or Movie|Show or Movie]].

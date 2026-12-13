@@ -13,9 +13,9 @@ status: active
 - [ ] 
 - [ ] 
 
-## Tasks
+## Morning Briefing
 
-- [ ] 
+*Generated automatically at 06:00 CET.*
 
 ## Notes & Quick Capture
 

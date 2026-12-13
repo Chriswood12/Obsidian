@@ -8,33 +8,44 @@ status: draft
 
 # Weekly Review — {{date}}
 
-## Inbox Triage Summary
-
-- Processed notes from [[00 Inbox/README|00 Inbox]]:
-  - 
-
-## Active Projects Check-In
-
-- Review [[01 Projects/README|01 Projects]]:
-  - 
-
-## Health Snapshot
-
-- Metrics & trends ([[Health Metrics Log]] · [[Health & Physio]]):
-  - **Sleep & recovery:** 
-  - **Activity & workouts:** 
-  - **Physio & well-being notes:** 
-
-## Wins & Lessons
-
-- **What went well:** 
-- **What to adjust:** 
-
 ## Priorities for Next Week
 
 - [ ] 
 - [ ] 
 - [ ] 
+
+## Week Ahead
+
+| Day | Your Schedule | Anne |
+| --- | --- | --- |
+| Mon | | |
+| Tue | | |
+| Wed | | |
+| Thu | | |
+| Fri | | |
+| Weekend | | |
+
+## Active Projects
+
+- 
+
+## Health Snapshot
+
+| Metric | 7-Day Avg | Trend |
+| --- | --- | --- |
+| Sleep | | |
+| Steps | | |
+| Resting HR | | |
+| HRV | | |
+| Workouts | | |
+
+## Wins & Focus
+
+- **Went well:** 
+- **Adjust:** 
+
+> [!info]- Archived & Triaged This Week
+> - 
 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]

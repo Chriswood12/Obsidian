@@ -52,6 +52,30 @@ All automated workflows (Hourly Vault Check, Morning Briefing, and Weekly Review
    - Never duplicate a task that already exists in the note (open or completed).
    - Never invent a due date when timing is vague (e.g., `"sometime soon"`): omit `[due:: ...]` rather than guessing.
 
+## Readability, Conciseness & Single Source of Truth
+
+All automated notes (Morning Briefings, Weekly Reviews, Inbox Reviews, and Resource summaries) MUST optimize for effortless mobile reading rather than exhaustive logs:
+
+1. **30-Second Scan Rule**
+   - Put what needs focus or a decision at the top; tuck background details, archive receipts, and automation logs into collapsed callouts (`> [!info]- Automation Log`).
+   - Keep bullets to 1–2 lines. Never dump multi-clause walls of text or 10-item `Suggested wikilinks` lists.
+
+2. **Zero Noise & Clean Formatting**
+   - **No empty statuses:** Never list empty calendars (`Personal, Familie, Vagtplan... No events`). When free, write `- No events scheduled today.`
+   - **No spam/receipt logs:** Never list ignored promotional or auto-paid emails. When nothing needs action, write `- **Gmail:** Nothing actionable.`
+   - **Plain-language schedule:** Drop internal class/teacher/room codes (`msn26gr2-fælles alle`, `CHKS`, `EA25S-3`) unless directly needed to act, and avoid wrapping everyday names, dates, or apps in code backticks.
+   - **Tables for structured schedules/metrics:** Use compact Markdown tables for multi-day `Week Ahead` previews and `Health Snapshot` metrics instead of dense bullet paragraphs.
+   - **Short task wording:** Keep `- [ ]` lines concise (aim for ≤ 12–15 words) with at most one short `([[Note|Label]])` link.
+
+3. **Single Source of Truth (No Duplicate Checkboxes)**
+   - Every real obligation should have **one** canonical `- [ ]` checkbox (in `01 Projects/`, `03 Resources/`, the current `Reviews/` note, or `Daily/YYYY-MM-DD.md`).
+   - **Never duplicate checkboxes in `## Morning Briefing`:** Summarize project items and upcoming deadlines inside `## Morning Briefing` as plain bullets (`- ...`), never `- [ ]`.
+   - **Retire superseded checkboxes with plain bullets:** When filing an Inbox Review task into a Project/Resource note, or rolling a task forward from an earlier Daily Note or Weekly Review, replace the old `- [ ]` in the superseded note with a plain bullet (`- *(moved to [[Target]])*` or `- *(carried forward)*`). Never use `- [-]` because Dataview counts `- [-]` as incomplete.
+
+4. **Calm Review Layouts**
+   - **Inbox Reviews (`Reviews/YYYY-MM-DD Inbox Review.md`):** Start with `## Needs Your Approval` at the top, followed by short 2–3 line item summaries, and place a collapsed `> [!info]- Automation Log` at the bottom.
+   - **Weekly Reviews (`Reviews/YYYY-MM-DD Weekly Review.md`):** Order sections forward-first: `## Priorities for Next Week` → `## Week Ahead` (table) → `## Active Projects` → `## Health Snapshot` (table) → `## Wins & Focus` → collapsed `> [!info]- Archived & Triaged This Week`.
+
 ## Vault Folder Structure
 
 - `00 Inbox/` — Quick capture landing zone for newly captured, unprocessed notes.

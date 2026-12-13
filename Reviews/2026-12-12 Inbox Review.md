@@ -20,11 +20,11 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
   - `Bygholm`
   - `Fr Madsen`
 - **Extracted Action Items:**
-  - [ ] Søg læreplads hos **Rts** (from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]])
-  - [ ] Søg læreplads hos **Brødsgård** (from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]])
-  - [ ] Søg læreplads hos **Skovby** (from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]])
-  - [ ] Søg læreplads hos **Bygholm** (from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]])
-  - [ ] Søg læreplads hos **Fr Madsen** (from [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]])
+  - *(tracked in [[01 Projects/Søg læreplads|Søg læreplads]])* Søg læreplads hos **Rts**
+  - *(tracked in [[01 Projects/Søg læreplads|Søg læreplads]])* Søg læreplads hos **Brødsgård**
+  - *(tracked in [[01 Projects/Søg læreplads|Søg læreplads]])* Søg læreplads hos **Skovby**
+  - *(tracked in [[01 Projects/Søg læreplads|Søg læreplads]])* Søg læreplads hos **Bygholm**
+  - *(tracked in [[01 Projects/Søg læreplads|Søg læreplads]])* Søg læreplads hos **Fr Madsen**
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Capture 2026-12-11 1940|Capture 2026-12-11 1940]]
   - [[00 Inbox/Screenshot_20261211-194044.png|Screenshot_20261211-194044.png]]
@@ -70,7 +70,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
 - **Needs Clarification (`[[00 Inbox/Untitled 1|Untitled 1]]` — Left Untouched in [[00 Inbox/README|00 Inbox]]):**
   - You checked off `Approve filing/renaming Untitled 1 (and photo) to 03 Resources or archiving to 04 Archive` in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]]. Because that item offered two different destinations (`03 Resources` vs. `04 Archive`) and the four `Teknologi` action items (`[due:: 2026-12-13]`) are still open, neither move was executed automatically. Check **one** exact option below for the next run:
     - [x] Option A — Create `03 Resources/Teknologi Rettelser og Afvigelser.md` from [[Templates/Resource|Resource]] with the transcribed checklist + photo moved to `03 Resources/JPEG_20261211_192648_7175377949987302685.jpg` (linked from [[Studie - Teknologi]]), and archive [[00 Inbox/Untitled 1|Untitled 1]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-12]
-    - [ ] Option B — Archive [[00 Inbox/Untitled 1|Untitled 1]] and [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]] directly to [[04 Archive/README|04 Archive]] without creating a resource note
+    - *(not selected — Option A executed)* Option B — Archive [[00 Inbox/Untitled 1|Untitled 1]] and [[00 Inbox/JPEG_20261211_192648_7175377949987302685.jpg|JPEG_20261211_192648_7175377949987302685.jpg]] directly to [[04 Archive/README|04 Archive]] without creating a resource note
 
 ---
 
