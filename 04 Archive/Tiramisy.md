@@ -3,4 +3,4 @@ Og få ordnet kort til hende også
 
 Overvej implementation af notifikationer af morgen nyhedsbrev
 
-Til den her pager launcher ![[Screenshot_20261212-222748.png]]
+Til den her pager launcher ![[04 Archive/Screenshot_20261212-222748.png]]

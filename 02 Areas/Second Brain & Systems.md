@@ -130,7 +130,7 @@ if (resources.length > 0) {
 - Dashboard: [[Home]]
 - Setup & Rules: [[SETUP|Vault Setup]] · [[AGENTS|Agent Rules]]
 - Research: [[03 Resources/Obsidian UI Improvements Research|Obsidian UI Improvements Research]] · [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]
-- Projects: [[Improve Second Brain]] · [[04 Archive/Voice Notes Workflow|Voice Notes Workflow]] *(archived)*
+- Projects: [[Improve Second Brain]] · [[01 Projects/Fujifilm Photo Website|Fujifilm Photo Website]] *(draft)* · [[04 Archive/Voice Notes Workflow|Voice Notes Workflow]] *(archived)*
 
 ---
 Back to [[Home]] · [[02 Areas/README|Areas]]
