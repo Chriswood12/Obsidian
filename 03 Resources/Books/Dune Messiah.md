@@ -5,7 +5,8 @@ tags:
   - dune
 created: 2026-12-11
 status: finished
-author: Frank Herbert
+author:
+  - Frank Herbert
 media_type: book
 cover: "[[03 Resources/Covers/dune-messiah.jpg]]"
 rating: 0

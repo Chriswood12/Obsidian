@@ -5,7 +5,8 @@ tags:
   - philosophy
 created: 2026-12-11
 status: finished
-author: Marcus Aurelius
+author:
+  - Marcus Aurelius
 media_type: book
 cover: "[[03 Resources/Covers/meditations.jpg]]"
 rating: 5

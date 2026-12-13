@@ -70,8 +70,8 @@ if (files.length === 0) {
 
 ## Workflow
 
-- Drop raw notes here without worrying about structure.
-- AI triage summaries and archive approvals appear in [[Reviews/README|Reviews]] so original captures stay untouched.
+- Drop raw notes here without worrying about structure; quick-captured tasks from Integrated Task Manager land in [[00 Inbox/Tasks Inbox|Tasks Inbox]].
+- Hourly triage summaries appear in [[Reviews/README|Reviews]] so captures stay untouched; Weekly Sweeps file processed inbox notes per [[AGENTS]].
 
 ---
-Back to [[Home]] · [[Reviews/README|Reviews]]
+Back to [[Home]] · [[Categories/Home MOC|Atlas MOC]] · [[Reviews/README|Reviews]]

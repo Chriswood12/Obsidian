@@ -1,8 +1,15 @@
 ---
 tags:
   - project
+date: {{date}}
 created: {{date}}
-status: active
+end date:
+deadline:
+priority: 2
+status: "In progress"
+color: "purple"
+parent: ""
+description: ""
 ---
 
 # {{title}}
@@ -23,6 +30,7 @@ What does "finished" look like for this project?
 
 - Area: 
 - Resources: 
+- MOC: [[Categories/Home MOC|Home MOC]]
 
 ---
 Back to [[Home]] · [[01 Projects/README|01 Projects]]

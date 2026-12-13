@@ -1,0 +1,64 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - '!file.inFolder("04 Archive")'
+    - file.name != "README"
+properties:
+  note.status:
+    displayName: Status
+  note.priority:
+    displayName: Priority
+  note.deadline:
+    displayName: Deadline
+  note.date:
+    displayName: Start
+  note.parent:
+    displayName: Parent
+  note.description:
+    displayName: Description
+views:
+  - type: list
+    name: In Progress
+    filters:
+      or:
+        - status == "in progress"
+        - status == "In progress"
+        - status == "active"
+    order:
+      - file.name
+      - status
+      - priority
+      - deadline
+      - tags
+    sort:
+      - property: priority
+        direction: ASC
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: Active Projects
+    filters:
+      and:
+        - file.inFolder("01 Projects")
+    order:
+      - file.name
+      - status
+      - priority
+      - date
+      - deadline
+      - parent
+      - description
+    sort:
+      - property: priority
+        direction: ASC
+  - type: list
+    name: Waiting & On Hold
+    filters:
+      or:
+        - status == "waiting"
+        - status == "Waiting"
+    order:
+      - file.name
+      - status
+      - deadline
+      - tags

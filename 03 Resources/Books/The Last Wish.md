@@ -5,7 +5,8 @@ tags:
   - the-witcher
 created: 2026-12-11
 status: finished
-author: Andrzej Sapkowski
+author:
+  - Andrzej Sapkowski
 media_type: book
 cover: "[[03 Resources/Covers/the-last-wish.jpg]]"
 rating: 0

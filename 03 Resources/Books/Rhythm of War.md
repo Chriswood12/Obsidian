@@ -5,7 +5,8 @@ tags:
   - stormlight-archive
 created: 2026-12-11
 status: reading
-author: Brandon Sanderson
+author:
+  - Brandon Sanderson
 media_type: book
 cover: "[[03 Resources/Covers/rhythm-of-war.jpg]]"
 rating: 0

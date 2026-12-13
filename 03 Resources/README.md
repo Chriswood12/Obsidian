@@ -82,7 +82,8 @@ if (notes.length > 0) {
 
 ## Conventions
 
-- Use [[Templates/Resource|Resource]] for general notes, [[Templates/Book|Book]] for books, and [[Templates/Show or Movie|Show or Movie]] for cinema entries.
+- Use [[Templates/Resource|Resource]] for general notes, [[Templates/Book|Book]] for books, [[Templates/Show or Movie|Show or Movie]] for cinema entries, and [[Templates/Reference|Reference]] for entries in [[References/README|References/]].
+- Rate books, media, and references on Steph Ango's **1–7 scale** (`1=Evil` … `7=Perfect`), browse [[Categories/References.base|References.base]], and file external web articles in [[Clippings/README|Clippings/]].
 
 ---
-Back to [[Home]] · [[01 Projects/README|Projects]] · [[02 Areas/README|Areas]]
+Back to [[Home]] · [[Categories/Home MOC|Atlas MOC]] · [[01 Projects/README|Projects]] · [[02 Areas/README|Areas]]

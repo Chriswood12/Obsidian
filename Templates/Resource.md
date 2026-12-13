@@ -1,21 +1,27 @@
 ---
 tags:
-  - resource
+  - resources
+date: {{date}}
 created: {{date}}
 status: draft
+aliases: []
+summary: ""
 ---
 
 # {{title}}
+
+> [!abstract] Layer 4 — Executive Synthesis
+> *1–2 sentences summarizing this resource in your own words.*
 
 ## Source
 
 - 
 
-## Key Takeaways
+## Key Takeaways (Layer 2 & 3)
 
-- 
+- Highlight core insights using **bold** and ==highlights==.
 
-## Notes
+## Raw Notes & Excerpts (Layer 1)
 
 - 
 

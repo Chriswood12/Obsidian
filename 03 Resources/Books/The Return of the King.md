@@ -5,7 +5,8 @@ tags:
   - lord-of-the-rings
 created: 2026-12-11
 status: finished
-author: J.R.R. Tolkien
+author:
+  - J.R.R. Tolkien
 media_type: book
 cover: "[[03 Resources/Covers/the-return-of-the-king.jpg]]"
 rating: 0

@@ -64,7 +64,7 @@ function showNotice(msg) {
   } catch (_) {}
 }
 function isOpenTask(t) {
-  return Boolean(t) && !t.completed && t.status === " ";
+  return Boolean(t) && !t.completed && (t.status === " " || t.status === "/" || t.status === "?");
 }
 function cleanTaskText(raw) {
   let s = String(raw || "");
@@ -540,9 +540,14 @@ projAll.addEventListener("click", () =>
   app.workspace.openLinkText("01 Projects/README", "Home.md", false)
 );
 
+const ACTIVE_PROJ_STATUSES = new Set(["active", "in progress", "to do", "waiting"]);
 const activeProjects = dv
   .pages('"01 Projects"')
-  .where((p) => p.file.name !== "README" && p.status === "active")
+  .where(
+    (p) =>
+      p.file.name !== "README" &&
+      ACTIVE_PROJ_STATUSES.has(String(p.status ?? "").trim().toLowerCase())
+  )
   .sort((p) => p.file.mtime, "desc");
 
 if (activeProjects.length === 0) {
@@ -583,6 +588,8 @@ const spacesGrid = spacesCard.createDiv({ cls: "calm-spaces-grid" });
 const areasCount = dv.pages('"02 Areas"').where((p) => p.file.name !== "README").length;
 const dailyCount = dv.pages('"Daily"').where((p) => p.file.name !== "README").length;
 const reviewsCount = reviewsPages.length;
+const categoriesCount = dv.pages('"Categories"').where((p) => p.file.name !== "README").length;
+const coursesCount = dv.pages('"Courses"').where((p) => p.file.name !== "README").length;
 const resCount = dv
   .pages('"03 Resources"')
   .where(
@@ -599,6 +606,8 @@ const SPACES = [
   { name: "Reviews", path: "Reviews/README", icon: "wand-sparkles", em: "✨", count: reviewsCount, color: "var(--komo-mauve)" },
   { name: "Resources", path: "03 Resources/README", icon: "library", em: "📚", count: resCount, color: "var(--komo-gold)" },
   { name: "Inbox", path: "00 Inbox/README", icon: "inbox", em: "📥", count: inboxCount, color: "var(--komo-peach)" },
+  { name: "Atlas MOC", path: "Categories/Home MOC", icon: "map", em: "🗺️", count: categoriesCount, color: "var(--komo-mauve)" },
+  { name: "Courses", path: "Courses/University Dashboard", icon: "graduation-cap", em: "🎓", count: coursesCount, color: "var(--komo-blue)" },
 ];
 
 SPACES.forEach((sp) => {
@@ -621,6 +630,9 @@ const footer = root.createDiv({ cls: "calm-footer-strip" });
   { label: "Cinema", path: "03 Resources/Cinema" },
   { label: "Stoic Quotes", path: "03 Resources/Stoic Quotes" },
   { label: "Health Log", path: "03 Resources/Health Metrics Log" },
+  { label: "References", path: "References/README" },
+  { label: "Clippings", path: "Clippings/README" },
+  { label: "Bases", path: "Categories/README" },
   { label: "Archive", path: "04 Archive/README" },
   { label: "Vault Setup", path: "SETUP" },
 ].forEach((lnk) => {

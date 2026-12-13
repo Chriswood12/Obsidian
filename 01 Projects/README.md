@@ -78,9 +78,11 @@ async function extractGoal(filePath) {
 }
 
 const wrap = dv.container.createDiv({ cls: "calm-hub-wrap" });
+const ACTIVE_STATUSES = new Set(["active", "in progress", "to do", "waiting"]);
+const isProjActive = (p) => ACTIVE_STATUSES.has(String(p.status ?? "").trim().toLowerCase());
 const allProj = dv.pages('"01 Projects"').where((p) => p.file.name !== "README");
-const active = allProj.where((p) => p.status === "active").sort((p) => p.file.mtime, "desc");
-const inactive = allProj.where((p) => p.status !== "active").sort((p) => p.file.mtime, "desc");
+const active = allProj.where(isProjActive).sort((p) => p.file.mtime, "desc");
+const inactive = allProj.where((p) => !isProjActive(p)).sort((p) => p.file.mtime, "desc");
 
 if (active.length === 0) {
   wrap.createDiv({ cls: "calm-hub-empty", text: "No active projects right now." });
@@ -94,7 +96,7 @@ if (active.length === 0) {
       e.preventDefault();
       app.workspace.openLinkText(p.file.path, "01 Projects/README.md", false);
     });
-    const openTasks = p.file.tasks.where((t) => !t.completed && t.status === " ").array();
+    const openTasks = p.file.tasks.where((t) => !t.completed && (t.status === " " || t.status === "/" || t.status === "?")).array();
     hdr.createSpan({
       cls: `calm-pill${openTasks.length === 0 ? " is-done" : ""}`,
       text: openTasks.length > 0 ? `${openTasks.length} open` : "No open tasks",
@@ -152,8 +154,8 @@ if (inactive.length > 0) {
 
 ## Conventions
 
-- Create new project notes using [[Templates/Project|Project]].
-- Keep `status: active` while work is underway; move completed or paused projects to [[04 Archive/README|04 Archive]] once approved.
+- Create new project notes using [[Templates/Project|Project]] (`tags: [project]` powers **Integrated Task Manager** project hubs whose H2 headings define sections).
+- Keep `status: active` or `"In progress"` while underway; browse [[Categories/Active Efforts.base|Active Efforts.base]], and archive completed projects to [[04 Archive/README|04 Archive]] during Weekly Sweep per [[AGENTS]].
 
 ---
-Back to [[Home]] · [[02 Areas/README|Areas]] · [[04 Archive/README|Archive]]
+Back to [[Home]] · [[Categories/Home MOC|Atlas MOC]] · [[02 Areas/README|Areas]] · [[04 Archive/README|Archive]]

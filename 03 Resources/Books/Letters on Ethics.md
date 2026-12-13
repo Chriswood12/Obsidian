@@ -5,7 +5,8 @@ tags:
   - philosophy
 created: 2026-12-11
 status: finished
-author: Seneca
+author:
+  - Seneca
 media_type: book
 cover: "[[03 Resources/Covers/letters-on-ethics.jpg]]"
 rating: 0

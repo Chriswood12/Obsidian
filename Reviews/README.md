@@ -135,7 +135,7 @@ if (reviews.length === 0) {
 }
 ```
 
-- Template: [[Templates/Weekly Review|Weekly Review]]
+- Template: [[Templates/Weekly Review|Weekly Review]] · Autonomous 5-step Weekly Sweep rules in [[AGENTS]]
 
 ---
-Back to [[Home]] · [[00 Inbox/README|Inbox]] · [[Daily/README|Daily]]
+Back to [[Home]] · [[Categories/Home MOC|Atlas MOC]] · [[00 Inbox/README|Inbox]] · [[Daily/README|Daily]]

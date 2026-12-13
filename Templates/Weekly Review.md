@@ -1,7 +1,8 @@
 ---
 tags:
-  - review
+  - reviews
   - weekly
+date: {{date}}
 created: {{date}}
 status: draft
 ---
@@ -44,8 +45,11 @@ status: draft
 - **Went well:** 
 - **Adjust:** 
 
-> [!info]- Archived & Triaged This Week
-> - 
+> [!info]- Weekly Sweep Log (Inbox, Evergreen, MOCs & Archive)
+> - **Inbox emptied (`00 Inbox/`):** 
+> - **Evergreen extractions (`Daily/` → `/`):** 
+> - **MOCs updated (`Categories/`):** 
+> - **Archived (`04 Archive/`):** 
 
 ---
-Back to [[Home]] · [[Reviews/README|Reviews]]
+Back to [[Home]] · [[Categories/Home MOC|Atlas MOC]] · [[Reviews/README|Reviews]]

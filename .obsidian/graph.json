@@ -62,6 +62,34 @@
         "a": 1,
         "rgb": 7653356
       }
+    },
+    {
+      "query": "path:\"References\"",
+      "color": {
+        "a": 1,
+        "rgb": 16376495
+      }
+    },
+    {
+      "query": "path:\"Clippings\"",
+      "color": {
+        "a": 1,
+        "rgb": 9757397
+      }
+    },
+    {
+      "query": "path:\"Courses\"",
+      "color": {
+        "a": 1,
+        "rgb": 9024762
+      }
+    },
+    {
+      "query": "path:\"Categories\"",
+      "color": {
+        "a": 1,
+        "rgb": 13346551
+      }
     }
   ],
   "collapse-display": true,

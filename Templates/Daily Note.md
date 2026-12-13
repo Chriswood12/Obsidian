@@ -1,6 +1,7 @@
 ---
 tags:
   - daily
+date: {{date}}
 created: {{date}}
 status: active
 ---
@@ -12,6 +13,20 @@ status: active
 - [ ] 
 - [ ] 
 - [ ] 
+
+## Task Dashboard
+
+```task-query
+title: Due & Today
+view: today
+sort: priority desc
+```
+
+```task-query
+title: Waiting on Others
+status: waiting
+group: source
+```
 
 ## Morning Briefing
 

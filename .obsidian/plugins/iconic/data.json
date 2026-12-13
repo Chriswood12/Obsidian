@@ -81,6 +81,42 @@
       "icon": "lucide-archive",
       "color": "gray"
     },
+    "Attachments": {
+      "icon": "lucide-paperclip",
+      "color": "gray"
+    },
+    "Categories": {
+      "icon": "lucide-map",
+      "color": "purple"
+    },
+    "Categories/Active Efforts.base": {
+      "icon": "lucide-list-checks",
+      "color": "green"
+    },
+    "Categories/Courses & Tasks.base": {
+      "icon": "lucide-table",
+      "color": "blue"
+    },
+    "Categories/Home MOC.md": {
+      "icon": "lucide-compass",
+      "color": "purple"
+    },
+    "Categories/References.base": {
+      "icon": "lucide-layout-grid",
+      "color": "yellow"
+    },
+    "Clippings": {
+      "icon": "lucide-scissors",
+      "color": "cyan"
+    },
+    "Courses": {
+      "icon": "lucide-graduation-cap",
+      "color": "blue"
+    },
+    "Courses/University Dashboard.md": {
+      "icon": "lucide-school",
+      "color": "blue"
+    },
     "Daily": {
       "icon": "lucide-calendar-days",
       "color": "blue"
@@ -89,6 +125,10 @@
       "icon": "lucide-sparkles",
       "color": "pink"
     },
+    "References": {
+      "icon": "lucide-bookmark",
+      "color": "yellow"
+    },
     "Reviews": {
       "icon": "lucide-wand-sparkles",
       "color": "purple"
@@ -96,6 +136,10 @@
     "Templates": {
       "icon": "lucide-layout-template",
       "color": "cyan"
+    },
+    "_templater_scripts": {
+      "icon": "lucide-code",
+      "color": "gray"
     }
   },
   "bookmarkIcons": {},

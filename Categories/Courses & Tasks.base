@@ -1,0 +1,73 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - '!file.inFolder("04 Archive")'
+    - file.name != "README"
+formulas:
+  ratingLabel: 'if(rating == 7, "7/7 · Perfect", if(rating == 6, "6/7 · Excellent", if(rating == 5, "5/7 · Good", if(rating == 4, "4/7 · Passable", if(rating == 3, "3/7 · Bad", if(rating == 2, "2/7 · Atrocious", if(rating == 1, "1/7 · Evil", "—")))))))'
+properties:
+  note.course:
+    displayName: Course
+  note.parcial:
+    displayName: Term
+  note.due:
+    displayName: Due
+  note.status:
+    displayName: Status
+  formula.ratingLabel:
+    displayName: Rating
+  note.next_review:
+    displayName: Next Review
+  note.last_reviewed:
+    displayName: Last Reviewed
+views:
+  - type: table
+    name: Courses & Assignments
+    filters:
+      or:
+        - type == "assignment"
+        - type == "lecture"
+        - type == "parcial-prep"
+    order:
+      - file.name
+      - course
+      - parcial
+      - due
+      - status
+      - formula.ratingLabel
+      - next_review
+    sort:
+      - property: due
+        direction: ASC
+      - property: date
+        direction: DESC
+  - type: table
+    name: Spaced Repetition Queue
+    filters:
+      or:
+        - type == "concept"
+        - next_review
+    order:
+      - file.name
+      - course
+      - status
+      - next_review
+      - last_reviewed
+    sort:
+      - property: next_review
+        direction: ASC
+  - type: table
+    name: All Study Notes
+    filters:
+      and:
+        - file.inFolder("Courses")
+    order:
+      - file.name
+      - type
+      - course
+      - tema
+      - status
+      - date
+    sort:
+      - property: date
+        direction: DESC

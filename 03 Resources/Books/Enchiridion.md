@@ -5,7 +5,8 @@ tags:
   - philosophy
 created: 2026-12-11
 status: finished
-author: Epictetus
+author:
+  - Epictetus
 media_type: book
 cover: "[[03 Resources/Covers/enchiridion.jpg]]"
 rating: 0
