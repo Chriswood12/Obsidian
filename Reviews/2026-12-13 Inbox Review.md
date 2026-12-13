@@ -11,14 +11,14 @@ status: draft
 ## Needs Your Approval
 
 - **Archive [[00 Inbox/Tiramisy|Tiramisy]]:**
-  - [ ] Archive [[00 Inbox/Tiramisy|Tiramisy]] and [[00 Inbox/Screenshot_20261212-222748.png|Screenshot]] to [[04 Archive/README|04 Archive]]
+  - [x] Archive [[00 Inbox/Tiramisy|Tiramisy]] and [[00 Inbox/Screenshot_20261212-222748.png|Screenshot]] to [[04 Archive/README|04 Archive]]  [completion:: 2026-12-13]
 - **[[00 Inbox/cleanup|cleanup]] & [[01 Projects/Improve Second Brain|Improve Second Brain]] (6/6 tasks done — check ONE):**
-  - [ ] Option A — Keep [[01 Projects/Improve Second Brain|Improve Second Brain]] active, move its 6 completed tasks to `04 Archive/Improve Second Brain — Completed Tasks.md`, add the 2 new tasks, and archive [[00 Inbox/cleanup|cleanup]]
+  - [x] Option A — Keep [[01 Projects/Improve Second Brain|Improve Second Brain]] active, move its 6 completed tasks to `04 Archive/Improve Second Brain — Completed Tasks.md`, add the 2 new tasks, and archive [[00 Inbox/cleanup|cleanup]]  [completion:: 2026-12-13]
   - [ ] Option B — Archive [[01 Projects/Improve Second Brain|Improve Second Brain]], start Phase 2 project (`01 Projects/Improve Second Brain — Phase 2.md`) with the 2 new tasks, and archive [[00 Inbox/cleanup|cleanup]]
-  - [ ] Optional — Move the 3 completed outreach tasks in [[01 Projects/Søg læreplads|Søg læreplads]] into its `## Notes` log
+  - [x] Optional — Move the 3 completed outreach tasks in [[01 Projects/Søg læreplads|Søg læreplads]] into its `## Notes` log  [completion:: 2026-12-13]
 - **[[00 Inbox/repository idea|repository idea]] (Fujifilm photo gallery — check ONE):**
   - [ ] Option A — Save as reference note in [[03 Resources/README|03 Resources]] (`03 Resources/Fujifilm Photo Website Idea.md`) and archive [[00 Inbox/repository idea|repository idea]]
-  - [ ] Option B — Create draft project in [[01 Projects/README|01 Projects]] (`01 Projects/Fujifilm Photo Website.md`) and archive [[00 Inbox/repository idea|repository idea]]
+  - [x] Option B — Create draft project in [[01 Projects/README|01 Projects]] (`01 Projects/Fujifilm Photo Website.md`) and archive [[00 Inbox/repository idea|repository idea]]  [completion:: 2026-12-13]
 
 ## [[00 Inbox/Tiramisy|Tiramisy]]
 
