@@ -76,3 +76,104 @@ status: draft
 
 ---
 Back to [[Home]] · [[Reviews/README|Reviews]]
+
+## Automated Review Addendum
+
+*Updated Sunday `2026-12-13 19:00 CET` (Europe/Copenhagen) to capture late-Sunday commits (`10:27`–`18:49 CET`), newly arrived [[00 Inbox/README|00 Inbox]] captures, updated project progress, and full past/upcoming 7-day calendar context.*
+
+### Inbox Triage Summary (Current State)
+
+4 files (3 notes + 1 screenshot) are currently in [[00 Inbox/README|00 Inbox]] (all left untouched per [[AGENTS|Agent Rules]]):
+
+- **[[00 Inbox/cleanup|cleanup]]** *(NEW — arrived `2026-12-13 18:39 CET`, not yet summarized in [[Reviews/README|Reviews]]):*
+  - **Summary:** Direct `@agent` capture requesting `@agent archive done tasks` alongside checking off the last two tasks in [[Improve Second Brain]], plus two new workstreams:
+    - `vault comprehensibility update work in progress.`
+    - `introducing more rescourses into agent and obsidian from notebooklm`
+  - **Extracted Action Items:**
+    - [ ] Define next actions for vault comprehensibility update and NotebookLM resource imports (from [[00 Inbox/cleanup|cleanup]])
+  - **Suggested `[[wikilinks]]`:** [[00 Inbox/cleanup|cleanup]], [[Improve Second Brain]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]], [[04 Archive/README|04 Archive]]
+  - **Recommended PARA Placement:** **`01 Projects` / `02 Areas`** — Either spin up a follow-on project note (e.g., `Vault Comprehensibility & NotebookLM`) from [[Templates/Project|Project]] or add these two items to [[Improve Second Brain]], then archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]] once approved below.
+- **[[00 Inbox/repository idea|repository idea]]** *(NEW — arrived `2026-12-13 18:49 CET`, not yet summarized in [[Reviews/README|Reviews]]):*
+  - **Summary:** Idea for hosting a **Fujifilm developed photos website/gallery** using your **1 TB Google storage** instead of GitHub (due to GitHub's ~2 GB repo ceiling), with an effortless upload flow—ideally directly from Obsidian so you keep using it consistently.
+  - **Extracted Action Items:**
+    - [ ] Decide whether to promote [[00 Inbox/repository idea|repository idea]] into a draft project note or resource architecture note
+  - **Suggested `[[wikilinks]]`:** [[00 Inbox/repository idea|repository idea]], [[01 Projects/README|01 Projects]], [[03 Resources/README|03 Resources]], [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]], [[02 Areas/Second Brain & Systems|Second Brain & Systems]], [[04 Archive/README|04 Archive]]
+  - **Recommended PARA Placement:** **`01 Projects`** (future project note via [[Templates/Project|Project]] when ready to build) or **`03 Resources`** (architecture note via [[Templates/Resource|Resource]]), then archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]] once approved.
+- **[[00 Inbox/Tiramisy|Tiramisy]] + [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]]** *(triaged earlier at `11:00 CET` in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]]; awaiting archive approval):*
+  - **Update:** The **Pager launcher Morning Briefing** idea is now implemented via GitHub Actions + ntfy (`.github/workflows/morning-briefing-ntfy.yml`, `.scripts/send_morning_briefing_ntfy.py`) and checked off in [[Improve Second Brain]]. The tiramisu prep task (`Lav tiramisu onsdag aften inden Annes fødselsdag  [due:: 2026-12-16]`) remains open in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]], and birthday card prep (`[due:: 2026-12-17]`) remains open in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]].
+  - **Recommended PARA Placement:** **`04 Archive`** ([[04 Archive/README|04 Archive]]) — Ready to move both files once approved below.
+
+### Active Projects & Areas Check-In (Updated)
+
+- **[[Improve Second Brain]]** (`status: active`, Area: [[Second Brain & Systems]]):
+  - **Completed today (`13:04`–`18:39 CET`):** Shipped the Pager Morning Briefing ntfy GitHub Action and checked off both final open tasks (`remember to research using notebooklm...` and `Finish Pager Morning Briefing setup on Pixel & GitHub...`).
+  - **Current status:** **0 open `- [ ]` tasks remaining**; `## Goal / Definition of Done` still has template placeholder text. Candidate to **archive** (or move completed tasks out and pivot to the two new tasks in [[00 Inbox/cleanup|cleanup]]).
+- **[[01 Projects/Søg læreplads|Søg læreplads]]** (`status: active`, Area: [[Studie - Teknologi]]):
+  - **Progress today (`10:27`–`11:02 CET`):** Marked initial applications completed (`[x]`) for **Fr Madsen** (`or@frmadsen.dk`, sent `2026-11-24`), **Brødsgård** (`ab@brgaard.com`, sent `2026-12-09`), and **Skovby** (`inge@skovbysnedkeri.dk`, follow-up sent `2026-12-10`).
+  - **5 open Next Actions:** Apply to **Rts** and **Bygholm**, and follow up with **Fr Madsen** (nearly 3 weeks since Nov 24), **Brødsgård**, and **Skovby**.
+- **[[02 Areas/README|02 Areas]]** (`[[Studie - Teknologi]]`, `[[Health & Physio]]`, `[[Second Brain & Systems]]`):
+  - No stalled areas; note that the 4 weekend `Teknologi` correction checkboxes in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]] (`[due:: 2026-12-13]`) are still open as of Sunday evening.
+- **Recurring themes deserving a new project note:**
+  - *Vault Comprehensibility & NotebookLM Integration* (from [[00 Inbox/cleanup|cleanup]]) if you prefer archiving [[Improve Second Brain]] cleanly as "Phase 1 Complete".
+  - *Fujifilm Developed Photos Gallery* (from [[00 Inbox/repository idea|repository idea]]) once you are ready to explore Google storage + Obsidian upload tooling.
+
+### Wins & Lessons (Updated)
+
+- **Added Wins Today (Sun `2026-12-13`):**
+  - Built and configured **Pager Morning Briefing push notifications** via GitHub Actions + `ntfy`, completing Pixel DND and `NTFY_TOPIC` setup.
+  - Checked off **all remaining tasks** on [[Improve Second Brain]] (`6/6` done) and resolved multi-day carry-forward **`Tillad timere`** in both [[Daily/2026-12-12|2026-12-12]] and [[Daily/2026-12-13|2026-12-13]].
+  - Verified and logged sent dates/contacts for 3 of 5 [[01 Projects/Søg læreplads|Søg læreplads]] targets (**Fr Madsen**, **Brødsgård**, **Skovby**).
+- **Carry-Forward Items & Friction Points:**
+  - **Open `2026-12-13` carry-overs:** `Finish Teknologi-opgave weekend corrections` ([[Daily/2026-12-13|2026-12-13]] & [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]]) and `Prep Anne's birthday gift, card, and Thursday celebration plans` are still open tonight before Monday `07:55` class.
+  - **Multi-day carry-over friction:** `Tillad timere` spanned 3 daily notes (`Dec 11` → `Dec 13`) before completion; keeping Top Priorities to 2–3 crisp, actionable items will prevent backlog carryover.
+  - **Done-task hygiene:** Completed checkboxes accumulate across active projects and triage reviews; establishing an explicit archive/cleanup pattern (prompted by [[00 Inbox/cleanup|cleanup]]) will keep [[Home]] focused.
+
+### Calendar Context: Past 7 Days & Week Ahead (`Europe/Copenhagen`, CET)
+
+- **Past 7 Days (`2026-12-06` – `2026-12-13`) — Where Time Went:**
+  - **Personal (`chris.axel.wood@gmail.com`):** Mon `12-07` `18:00–20:00` **Drenge hygge**. (`Familie` & `Vagtplan - We Make People Happy`: 0 events/shifts.)
+  - **School (`Calendar` — `msn26gr2`, Lokale `22.15`):** Mon `12-07` – Fri `12-11` `07:55–14:00` daily (`Teknologi`, CHKS/KJEN) + Thu `12-10` `14:00–15:00` `Støttefag` (~31.25 scheduled class hours).
+  - **Shared (`Anne` & `Anne - Studie`):** Sun `12-06` `11:30–12:30` Familie hygge hos morfar; Mon–Fri `SØG PRAKTIK`; Fri `12-11` all-day `10 måneder!! Date aften`, `11:00–12:00` Behandlingssamtale, `11:00–12:30` Psykolog (Regional Ungeklinik Randers), `14:00–15:00` Tattoo touch up; Sat `12-12` all-day `Genbrugs dag pica pica date`; plus Anne's `EA25S-3` classes and mandatory `Studie aktivitet 2` (`12-10`).
+- **Upcoming 7 Days (`2026-12-14` – `2026-12-20`, Uge 51) — Personal, School & Work:**
+  - **Mon `2026-12-14`:** `07:55–14:00` `Teknologi` (`KJEN`, `22.15`) · `15:30–16:30` **Fys** (ProTreatment Aarhus N, Louise Krog `15:30–16:00`) · `18:00–20:00` **Drenge hygge**
+  - **Tue `2026-12-15`:** `07:55–14:00` `Teknologi` (`KJEN`, `22.15`)
+  - **Wed `2026-12-16`:** `07:55–14:00` `Teknologi` (`NIHS`, `22.15`) · *Evening prep: make tiramisu for Anne's birthday (`[due:: 2026-12-16]`)*
+  - **Thu `2026-12-17`:** **All day — Anne fødselsdag / Anne's birthday** · `07:55–14:00` `Teknologi` (`CHKS`, `22.15`)
+  - **Fri `2026-12-18`:** `07:55–14:00` `Teknologi` (`KJEN`, `22.15`)
+  - **Sat `2026-12-19` – Sun `2026-12-20`:** No personal, `Familie`, school, or `Vagtplan - We Make People Happy` shifts scheduled. *(Early lookahead Mon `2026-12-21`: `07:55–14:00` `Teknologi` with `REB`, `18:00–20:00` **Drenge hygge**.)*
+- **Upcoming 7 Days — Shared Calendars (`Anne` & `Anne - Studie`):**
+  - **Mon `2026-12-14`:** `08:50–09:50` Hudlæge (`Anne`) · `09:00–14:00` `EA25S-3: ERG` (`31.06 Aud` / `22.10–22.11 UV`, ATSA)
+  - **Tue `2026-12-15`:** `08:00–09:00` vejledning studie aktivitet 2 · `10:00–14:00` `EA25S-3: ERG` (`31.06`/`14.10 Aud`) · `14:00–16:00` Forberedelse til opgave med Nanna og Lotte *(16:00 deadline for Thu Gadeliv activity signup)*
+  - **Wed `2026-12-16`:** `08:00–15:00` `EA25S-3: OPG` (full-day written exam-prep practice)
+  - **Thu `2026-12-17`:** `09:00–13:00` `EA25S-3: ERG - Ude` (Gadeliv, Svendborgrampen 10, Aarhus C — finishes `13:00` on her birthday)
+  - **Fri `2026-12-18`:** `09:00–11:45` `EA25S-3: ERG` (`11.08 Aud`) · `12:15–13:15` Møde med Diana online (`Anne`)
+  - **Sat `2026-12-19` `17:00` – Sun `2026-12-20` `18:00`:** `Sæt tid af til at skrive opgave` (`Anne`, ahead of her `Mon 2026-12-21` `17:00–18:00` `Studieaktivitet 2 psykiatri - aflevering`)
+- **Prep Work Needed:**
+  - Close out `Teknologi` assignment corrections (`[[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]]`) tonight or early Monday before `07:55` class.
+  - Plan Monday logistics between `14:00` (`Teknologi`), `15:30` (`Fys` at ProTreatment Aarhus N), and `18:00` (`Drenge hygge`).
+  - Shop for tiramisu ingredients + birthday card/gift by Tuesday so **Wednesday evening (`2026-12-16`)** baking goes smoothly ahead of Thursday (`2026-12-17`).
+
+### Updated Priorities for Next Week (Uge 51)
+
+- [ ] Close out remaining `Teknologi` assignment corrections (`Domino i sokkel`, `kantliste`, `egalisering`) in [[03 Resources/Teknologi Rettelser og Afvigelser|Teknologi Rettelser og Afvigelser]]  [due:: 2026-12-14]
+- [ ] Attend `Fys` at ProTreatment Aarhus N (`15:30`) and log follow-up rehab notes in [[Health & Physio]]  [due:: 2026-12-14]
+- [ ] Shop for ingredients/card and make tiramisu Wednesday evening (`2026-12-16`) ahead of Anne's birthday on Thursday (`2026-12-17`)  [due:: 2026-12-16]
+- [ ] Advance [[01 Projects/Søg læreplads|Søg læreplads]]: apply to **Rts** & **Bygholm** and send follow-ups to **Fr Madsen** (sent Nov 24), **Brødsgård**, and **Skovby**
+- [ ] Decide on the [[00 Inbox/cleanup|cleanup]] and [[00 Inbox/repository idea|repository idea]] proposals below and export an updated `Health Connect.zip` to Google Drive before next Sunday
+
+### Proposed Vault Housekeeping (Needs Approval)
+
+*Per [[AGENTS|Agent Rules]], none of the moves, archives, or new notes below were executed automatically. Check `- [x]` on any option you want applied on the next run:*
+
+- **Resolve `[[00 Inbox/cleanup|cleanup]]` (`@agent archive done tasks` + 2 new tasks) & `[[Improve Second Brain]]` (0 open tasks left) — check ONE option:**
+  - [ ] Option A — Archive [[Improve Second Brain]] (`status: archived`) to [[04 Archive/README|04 Archive]], create a new project `01 Projects/Vault Comprehensibility & NotebookLM.md` from [[Templates/Project|Project]] with the two new tasks from [[00 Inbox/cleanup|cleanup]], and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]]
+  - [ ] Option B — Keep [[Improve Second Brain]] active, move its 6 completed `[x]` tasks into a clean `## Completed Log` / archive note, add the two new tasks from [[00 Inbox/cleanup|cleanup]] under `## Next Actions`, and archive [[00 Inbox/cleanup|cleanup]] to [[04 Archive/README|04 Archive]]
+- **Archive `[[00 Inbox/Tiramisy|Tiramisy]]`:**
+  - [ ] Move [[00 Inbox/Tiramisy|Tiramisy]] and [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]] (tiramisu task `[due:: 2026-12-16]` stays tracked in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] and Pager Morning Briefing is live)
+- **Triage `[[00 Inbox/repository idea|repository idea]]` — check ONE option:**
+  - [ ] Option A — Create a draft project note `01 Projects/Fujifilm Photo Gallery.md` from [[Templates/Project|Project]] (Google 1 TB storage + easy Obsidian upload requirements) and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]]
+  - [ ] Option B — Create a reference note `03 Resources/Fujifilm Photo Gallery Idea.md` from [[Templates/Resource|Resource]] instead of an active project, and archive [[00 Inbox/repository idea|repository idea]] to [[04 Archive/README|04 Archive]]
+
+---
+Back to [[Home]] · [[Reviews/README|Reviews]]
+
