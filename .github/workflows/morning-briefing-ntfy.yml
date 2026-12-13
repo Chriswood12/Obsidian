@@ -1,0 +1,86 @@
+name: Morning Briefing to Pager (ntfy)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Daily/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Daily note date (YYYY-MM-DD). Leave empty for latest."
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Print redacted payload preview without sending to ntfy"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: morning-briefing-ntfy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vault repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send Morning Briefing to ntfy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_PRIORITY: ${{ vars.NTFY_PRIORITY }}
+          OBSIDIAN_VAULT_NAME: ${{ vars.OBSIDIAN_VAULT_NAME }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          ARGS=()
+          if [[ "${INPUT_DRY_RUN:-false}" == "true" ]]; then
+            ARGS+=(--dry-run)
+          fi
+
+          if [[ -z "${NTFY_TOPIC:-}" && "${INPUT_DRY_RUN:-false}" != "true" ]]; then
+            if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+              echo "::error::NTFY_TOPIC repository secret is not set. Add it under Settings -> Secrets and variables -> Actions."
+              exit 1
+            else
+              echo "::warning::NTFY_TOPIC repository secret is not configured yet; skipping Pager push notification."
+              exit 0
+            fi
+          fi
+
+          if [[ "${EVENT_NAME}" == "push" ]]; then
+            python3 .scripts/send_morning_briefing_ntfy.py \
+              --from-git-diff "${BEFORE_SHA}" "${AFTER_SHA}" \
+              "${ARGS[@]}"
+          elif [[ -n "${INPUT_DATE:-}" ]]; then
+            python3 .scripts/send_morning_briefing_ntfy.py \
+              --date "${INPUT_DATE}" \
+              "${ARGS[@]}"
+          else
+            python3 .scripts/send_morning_briefing_ntfy.py \
+              --latest \
+              "${ARGS[@]}"
+          fi

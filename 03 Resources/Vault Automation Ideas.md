@@ -43,6 +43,17 @@ status: draft
 ### 4. Study & Knowledge Pipeline (`Teknologi` + `NotebookLM`)
 - **Weekly `Teknologi` Study Bundle:** Organize class notes in [[03 Resources/README|03 Resources]] linked back to [[Studie - Teknologi]], feed a week's clean Markdown notes into NotebookLM for Q&A / audio summaries before tests, and store distilled key takeaways back in your vault.
 
+### 5. Pager Launcher Morning Briefing Push (GitHub Actions -> ntfy)
+- **Architecture & Why GitHub Actions + ntfy:** Scheduled unattended agent runs run in `AGY_UNATTENDED` mode where outbound email sending (`gmail mutate send`) is blocked. Instead, `.github/workflows/morning-briefing-ntfy.yml` watches pushes to `Daily/YYYY-MM-DD.md` on `main` and runs `.scripts/send_morning_briefing_ntfy.py` **only when `## Morning Briefing` is first added** to a daily note — ignoring later task checkbox or quick-capture commits from Pixel and keeping `00 Inbox` / sync state clean.
+- **One-Time Setup Checklist (GitHub + Pixel + Pager):**
+  1. **Install & subscribe on Pixel:** Install **ntfy** (Google Play or F-Droid) and subscribe to a long, random private topic (e.g. `second-brain-<random>` — treat the topic name like a password on `ntfy.sh`, or pair with an ntfy access token / self-hosted server).
+  2. **Add GitHub Actions secrets:** In the `Chriswood12/Obsidian` repo (**Settings -> Secrets and variables -> Actions**), add Repository Secret `NTFY_TOPIC` (required). Optional secrets: `NTFY_SERVER` (defaults to `https://ntfy.sh`) and `NTFY_TOKEN` (Bearer token if using auth). Optional variables: `NTFY_PRIORITY` (defaults to `4`) and `OBSIDIAN_VAULT_NAME` (if set, tapping the Pager notification deep-links straight into Obsidian via `obsidian://open?vault=<name>&file=Daily%2FYYYY-MM-DD` instead of GitHub).
+  3. **Allow through Pixel Do Not Disturb:** Open **Settings -> Modes -> Do Not Disturb -> Apps -> ntfy** and allow ntfy notifications to interrupt Do Not Disturb so **Pager** surfaces the morning briefing as a "page" on your home screen (also set ntfy battery usage to Unrestricted if using F-Droid/WebSockets).
+  4. **Test the workflow:** Run **GitHub -> Actions -> Morning Briefing to Pager (ntfy) -> Run workflow** (`dry_run: true` prints a redacted payload preview; `dry_run: false` sends a live push to your Pixel).
+- **Alternative DND-Compatible Channels (Reference):**
+  - **Pushover (Android app):** Paid one-time license with dedicated emergency/priority DND override, triggered via GitHub Actions with `PUSHOVER_APP_TOKEN` and `PUSHOVER_USER_KEY` secrets.
+  - **Email via GitHub Actions SMTP:** Send a concise morning email via Gmail SMTP using an App Password secret (`GMAIL_APP_PASSWORD`) and allowlist that sender as a starred contact in Pixel DND (requires no extra push app, though adds inbox traffic).
+
 ## Related Notes
 
 - [[Improve Second Brain]]

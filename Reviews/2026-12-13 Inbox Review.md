@@ -17,7 +17,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
   2. **Pager launcher notifications idea:** Consider implementing notifications for your morning briefing/newsletter (*"morgen nyhedsbrev"*) delivered to the retro Android **Pager** launcher shown in [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]] (*"Only what your phone's Do Not Disturb allows gets through. Everything else waits."*).
 - **Extracted Action Items:**
   - [ ] Lav tiramisu onsdag aften inden Annes fødselsdag (from [[00 Inbox/Tiramisy|Tiramisy]])  [due:: 2026-12-16]
-  - [ ] Overvej implementation af notifikationer af morgen nyhedsbrev (Morning Briefing) til Pager launcher (from [[00 Inbox/Tiramisy|Tiramisy]])
+  - [x] Overvej implementation af notifikationer af morgen nyhedsbrev (Morning Briefing) til Pager launcher (from [[00 Inbox/Tiramisy|Tiramisy]])  [completion:: 2026-12-13]
   - *Note on `"Og få ordnet kort til hende også"`:* Already tracked as an open task (`Køb og skriv et kort til Annes fødselsdag  [due:: 2026-12-17]`) in [[Reviews/2026-12-11 Inbox Review|2026-12-11 Inbox Review]] and [[Daily/2026-12-13|2026-12-13]], so it is not duplicated as a separate checkbox here.
 - **Suggested `[[wikilinks]]`:**
   - [[00 Inbox/Tiramisy|Tiramisy]]
@@ -50,7 +50,7 @@ Triaged 1 new note from [[00 Inbox/README|00 Inbox]] (original note and screensh
 
 *Per [[AGENTS|Agent Rules]], none of the moves or additions below were executed automatically. Check `- [x]` on any item you want applied on the next check:*
 
-- [ ] Add the Pager launcher morning-briefing notification idea as a Next Action in [[Improve Second Brain]] and document DND-compatible delivery options (Gmail DND priority sender / ntfy / Pushover) in [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]
+- [x] Add the Pager launcher morning-briefing notification idea as a Next Action in [[Improve Second Brain]] and document DND-compatible delivery options (Gmail DND priority sender / ntfy / Pushover) in [[03 Resources/Vault Automation Ideas|Vault Automation Ideas]]  [completion:: 2026-12-13]
 - [ ] Archive [[00 Inbox/Tiramisy|Tiramisy]] and [[00 Inbox/Screenshot_20261212-222748.png|Screenshot_20261212-222748.png]] from [[00 Inbox/README|00 Inbox]] to [[04 Archive/README|04 Archive]]
 
 ---
