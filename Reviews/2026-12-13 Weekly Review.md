@@ -13,7 +13,7 @@ status: draft
 ## Priorities for Next Week
 
 - [ ] Finalize gift, card, and celebration plans for Anne's birthday  [due:: 2026-12-17]
-- [ ] Attend physio with Louise Krog at ProTreatment Aarhus N (15:30)  [due:: 2026-12-14]
+- [ ] Attend physio with Louise Krog at ProTreatment Aarhus N (15:30)  [due:: 2026-12-14]  @agent remove task -cancelled 
 - [ ] Apply to Rts & Bygholm and follow up with Fr Madsen, Brødsgård & Skovby ([[01 Projects/Søg læreplads|Søg læreplads]])
 - [ ] Decide pending inbox approvals in [[Reviews/2026-12-13 Inbox Review|2026-12-13 Inbox Review]] (cleanup, repository idea, Tiramisy)
 - [ ] Export updated Health Connect data to Drive before next Sunday ([[02 Areas/Health & Physio|Health & Physio]])
