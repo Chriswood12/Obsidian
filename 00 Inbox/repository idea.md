@@ -1,0 +1,1 @@
+i want to have the ability to at somepoint have a website hosted that serves as a fujfilm developed photos website. im thinking about storage and github only has 2gb but i hav 1tb storage on google so should leverage this somehow idk the sebsite should be easy for me to upload to otherwise ill forget doing it and preferably i could upload them here to obsidian 
