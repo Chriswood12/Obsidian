@@ -4,7 +4,7 @@ filters:
     - '!file.inFolder("04 Archive")'
     - file.name != "README"
 formulas:
-  ratingLabel: 'if(rating == 7, "7/7 · Perfect", if(rating == 6, "6/7 · Excellent", if(rating == 5, "5/7 · Good", if(rating == 4, "4/7 · Passable", if(rating == 3, "3/7 · Bad", if(rating == 2, "2/7 · Atrocious", if(rating == 1, "1/7 · Evil", "—")))))))'
+  ratingLabel: if(rating == 7, "7/7 · Perfect", if(rating == 6, "6/7 · Excellent", if(rating == 5, "5/7 · Good", if(rating == 4, "4/7 · Passable", if(rating == 3, "3/7 · Bad", if(rating == 2, "2/7 · Atrocious", if(rating == 1, "1/7 · Evil", "—")))))))
 properties:
   note.course:
     displayName: Course
