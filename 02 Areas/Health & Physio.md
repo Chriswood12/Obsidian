@@ -13,7 +13,12 @@ Ongoing physical rehabilitation, physiotherapy sessions, and weekly wearable rec
 
 - Physiotherapy sessions (`Fys` at ProTreatment Aarhus N with Louise Krog) and follow-up exercises.
 - *2026-12-13:* Cancelled Mon 14 Dec 15:30 physio with Louise Krog (confirmed by ProTreatment Aarhus N); rebook online or by email when ready.
+- *2026-12-15:* LB Forsikring declined accident claim 200-55929252 (hand and finger pain assessed by GP as overuse rather than a sudden accident); contact Rasmus Andersen (33 48 58 55 or ulykkeskade@lb.dk) with questions or to appeal.
 - Weekly Android Health Connect export (`Health data/Health Connect.zip`) synced automatically into [[03 Resources/Health Metrics Log|Health Metrics Log]].
+
+## Next Actions
+
+- [ ] Review LB Forsikring claim 200-55929252 rejection and decide whether to appeal
 
 ## Active Dashboard
 
