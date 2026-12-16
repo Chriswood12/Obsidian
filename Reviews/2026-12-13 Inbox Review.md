@@ -12,7 +12,7 @@ status: draft
 
 - **[[00 Inbox/Dichotomy of Control|Dichotomy of Control]] (empty stub created 22:12 CET — check ONE):**
   - [ ] Option A — Draft atomic root note `Dichotomy of Control.md` from [[Templates/Atomic Note|Atomic Note]] (linked from [[Categories/Stoicism & Reading MOC|Stoicism & Reading MOC]]) and archive the empty inbox stub
-  - [ ] Option B — Archive empty [[00 Inbox/Dichotomy of Control|Dichotomy of Control]] to [[04 Archive/README|04 Archive]] so `[[Dichotomy of Control]]` stays an unresolved breadcrumb
+  - [x] Option B — Archive empty [[00 Inbox/Dichotomy of Control|Dichotomy of Control]] to [[04 Archive/README|04 Archive]] so `[[Dichotomy of Control]]` stays an unresolved breadcrumb  [completion:: 2026-12-15]
 
 ## [[00 Inbox/Dichotomy of Control|Dichotomy of Control]]
 

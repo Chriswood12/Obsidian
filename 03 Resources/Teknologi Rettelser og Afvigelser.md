@@ -25,7 +25,7 @@ status: draft
 
 ## Notes
 
-- [ ] Lav `Teknologi`-opgave færdig i weekenden  [due:: 2026-12-13]
+- [x] Lav `Teknologi`-opgave færdig i weekenden  [due:: 2026-12-13]  [completion:: 2026-12-15]
 - [ ] Ret Domino i sokkel på tegninger ([[Studie - Teknologi]])
 - [ ] Ret kantliste i materialeseddel ([[Studie - Teknologi]])
 - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])

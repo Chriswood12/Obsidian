@@ -12,8 +12,8 @@ status: draft
 
 ## Priorities for Next Week
 
-- [ ] Finalize gift, card, and celebration plans for Anne's birthday  [due:: 2026-12-17]
-- [ ] Lav tiramisu onsdag aften inden Annes fødselsdag ([[04 Archive/Tiramisy|Tiramisy]])  [due:: 2026-12-16]
+- [x] Finalize gift, card, and celebration plans for Anne's birthday  [due:: 2026-12-17]  [completion:: 2026-12-16]
+- [x] Lav tiramisu onsdag aften inden Annes fødselsdag ([[04 Archive/Tiramisy|Tiramisy]])  [due:: 2026-12-16]  [completion:: 2026-12-16]
 - [ ] Apply to Rts & Bygholm and follow up with Fr Madsen, Brødsgård & Skovby ([[01 Projects/Søg læreplads|Søg læreplads]])
 - [ ] Export updated Health Connect data to Drive before next Sunday ([[02 Areas/Health & Physio|Health & Physio]])
 
