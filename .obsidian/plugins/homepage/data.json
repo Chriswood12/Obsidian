@@ -12,7 +12,7 @@
       "revertView": true,
       "openWhenEmpty": true,
       "openOnNewTab": false,
-      "refreshDataview": true,
+      "refreshDataview": false,
       "autoCreate": false,
       "autoScroll": false,
       "pin": false,

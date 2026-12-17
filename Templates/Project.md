@@ -1,22 +1,18 @@
 ---
-tags:
-  - project
-date: {{date}}
+type: project
+status: active
+area: ""
 created: {{date}}
-end date:
-deadline:
-priority: 2
-status: "In progress"
-color: "purple"
-parent: ""
-description: ""
+updated: {{date}}
+tags:
+  - projects
 ---
 
 # {{title}}
 
-## Goal / Definition of Done
+## Goal
 
-What does "finished" look like for this project?
+- 
 
 ## Next Actions
 
@@ -26,11 +22,5 @@ What does "finished" look like for this project?
 
 - 
 
-## Related
-
-- Area: 
-- Resources: 
-- MOC: [[Categories/Home MOC|Home MOC]]
-
 ---
-Back to [[Home]] · [[01 Projects/README|01 Projects]]
+Back to [[Home]] · [[Projects/Projects.base|Projects]]

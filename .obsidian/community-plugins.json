@@ -1,13 +1,3 @@
 [
-  "dataview",
-  "templater-obsidian",
-  "obsidian-tasks-plugin",
-  "integrated-task-manager",
-  "smart-connections",
-  "fit",
-  "obsidian-git",
-  "obsidian-style-settings",
-  "homepage",
-  "iconic",
-  "obsidian-media-db-plugin"
+  "homepage"
 ]

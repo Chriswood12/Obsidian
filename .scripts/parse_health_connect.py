@@ -3,8 +3,8 @@
 
 Stdlib-only script that deduplicates overlapping sources (Fitbit primary for steps,
 distance, calories, sleep, and vitals; Hevy preferred for overlapping strength sessions),
-updates the managed block inside `03 Resources/Health Metrics Log.md`, and optionally
-writes a weekly `## Health Snapshot` Markdown snippet for `Reviews/YYYY-MM-DD Weekly Review.md`.
+updates the managed block inside `Notes/Health Metrics Log.md`, and optionally
+writes a weekly `## Health Snapshot` Markdown snippet.
 """
 
 from __future__ import annotations

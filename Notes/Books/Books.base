@@ -1,0 +1,45 @@
+filters:
+  and:
+    - 'file.inFolder("Notes/Books")'
+    - 'file.ext == "md"'
+formulas:
+  ratingLabel: 'if(rating > 0, rating + "/7", "—")'
+properties:
+  note.author:
+    displayName: Author
+  note.status:
+    displayName: Status
+  formula.ratingLabel:
+    displayName: Rating
+views:
+  - type: cards
+    name: Shelf
+    order:
+      - file.name
+      - author
+      - status
+      - formula.ratingLabel
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: cards
+    name: Reading Now
+    filters:
+      and:
+        - 'status == "reading"'
+    order:
+      - file.name
+      - author
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 165
+  - type: table
+    name: Reading Log
+    order:
+      - file.name
+      - author
+      - status
+      - formula.ratingLabel
+      - tags
