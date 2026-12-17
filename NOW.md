@@ -13,7 +13,7 @@ updated: 2026-12-17
 ## Focus
 
 - [[Søg læreplads]] — apply to Rts & Bygholm; follow up with Fr Madsen, Brødsgård, Skovby
-- [[Teknologi Rettelser og Afvigelser]] — 3 open drawing/operations card fixes
+- [[Teknologi Rettelser og Afvigelser]] — 4 open drawing/operations card fixes (incl. 50x40 sokkel)
 - [[Health & Physio]] — rebook physio at ProTreatment Aarhus N
 
 ## Scratchpad

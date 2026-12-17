@@ -20,11 +20,13 @@ updated: 2026-12-17
   - Ret kantliste materialeseddel
   - Husk egalisering operationskort
   - Formatering plan før / operationskort kantliste
+- Nye mål til sofabords sokkel: `50x40` (`2026-12-17`)
 
 ## Tasks
 
 - [x] Lav `Teknologi`-opgave færdig i weekenden (completed 2026-12-15)
 - [ ] Ret Domino i sokkel på tegninger ([[Studie - Teknologi]])
+- [ ] Opdater sofabords sokkel-mål til `50x40` på tegninger ([[Studie - Teknologi]])
 - [ ] Ret kantliste i materialeseddel ([[Studie - Teknologi]])
 - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])
 
