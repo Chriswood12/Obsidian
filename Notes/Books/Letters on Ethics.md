@@ -8,7 +8,7 @@ status: finished
 author:
   - Seneca
 media_type: book
-cover: "[[Attachments/Covers/letters-on-ethics.jpg]]"
+cover: "[[Files/Covers/letters-on-ethics.jpg]]"
 rating: 0
 ---
 
@@ -33,4 +33,4 @@ A collection of 124 deeply human letters from Seneca to his friend Lucilius on t
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

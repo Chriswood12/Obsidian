@@ -1,7 +1,6 @@
 {
   "types": {
     "aliases": "aliases",
-    "area": "text",
     "author": "multitext",
     "cover": "text",
     "created": "date",

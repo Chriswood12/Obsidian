@@ -8,7 +8,7 @@ status: finished
 author:
   - Brandon Sanderson
 media_type: book
-cover: "[[Attachments/Covers/words-of-radiance.jpg]]"
+cover: "[[Files/Covers/words-of-radiance.jpg]]"
 rating: 0
 ---
 
@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

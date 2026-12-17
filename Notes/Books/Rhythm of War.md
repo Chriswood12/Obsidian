@@ -8,7 +8,7 @@ status: reading
 author:
   - Brandon Sanderson
 media_type: book
-cover: "[[Attachments/Covers/rhythm-of-war.jpg]]"
+cover: "[[Files/Covers/rhythm-of-war.jpg]]"
 rating: 0
 ---
 
@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

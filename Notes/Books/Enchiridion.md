@@ -8,7 +8,7 @@ status: finished
 author:
   - Epictetus
 media_type: book
-cover: "[[Attachments/Covers/enchiridion.jpg]]"
+cover: "[[Files/Covers/enchiridion.jpg]]"
 rating: 0
 ---
 
@@ -33,4 +33,4 @@ Compiled by his student Arrian, the *Enchiridion* ("The Manual") distills Epicte
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

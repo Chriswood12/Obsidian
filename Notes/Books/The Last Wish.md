@@ -8,7 +8,7 @@ status: finished
 author:
   - Andrzej Sapkowski
 media_type: book
-cover: "[[Attachments/Covers/the-last-wish.jpg]]"
+cover: "[[Files/Covers/the-last-wish.jpg]]"
 rating: 0
 ---
 
@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

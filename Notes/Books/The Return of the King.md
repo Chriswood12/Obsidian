@@ -8,7 +8,7 @@ status: finished
 author:
   - J.R.R. Tolkien
 media_type: book
-cover: "[[Attachments/Covers/the-return-of-the-king.jpg]]"
+cover: "[[Files/Covers/the-return-of-the-king.jpg]]"
 rating: 0
 ---
 
@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

@@ -1,10 +1,7 @@
 ---
 type: area
 status: active
-created: 2026-12-11
 updated: 2026-12-17
-tags:
-  - health
 ---
 
 # Health & Physio
@@ -22,4 +19,4 @@ Ongoing physical rehabilitation, physiotherapy sessions, and wearable recovery m
 - Weekly Android Health Connect export (`Health data/Health Connect.zip`) logged in [[Health Metrics Log]].
 
 ---
-Back to [[Home]] · [[Notes/Notes.base|Notes]]
+[[NOW]] · [[INDEX]]

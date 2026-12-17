@@ -73,9 +73,5 @@ tags:
 
 - 
 
-## Related
-
-- [[Health & Physio]]
-
 ---
-Back to [[Home]] · [[Notes/Notes.base|Notes]]
+[[NOW]] · [[Health & Physio]]

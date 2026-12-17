@@ -1,11 +1,7 @@
 ---
 type: area
 status: active
-created: 2026-12-11
 updated: 2026-12-17
-tags:
-  - study
-  - teknologi
 ---
 
 # Studie - Teknologi
@@ -23,4 +19,4 @@ Ongoing coursework, classes, and apprenticeship prep for `msn26gr2` (`Teknologi`
 - 
 
 ---
-Back to [[Home]] · [[Notes/Notes.base|Notes]]
+[[NOW]] · [[INDEX]]

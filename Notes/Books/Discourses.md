@@ -8,7 +8,7 @@ status: finished
 author:
   - Epictetus
 media_type: book
-cover: "[[Attachments/Covers/discourses.jpg]]"
+cover: "[[Files/Covers/discourses.jpg]]"
 rating: 0
 ---
 
@@ -33,4 +33,4 @@ The lively, conversational classroom lectures of Epictetus recorded by Arrian, u
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]

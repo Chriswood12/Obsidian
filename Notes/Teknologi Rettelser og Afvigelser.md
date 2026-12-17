@@ -1,20 +1,16 @@
 ---
 type: note
 status: active
-created: 2026-12-12
 updated: 2026-12-17
-tags:
-  - study
-  - teknologi
 ---
 
 # Teknologi Rettelser og Afvigelser
 
 ## Source
 
-- Handwritten `Teknologi` notebook capture from `2026-12-11` ([[Archive/Legacy/Old Archive/Untitled 1|original note]]).
+- Handwritten `Teknologi` notebook capture from `2026-12-11`.
 
-![[Attachments/JPEG_20261211_192648_7175377949987302685.jpg]]
+![[Files/JPEG_20261211_192648_7175377949987302685.jpg]]
 
 ## Key Takeaways
 
@@ -33,4 +29,4 @@ tags:
 - [ ] Tilføj egalisering på operationskort og tjek rækkefølge (`Formatering plan før` / `operationskort kantliste`) ([[Studie - Teknologi]])
 
 ---
-Back to [[Home]] · [[Studie - Teknologi]] · [[Notes/Notes.base|Notes]]
+[[NOW]] · [[Studie - Teknologi]]

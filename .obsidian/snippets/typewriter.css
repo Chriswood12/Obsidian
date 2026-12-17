@@ -1,0 +1,201 @@
+/* ============================================================================
+   Typewriter Monochrome — Pure Black & White Minimalist CSS Snippet
+   Zero community theme required. Works identically in Light and Dark mode.
+   ============================================================================ */
+
+/* ── 1. MONOSPACE TYPEWRITER TYPOGRAPHY & FLAT GEOMETRY ───────────────────── */
+body {
+  --font-text-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --font-interface-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --font-monospace-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --shadow-s: none;
+  --shadow-l: none;
+  --file-line-width: 68ch;
+  --line-height-normal: 1.7;
+}
+
+/* ── 2. PURE BLACK & WHITE PALETTES ───────────────────────────────────────── */
+.theme-light {
+  --background-primary: #ffffff;
+  --background-primary-alt: #ffffff;
+  --background-secondary: #f6f6f6;
+  --background-secondary-alt: #efefef;
+  --background-modifier-border: #d8d8d8;
+  --background-modifier-border-hover: #888888;
+  --background-modifier-border-focus: #111111;
+  --background-modifier-hover: rgba(0, 0, 0, 0.05);
+  --background-modifier-active-hover: rgba(0, 0, 0, 0.08);
+  --text-normal: #111111;
+  --text-muted: #555555;
+  --text-faint: #888888;
+  --text-accent: #111111;
+  --text-accent-hover: #000000;
+  --text-on-accent: #ffffff;
+  --interactive-normal: #f6f6f6;
+  --interactive-hover: #e8e8e8;
+  --interactive-accent: #111111;
+  --interactive-accent-hover: #000000;
+  --link-color: #111111;
+  --link-color-hover: #000000;
+  --link-external-color: #111111;
+  --link-external-color-hover: #000000;
+  --text-selection: rgba(0, 0, 0, 0.14);
+  --blockquote-border-color: #111111;
+  --hr-color: #d8d8d8;
+}
+
+.theme-dark {
+  --background-primary: #0a0a0a;
+  --background-primary-alt: #0a0a0a;
+  --background-secondary: #121212;
+  --background-secondary-alt: #1a1a1a;
+  --background-modifier-border: #2a2a2a;
+  --background-modifier-border-hover: #666666;
+  --background-modifier-border-focus: #ececec;
+  --background-modifier-hover: rgba(255, 255, 255, 0.06);
+  --background-modifier-active-hover: rgba(255, 255, 255, 0.1);
+  --text-normal: #ececec;
+  --text-muted: #9a9a9a;
+  --text-faint: #666666;
+  --text-accent: #ececec;
+  --text-accent-hover: #ffffff;
+  --text-on-accent: #0a0a0a;
+  --interactive-normal: #161616;
+  --interactive-hover: #222222;
+  --interactive-accent: #ececec;
+  --interactive-accent-hover: #ffffff;
+  --link-color: #ececec;
+  --link-color-hover: #ffffff;
+  --link-external-color: #ececec;
+  --link-external-color-hover: #ffffff;
+  --text-selection: rgba(255, 255, 255, 0.16);
+  --blockquote-border-color: #ececec;
+  --hr-color: #2a2a2a;
+}
+
+/* ── 3. TYPEWRITER COLUMN & EDITORIAL HIERARCHY ───────────────────────────── */
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: 68ch !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.markdown-preview-view h1,
+.HyperMD-header-1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.35em;
+  margin-top: 0.4em;
+  margin-bottom: 0.9em;
+}
+
+.markdown-preview-view h2,
+.HyperMD-header-2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.65em;
+}
+
+.markdown-preview-view h3,
+.HyperMD-header-3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-preview-view p,
+.markdown-preview-view li {
+  line-height: 1.7;
+}
+
+/* Monochrome dotted links */
+.markdown-preview-view a.internal-link,
+.markdown-preview-view a.external-link,
+.cm-s-obsidian span.cm-hmd-internal-link {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  color: var(--link-color);
+}
+
+.markdown-preview-view a.internal-link:hover,
+.markdown-preview-view a.external-link:hover {
+  text-decoration-style: solid;
+}
+
+/* ── 4. SQUARE CHECKBOXES & MOBILE TOUCH ERGONOMICS ───────────────────────── */
+input[type="checkbox"].task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 2px;
+  border: 1.5px solid var(--text-muted);
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  background-color: var(--text-normal);
+  border-color: var(--text-normal);
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked::after {
+  background-color: var(--background-primary);
+}
+
+.is-mobile input[type="checkbox"].task-list-item-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  margin-right: 10px;
+}
+
+.is-mobile .markdown-preview-view li.task-list-item,
+.is-mobile .markdown-preview-view li {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+/* ── 5. TABLES, BLOCKQUOTES & MINIMAL BASES ───────────────────────────────── */
+.markdown-preview-view table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-preview-view th,
+.markdown-preview-view td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 6px 10px;
+}
+
+.markdown-preview-view blockquote {
+  border-left: 2px solid var(--blockquote-border-color);
+  background: var(--background-secondary);
+  padding: 8px 14px;
+  border-radius: 2px;
+}
+
+.bases-view .bases-cards-item {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  background: var(--background-secondary);
+  box-shadow: none;
+}
+
+.bases-view .bases-cards-item:hover {
+  border-color: var(--text-normal);
+}

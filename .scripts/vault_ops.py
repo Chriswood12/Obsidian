@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Zero-dependency vault helper for tasks, Colab/Gemini bundling, and integrity checks."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def iter_active_notes(include_historical_daily: bool = False) -> list[pathlib.Path]:
+    notes: list[pathlib.Path] = []
+    for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
+        p = ROOT / name
+        if p.exists():
+            notes.append(p)
+    for folder in ("Inbox", "Notes"):
+        d = ROOT / folder
+        if d.exists():
+            notes.extend(sorted(d.rglob("*.md")))
+    daily = ROOT / "Daily"
+    if daily.exists():
+        for p in sorted(daily.glob("*.md")):
+            if include_historical_daily or p.stem >= "2026-12-17":
+                notes.append(p)
+    return notes
+
+
+def cmd_tasks() -> int:
+    targets: list[pathlib.Path] = []
+    for folder in ("Notes", "Inbox"):
+        d = ROOT / folder
+        if d.exists():
+            targets.extend(sorted(d.rglob("*.md")))
+
+    total = 0
+    for path in targets:
+        rel = path.relative_to(ROOT).as_posix()
+        open_lines = []
+        for idx, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if re.match(r"^\s*-\s*\[\s\]\s+", line):
+                open_lines.append((idx, line.strip()))
+        if open_lines:
+            print(f"## {rel}")
+            for idx, text in open_lines:
+                print(f"  L{idx}: {text}")
+            total += len(open_lines)
+            print()
+
+    if total == 0:
+        print("No open tasks found in Notes/ or Inbox/.")
+    else:
+        print(f"Total open tasks: {total}")
+    return 0
+
+
+def cmd_bundle(out_path: str | None) -> int:
+    sections: list[str] = []
+    for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
+        p = ROOT / name
+        if p.exists():
+            sections.append(f"<!-- FILE: {name} -->\n\n{p.read_text(encoding='utf-8').strip()}")
+
+    notes_dir = ROOT / "Notes"
+    if notes_dir.exists():
+        for p in sorted(notes_dir.rglob("*.md")):
+            rel = p.relative_to(ROOT).as_posix()
+            sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
+
+    daily_dir = ROOT / "Daily"
+    if daily_dir.exists():
+        recent_daily = sorted(daily_dir.glob("*.md"))[-7:]
+        for p in recent_daily:
+            rel = p.relative_to(ROOT).as_posix()
+            sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
+
+    bundle_text = "\n\n---\n\n".join(sections) + "\n"
+    if out_path is None or out_path == "-":
+        sys.stdout.write(bundle_text)
+    else:
+        dest = pathlib.Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(bundle_text, encoding="utf-8")
+        print(f"Wrote {len(bundle_text)} bytes ({len(sections)} files) to {dest}")
+    return 0
+
+
+def strip_code(text: str) -> str:
+    text = re.sub(r"```[\s\S]*?```", "", text)
+    text = re.sub(r"`[^`\n]+`", "", text)
+    return text
+
+
+def cmd_check() -> int:
+    errors: list[str] = []
+
+    # 1. Validate all JSON files in .obsidian/
+    obsidian_dir = ROOT / ".obsidian"
+    json_files = sorted(obsidian_dir.rglob("*.json")) if obsidian_dir.exists() else []
+    if not json_files:
+        errors.append("No JSON files found under .obsidian/")
+    for jf in json_files:
+        try:
+            json.loads(jf.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"Invalid JSON in {jf.relative_to(ROOT)}: {exc}")
+
+    # 2. Verify .base files exist and contain views/filters
+    base_files = sorted(ROOT.rglob("*.base"))
+    if not base_files:
+        errors.append("No .base files found in vault")
+    for bf in base_files:
+        txt = bf.read_text(encoding="utf-8")
+        if "views:" not in txt or "filters:" not in txt:
+            errors.append(f"Missing views/filters in {bf.relative_to(ROOT)}")
+
+    # 3. Verify zero dataviewjs or task-query blocks in active notes (and all Daily/)
+    for md in iter_active_notes(include_historical_daily=True):
+        txt = md.read_text(encoding="utf-8")
+        if re.search(r"```(?:dataviewjs|dataview|task-query)\b", txt, re.IGNORECASE):
+            errors.append(f"Disallowed query block in {md.relative_to(ROOT)}")
+
+    # 4. Verify all [[wikilinks]] in active notes resolve to existing vault files
+    all_files = {
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*")
+        if p.is_file() and ".git" not in p.parts
+    }
+    by_stem: dict[str, list[str]] = {}
+    for rel in all_files:
+        p = pathlib.Path(rel)
+        if p.suffix == ".md":
+            by_stem.setdefault(p.stem, []).append(rel)
+
+    for md in iter_active_notes(include_historical_daily=False):
+        cleaned = strip_code(md.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]", cleaned):
+            target = m.group(1).strip()
+            if target in all_files or (target + ".md") in all_files or target in by_stem:
+                continue
+            errors.append(f"Broken wikilink [[{target}]] in {md.relative_to(ROOT)}")
+
+    if errors:
+        for err in errors:
+            print(f"[FAIL] {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[PASS] Checked {len(json_files)} .obsidian JSON files, "
+        f"{len(base_files)} .base file(s), zero query blocks, and all active wikilinks."
+    )
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Obsidian vault helper CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("tasks", help="List open - [ ] tasks across Notes/ and Inbox/")
+    bundle_p = sub.add_parser("bundle", help="Bundle vault Markdown into one context file")
+    bundle_p.add_argument("--out", default=None, help="Output file path (default: stdout)")
+    sub.add_parser("check", help="Validate JSON configs, .base files, syntax, and wikilinks")
+
+    args = parser.parse_args()
+    if args.cmd == "tasks":
+        return cmd_tasks()
+    if args.cmd == "bundle":
+        return cmd_bundle(args.out)
+    if args.cmd == "check":
+        return cmd_check()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

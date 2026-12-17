@@ -59,4 +59,4 @@ Add any quote from a book or lecture at the bottom using `- "Quote." — Author 
 *Drop new lines below as `- "Quote text." — Author ([[Note]])`:*
 
 ---
-Back to [[Home]] · [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Notes.base|Notes]]
+[[NOW]] · [[Notes/Books/Books.base|Books]]

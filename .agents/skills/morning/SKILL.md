@@ -1,0 +1,22 @@
+---
+name: morning
+description: Refresh NOW.md and optionally today's Daily note from Google Calendar, important Gmail, and open vault tasks in Europe/Copenhagen timezone.
+---
+
+# Morning Briefing Skill
+
+Give Chris a calm, zero-noise snapshot of today in `Europe/Copenhagen`.
+
+## Workflow
+
+1. Resolve today's date in `Europe/Copenhagen`.
+2. Run `python3 .scripts/vault_ops.py tasks` to see open tasks across `Notes/` and `Inbox/`.
+3. Check today's and the next 2 days' events via `gcalendar` (read-only), and scan recent important/unread `gmail` threads for actionable deadlines (school `msn26gr2`, ProTreatment physio, apprenticeship replies).
+4. Update `NOW.md`:
+   - Set `*<Day DD Mon YYYY> · Aarhus*` under `# NOW`.
+   - Update `## Today` with today's key calendar items and link `[[Daily/YYYY-MM-DD|Daily note]]`.
+   - Refresh `## Focus` with up to 3 concise 1-line pointers to active notes in `Notes/` (never duplicate `- [ ]` checkboxes into `NOW.md`).
+   - Keep `NOW.md` under 25 lines total.
+5. Create or update `Daily/YYYY-MM-DD.md` with brief plain-Markdown context (schedule + notable email updates) if needed.
+6. **External safety:** Never send emails, trash Gmail messages, or modify Google Calendar events with external guests without Chris's explicit approval.
+7. Run `python3 .scripts/vault_ops.py check`.

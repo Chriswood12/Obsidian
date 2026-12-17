@@ -1,8 +1,9 @@
 {
-  "attachmentFolderPath": "Attachments",
+  "attachmentFolderPath": "Files",
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,
   "newFileLocation": "folder",
   "newFileFolderPath": "Inbox",
-  "readableLineLength": true
+  "readableLineLength": true,
+  "propertiesInDocument": "hidden"
 }

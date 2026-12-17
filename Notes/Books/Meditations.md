@@ -8,7 +8,7 @@ status: finished
 author:
   - Marcus Aurelius
 media_type: book
-cover: "[[Attachments/Covers/meditations.jpg]]"
+cover: "[[Files/Covers/meditations.jpg]]"
 rating: 5
 ---
 
@@ -34,4 +34,4 @@ Private philosophical journals of Roman Emperor Marcus Aurelius, written during 
 - 
 
 ---
-Back to [[Notes/Books/Books.base|Bookshelf]] · [[Notes/Stoic Quotes|Stoic Quotes]] · [[Home]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
