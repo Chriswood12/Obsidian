@@ -12,7 +12,7 @@ updated: 2026-12-18
 ## Focus
 - [[Teknologi Rettelser og Afvigelser]] — update sofabord sokkel to `60x45` on drawings (1 open task)
 - [[Søg læreplads]] — apply to Rts & Bygholm; follow up with Fr Madsen, Brødsgård, Skovby
-- [[Health & Physio]] — treatment ended with Louise (ProTreatment); close out rebook task
+- [[Daily News Briefing Idea]] — pick daily news sources (DR.dk + BBC/CNN vs. Ground News)
 
 ## Scratchpad
 *Drop anything here on Pixel or Mac — ask the agent to "triage" whenever you want it sorted.*

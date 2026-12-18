@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # INDEX
@@ -9,15 +9,16 @@ updated: 2026-12-17
 - [[Søg læreplads]] — Apprenticeship outreach status and next actions (`msn26gr2`)
 - [[Studie - Teknologi]] — Classes (`Mon–Fri 07:55–14:00`, Lokale `22.15`) and links
 - [[Teknologi Rettelser og Afvigelser]] — Drawing, material list, and operations card corrections
-- [[Health & Physio]] — ProTreatment Aarhus N physio notes and rebooking task
+- [[Health & Physio]] — ProTreatment Aarhus N physio notes (treatment ended 2026-12-18) and recovery log
 - [[Health Metrics Log]] — Synced wearable sleep, steps, HRV, and workout metrics
 - [[Fujifilm Photo Website]] — Draft plan for Google 1 TB-backed photo gallery
+- [[Daily News Briefing Idea]] — Idea to add daily news (DR.dk, BBC, CNN, or Ground News) to Morning Briefing
 
 ## Reference
 
 - [[Notes/Books/Books.base|Books]] — 14 books (*currently reading:* [[Notes/Books/Rhythm of War|Rhythm of War]])
 - [[Notes/Stoic Quotes|Stoic Quotes]] — Marcus Aurelius, Seneca, and Epictetus commonplace book
-- [[Daily/2026-12-17|Daily Notes]] — Chronological daily log (`Daily/YYYY-MM-DD.md`)
+- [[Daily/2026-12-18|Daily Notes]] — Chronological daily log (`Daily/YYYY-MM-DD.md`)
 
 ## Folders
 
