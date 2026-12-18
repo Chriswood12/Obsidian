@@ -8,7 +8,7 @@
   "outgoing-link": false,
   "tag-pane": false,
   "footnotes": false,
-  "properties": true,
+  "properties": false,
   "page-preview": false,
   "daily-notes": true,
   "templates": false,

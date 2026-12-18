@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
 /* ============================================================================
    Typewriter Monochrome — Pure Black & White Minimalist CSS Snippet
    Zero community theme required. Works identically in Light and Dark mode.
@@ -5,9 +7,9 @@
 
 /* ── 1. MONOSPACE TYPEWRITER TYPOGRAPHY & FLAT GEOMETRY ───────────────────── */
 body {
-  --font-text-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
-  --font-interface-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
-  --font-monospace-theme: "iA Writer Mono", "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --font-text-theme: "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --font-interface-theme: "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", ui-monospace, "Courier New", monospace;
   --radius-s: 2px;
   --radius-m: 3px;
   --radius-l: 4px;
