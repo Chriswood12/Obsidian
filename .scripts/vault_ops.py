@@ -4,12 +4,24 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import pathlib
 import re
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+NEWS_FEEDS = (
+    ("DR.dk (Indland)", "https://www.dr.dk/nyheder/service/feeds/indland"),
+    ("DR.dk (Udland)", "https://www.dr.dk/nyheder/service/feeds/udland"),
+    (
+        "BBC News",
+        "https://news.google.com/rss/search?q=site:bbc.com/news+when:1d&hl=en-GB&gl=GB&ceid=GB:en",
+    ),
+)
 
 
 def iter_active_notes(include_historical_daily: bool = False) -> list[pathlib.Path]:
@@ -156,6 +168,28 @@ def cmd_check() -> int:
     return 0
 
 
+def cmd_news(limit: int = 3) -> int:
+    """Fetch top headlines from DR.dk and BBC News RSS feeds."""
+    for name, url in NEWS_FEEDS:
+        print(f"## {name}")
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                root = ET.fromstring(resp.read())
+            items = root.findall(".//item")[:limit]
+            if not items:
+                print("- *(no headlines returned)*")
+            for item in items:
+                raw_title = (item.findtext("title") or "").strip()
+                title = html.unescape(re.sub(r"\s+-\s+BBC$", "", raw_title))
+                link = (item.findtext("link") or "").strip()
+                print(f"- [{title}]({link})" if link else f"- {title}")
+        except Exception as exc:
+            print(f"- *(feed unavailable: {exc})*")
+        print()
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Obsidian vault helper CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -163,6 +197,8 @@ def main() -> int:
     bundle_p = sub.add_parser("bundle", help="Bundle vault Markdown into one context file")
     bundle_p.add_argument("--out", default=None, help="Output file path (default: stdout)")
     sub.add_parser("check", help="Validate JSON configs, .base files, syntax, and wikilinks")
+    news_p = sub.add_parser("news", help="Fetch top DR.dk and BBC News headlines")
+    news_p.add_argument("--limit", type=int, default=3, help="Headlines per feed (default: 3)")
 
     args = parser.parse_args()
     if args.cmd == "tasks":
@@ -171,6 +207,8 @@ def main() -> int:
         return cmd_bundle(args.out)
     if args.cmd == "check":
         return cmd_check()
+    if args.cmd == "news":
+        return cmd_news(args.limit)
     return 1
 
 

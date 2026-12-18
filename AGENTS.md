@@ -16,12 +16,13 @@
 - `Daily/` — Chronological daily notes (`YYYY-MM-DD.md`)
 - `Notes/` — All permanent notes flat in one folder + `Notes/Books/` (`Books.base`)
 - `Files/` — Images and `Files/Covers/`
+- `Templates/` — Pure-Markdown note templates
 
 ## Operating Rules
 
 - **Progressive disclosure:** Always read [[NOW]] and [[INDEX]] first; open files in `Notes/` only when relevant.
 - **Act to reduce friction:** Triage `Inbox/` and `NOW.md` `## Scratchpad`, standardize links with `[[wikilinks]]`, keep [[NOW]] under 25 lines, and update [[INDEX]] whenever notes are added, renamed, or finished.
-- **Pure Markdown only:** ZERO community plugins, ZERO `dataviewjs`, ZERO `task-query`, ZERO inline Dataview fields (`[due:: ...]`), ZERO Templater syntax (`<% %>`).
+- **Pure Markdown only:** Keep notes pure Markdown with ZERO `dataviewjs`, ZERO `task-query`, ZERO inline Dataview fields (`[due:: ...]`), and ZERO Templater syntax (`<% %>`). `omnisearch` is the sole intentional community plugin; do not add other community plugins.
 - **Single source of truth:** Keep each `- [ ]` checkbox in one canonical note inside `Notes/`; never duplicate open checkboxes into [[NOW]] or `Daily/`.
 - **Mobile-first prose:** Keep bullets concise (1–2 lines) and tables compact for Pixel readability.
 - **Never delete real notes silently:** Ask before deleting user-authored content (pre-scratch vault history is preserved in Git tag `legacy-backup` / commit `427e68f`).
@@ -38,6 +39,7 @@
   - `python3 .scripts/vault_ops.py tasks` — List all open `- [ ]` tasks across `Notes/` and `Inbox/`
   - `python3 .scripts/vault_ops.py bundle` — Build a single plain-Markdown context file for Colab / Gemini
   - `python3 .scripts/vault_ops.py check` — Validate JSON configs, `.base` files, zero plugin syntax, and all `[[wikilinks]]`
+  - `python3 .scripts/vault_ops.py news` — Fetch top `DR.dk` and `BBC News` headlines for Morning Briefing
   - `.scripts/parse_health_connect.py` — Parse Android Health Connect export into [[Health Metrics Log]]
   - `.scripts/colab_vault.ipynb` — Google Colab notebook to query or synthesize the vault with Gemini
 

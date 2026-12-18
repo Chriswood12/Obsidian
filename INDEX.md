@@ -12,7 +12,7 @@ updated: 2026-12-18
 - [[Health & Physio]] — ProTreatment Aarhus N physio notes (treatment ended 2026-12-18) and recovery log
 - [[Health Metrics Log]] — Synced wearable sleep, steps, HRV, and workout metrics
 - [[Fujifilm Photo Website]] — Draft plan for Google 1 TB-backed photo gallery
-- [[Daily News Briefing Idea]] — Idea to add daily news (DR.dk, BBC, CNN, or Ground News) to Morning Briefing
+- [[Daily News Briefing Idea]] — Wired DR.dk + BBC News daily briefing into the `morning` skill
 
 ## Reference
 
@@ -26,6 +26,7 @@ updated: 2026-12-18
 - `Daily/` — Daily logs (`YYYY-MM-DD.md`)
 - `Notes/` — All permanent notes + `Notes/Books/`
 - `Files/` — Images and `Files/Covers/`
+- `Templates/` — Pure-Markdown note templates
 
 ---
 [[NOW]] · [[AGENTS]]

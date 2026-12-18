@@ -17,6 +17,7 @@ Give Chris a calm, zero-noise snapshot of today in `Europe/Copenhagen`.
    - Update `## Today` with today's key calendar items and link `[[Daily/YYYY-MM-DD|Daily note]]`.
    - Refresh `## Focus` with up to 3 concise 1-line pointers to active notes in `Notes/` (never duplicate `- [ ]` checkboxes into `NOW.md`).
    - Keep `NOW.md` under 25 lines total.
-5. Create or update `Daily/YYYY-MM-DD.md` with brief plain-Markdown context (schedule + notable email updates) if needed.
-6. **External safety:** Never send emails, trash Gmail messages, or modify Google Calendar events with external guests without Chris's explicit approval.
-7. Run `python3 .scripts/vault_ops.py check`.
+5. Fetch 3–5 concise, zero-noise daily headlines from **DR.dk** (Denmark) and **BBC News** (international) via `python3 .scripts/vault_ops.py news --limit 3`.
+6. Create or update `Daily/YYYY-MM-DD.md` with brief plain-Markdown context (schedule, notable email updates, and a compact `## News` section with the 3–5 headlines) if needed.
+7. **External safety:** Never send emails, trash Gmail messages, or modify Google Calendar events with external guests without Chris's explicit approval.
+8. Run `python3 .scripts/vault_ops.py check`.

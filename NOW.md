@@ -12,7 +12,7 @@ updated: 2026-12-18
 ## Focus
 - [[Teknologi Rettelser og Afvigelser]] — update sofabord sokkel to `60x45` on drawings (1 open task)
 - [[Søg læreplads]] — apply to Rts & Bygholm; follow up with Fr Madsen, Brødsgård, Skovby
-- [[Daily News Briefing Idea]] — pick daily news sources (DR.dk + BBC/CNN vs. Ground News)
+- [[Fujifilm Photo Website]] — pick Google storage & low-friction upload workflow
 
 ## Scratchpad
 *Drop anything here on Pixel or Mac — ask the agent to "triage" whenever you want it sorted.*
