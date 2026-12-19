@@ -32,7 +32,7 @@
 
 - **Skills (`.agents/skills/`):**
   - `triage` — Sort `Inbox/` drops and `NOW.md` `## Scratchpad` into `Notes/`, create solo Google Calendar events and Gmail drafts when asked, and update [[INDEX]] and [[NOW]]
-  - `agent-command` — Execute inline `@agent` checkboxes from any note (in-place replies, deep research notes, Gmail drafts, solo Calendar events)
+  - `agent-command` — Execute inline `@agent` triggers (plain line or checkbox) from any note (in-place replies, deep research notes, Gmail drafts, solo Calendar events)
   - `morning` — Refresh [[NOW]] and today's `Daily/` note from Google Calendar, Gmail, and open tasks
   - `health` — Sync Google Drive `Health data/Health Connect.zip` into [[Health Metrics Log]]
   - `vault-sync-gemini` — Export clean one-way Markdown bundle for Google Colab, NotebookLM, or Gemini Agent

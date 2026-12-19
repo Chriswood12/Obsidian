@@ -1,18 +1,18 @@
 ---
 name: agent-command
-description: Execute inline @agent commands checked off in any Obsidian note, writing concise answers in-place, creating linked research notes, and handling Gmail/Calendar power actions.
+description: Execute inline @agent commands (plain or checkbox) in any Obsidian note, writing concise answers in-place, creating linked research notes, and handling Gmail/Calendar power actions.
 ---
 
 # Agent Command Skill
 
-Execute a single `- [x] @agent ...` command directly inside the note where Chris wrote it, giving him full agent power right from Obsidian on Pixel or Mac.
+Execute a single `@agent ...` command (plain `@agent ...`, `- @agent ...`, or `- [x] @agent ...`) directly inside the note where Chris wrote it, giving him full agent power right from Obsidian on Pixel or Mac.
 
 ## Expected Inputs
 
 The caller (`vault_brain.py`) provides:
 
 - **Target note path** (relative to the vault root, e.g., `Notes/Study/Teknologi Rettelser og Afvigelser.md`)
-- **Exact trigger line** (e.g., `- [x] @agent research: best joinery for an oak coffee table apron · *Working…*`)
+- **Exact trigger line** (e.g., `@agent research: best joinery for an oak coffee table apron · *Working…*`, `- @agent ... · *Working…*`, or `- [x] @agent ... · *Working…*`)
 - **Command prompt** (the text after `@agent`)
 
 ## Workflow
@@ -30,5 +30,5 @@ The caller (`vault_brain.py`) provides:
      - Keep each open `- [ ]` checkbox in one canonical note inside `Notes/`; never duplicate open checkboxes into `NOW.md` or `Daily/`.
      - Keep all notes pure Markdown (zero `dataview`, zero `dataviewjs`, zero `task-query`, zero inline Dataview fields, zero Templater syntax).
      - Use `[[wikilinks]]` and keep `NOW.md` under 25 lines if touched.
-3. **CRITICAL — Do NOT touch the trigger line itself:** Leave the `- [x] @agent ... · *Working…*` line completely unmodified (do not edit, uncheck, reword, or remove it). `vault_brain.py` owns updating that exact line to `· *done HH:MM ✓*` (or `· *failed HH:MM*`) after `agy` exits.
+3. **CRITICAL — Do NOT touch the trigger line itself:** Leave the `@agent ... · *Working…*` line (plain, bulleted, or checkbox) completely unmodified — do not edit, uncheck, reword, or remove it. `vault_brain.py` owns updating that exact line to `· *done HH:MM ✓*` (or `· *failed HH:MM*`) after `agy` exits.
 4. **Verify:** Run `python3 .scripts/vault_ops.py check` before finishing and fix any broken wikilink or validation error you introduced.

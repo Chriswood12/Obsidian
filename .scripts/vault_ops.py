@@ -48,6 +48,8 @@ TRIGGER_LINE_RE = re.compile(
 )
 TRIAGE_ACTIVE_RE = re.compile(r"^\s*[-*]\s*\[[xX]\]\s+Triage to Agent\b(.*)$")
 AGENT_CMD_ACTIVE_RE = re.compile(r"^\s*[-*]\s*\[[xX]\]\s+@agent\b(.*)$", re.IGNORECASE)
+CHECKBOX_PREFIX_RE = re.compile(r"^\s*[-*]\s*\[[ xX]\]")
+PLAIN_AGENT_RE = re.compile(r"^\s*(?:[-*]\s+)?@agent\b(.*)$", re.IGNORECASE)
 STATUS_SUFFIX_RE = re.compile(r"\s*·\s*\*[^*\n]+\*\s*$")
 DEEP_PREFIX_RE = re.compile(r"^(?:deep|research)\s*:\s*", re.IGNORECASE)
 EXCLUDED_PARTS = frozenset({".git", ".obsidian", ".scripts", ".agents", ".trash", "Templates"})
@@ -99,6 +101,7 @@ def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
                     found.append(
                         {
                             "kind": "triage",
+                            "trigger_style": "checkbox",
                             "path": rel,
                             "line_no": idx,
                             "line": line,
@@ -128,6 +131,44 @@ def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
                 found.append(
                     {
                         "kind": "command",
+                        "trigger_style": "checkbox",
+                        "path": rel,
+                        "line_no": idx,
+                        "line": line,
+                        "prompt": prompt,
+                        "effort": effort,
+                        "timeout": timeout,
+                    }
+                )
+                continue
+
+            if CHECKBOX_PREFIX_RE.match(line):
+                continue
+            after_bullet = re.sub(r"^\s*[-*]\s+", "", line).lstrip()
+            if after_bullet.startswith("`"):
+                continue
+            m_plain = PLAIN_AGENT_RE.match(line)
+            if m_plain:
+                if (
+                    "· *Working…*" in line
+                    or "· *done " in line
+                    or "· *failed " in line
+                ):
+                    continue
+                prompt = STATUS_SUFFIX_RE.sub("", m_plain.group(1)).strip()
+                prompt = re.sub(r"^[:\-–—]+\s*", "", prompt)
+                if len(prompt) < 2:
+                    continue
+                if DEEP_PREFIX_RE.match(prompt):
+                    effort = "high"
+                    timeout = "15m"
+                else:
+                    effort = "medium"
+                    timeout = "10m"
+                found.append(
+                    {
+                        "kind": "command",
+                        "trigger_style": "plain",
                         "path": rel,
                         "line_no": idx,
                         "line": line,

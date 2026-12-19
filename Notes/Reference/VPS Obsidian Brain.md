@@ -24,21 +24,24 @@ Always-on Ubuntu 24.04 (`x86_64`) VPS setup that keeps [[NOW]], `Inbox/`, and ev
 
 ## Power Commands Cheat Sheet
 
-All triggers are plain Markdown checkboxes — ignored by `vault_ops.py tasks` so they never clutter your real to-do list.
+No checkboxes needed — just type or dictate **`@agent ...`** on its own line in **any note** and stop typing for ~8 seconds.
 
+- **Ask / edit / draft in ANY note (auto-fires after ~8s pause):**
+  - `@agent summarize these notes into 3 bullet points`
+  - `- @agent draft a Danish reply in Gmail asking about workshop hours`
+  - `@agent add a solo calendar event Friday 14:00 check oak boards`
+- **Deep research & web / URL / PDF summaries (`high` effort, `15m` timeout):**
+  - `@agent research: best joinery for an oak coffee table apron`
+  - `@agent deep: summarize https://... into a linked note`
+- **Drafting without firing / optional checkboxes:**
+  - `- [ ] @agent ...` stays paused as a draft until you check it off (ignored by `vault_ops.py tasks`).
+  - `- [x] @agent ...` fires immediately (~2.5s debounce).
 - **Triage Inbox & Scratchpad (in [[NOW]]):**
   - `- [x] Triage to Agent` → daemon runs `triage`, stamps `· *last: HH:MM ✓*` (or `· *failed HH:MM*`).
-- **Ask / edit / draft in ANY note:**
-  - `- [x] @agent summarize these notes into 3 bullet points`
-  - `- [x] @agent draft a Danish reply in Gmail asking about workshop hours`
-  - `- [x] @agent add a solo calendar event Friday 14:00 check oak boards`
-- **Deep research & web / URL / PDF summaries (`high` effort, `15m` timeout):**
-  - `- [x] @agent research: best joinery for an oak coffee table apron`
-  - `- [x] @agent deep: summarize https://... into a linked note`
 - **Status lifecycle on `@agent` lines:**
   - Claimed: `· *Working…*`
-  - Success: stays checked `[x]` with `· *done HH:MM ✓*`
-  - Failure: unchecks `[ ]` with `· *failed HH:MM*` (tap to retry!)
+  - Success: `· *done HH:MM ✓*` (keeps `[x]` if you used a checkbox)
+  - Failure: `· *failed HH:MM*` (unchecks `[ ]` if you used a checkbox so you can tap to retry)
 
 ## Quick Deploy Checklist
 
@@ -70,7 +73,7 @@ All triggers are plain Markdown checkboxes — ignored by `vault_ops.py tasks` s
    - On VPS: `agy --hub`
    - Open `http://localhost:4400` on Mac and connect Google in Plugins Manager (`gcalendar`, `gmail`, `gdrive`, `gdocs`), then `Ctrl+C`.
 5. **Optional Pixel push notifications:** Edit `~/.config/obsidian-brain/env` to add `NTFY_TOPIC` and restart `obsidian-brain.service`.
-6. **Test from Pixel:** Check `- [x] @agent say hi` in a note and confirm `· *done HH:MM ✓*` appears within seconds.
+6. **Test from Pixel:** Type `@agent say hi` in any note (waits ~8s, no checkbox needed) and confirm `· *done HH:MM ✓*` appears.
 7. **Retire old Mac watcher:** On your Mac, run `.scripts/vps/retire_mac_watcher.sh` (backs up the plist to `.bak`).
 
 ## Scheduled Timers (`Europe/Copenhagen`)

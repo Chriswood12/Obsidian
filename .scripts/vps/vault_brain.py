@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -173,6 +174,10 @@ def strip_status(line: str) -> str:
     return STATUS_SUFFIX_RE.sub("", line).rstrip()
 
 
+CHECKBOX_PREFIX_RE = re.compile(r"^\s*[-*]\s*\[[ xX]\]")
+OPTIONAL_PREFIX_RE = re.compile(r"^\s*(?:[-*]\s*(?:\[[ xX]\]\s*)?)?")
+
+
 def find_line_index(lines: list[str], preferred_idx: int, target_line: str) -> int | None:
     if 0 <= preferred_idx < len(lines) and lines[preferred_idx] == target_line:
         return preferred_idx
@@ -180,10 +185,10 @@ def find_line_index(lines: list[str], preferred_idx: int, target_line: str) -> i
         if line == target_line:
             return i
     core = strip_status(target_line)
-    core_body = re.sub(r"^\s*[-*]\s*\[[ xX]\]\s*", "", core)
+    core_body = OPTIONAL_PREFIX_RE.sub("", core)
     for i, line in enumerate(lines):
         if "· *Working…*" in line:
-            cand_body = re.sub(r"^\s*[-*]\s*\[[ xX]\]\s*", "", strip_status(line))
+            cand_body = OPTIONAL_PREFIX_RE.sub("", strip_status(line))
             if cand_body == core_body:
                 return i
     return None
@@ -212,11 +217,14 @@ def finalize_command(note_path: pathlib.Path, line_no: int, claimed_line: str, o
         log(f"WARNING: Could not find claimed trigger line in {note_path} to mark final status.")
         return
     base = strip_status(lines[idx])
+    is_checkbox = bool(CHECKBOX_PREFIX_RE.match(base))
     if ok:
-        base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [x]", base, count=1)
+        if is_checkbox:
+            base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [x]", base, count=1)
         lines[idx] = f"{base} · *done {stamp} ✓*"
     else:
-        base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [ ]", base, count=1)
+        if is_checkbox:
+            base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [ ]", base, count=1)
         lines[idx] = f"{base} · *failed {stamp}*"
     atomic_write_text(note_path, join_preserve_eol(lines, has_nl))
 
@@ -275,14 +283,54 @@ def run_agy(vault_dir: pathlib.Path, prompt: str, effort: str, timeout_str: str)
         return 1
 
 
-def process_one_trigger(vault_dir: pathlib.Path, vault_ops, dry_run: bool) -> bool:
+def is_trigger_settled(vault_dir: pathlib.Path, trigger: dict[str, object], plain_debounce: float) -> tuple[bool, float]:
+    if str(trigger.get("trigger_style", "checkbox")) != "plain" or plain_debounce <= 0:
+        return True, 0.0
+    target = vault_dir / str(trigger["path"])
+    try:
+        age = time.time() - target.stat().st_mtime
+    except OSError:
+        return False, plain_debounce
+    remaining = plain_debounce - age
+    return (remaining <= 0), max(0.0, remaining)
+
+
+def select_ready_trigger(
+    vault_dir: pathlib.Path,
+    triggers: list[dict[str, object]],
+    plain_debounce: float,
+    wait_if_once: bool = False,
+) -> dict[str, object] | None:
+    if not triggers:
+        return None
+    for t in triggers:
+        settled, _remaining = is_trigger_settled(vault_dir, t, plain_debounce)
+        if settled:
+            return t
+    if wait_if_once:
+        t = triggers[0]
+        _settled, remaining = is_trigger_settled(vault_dir, t, plain_debounce)
+        if remaining > 0:
+            threading.Event().wait(remaining)
+        return t
+    return None
+
+
+def process_one_trigger(
+    vault_dir: pathlib.Path,
+    vault_ops,
+    dry_run: bool,
+    plain_debounce: float = 8.0,
+    wait_if_once: bool = False,
+) -> bool:
     """Process a single active trigger. Returns True if one was found/handled."""
     triggers = vault_ops.scan_triggers(vault_dir)
-    if not triggers:
+    t = select_ready_trigger(vault_dir, triggers, plain_debounce, wait_if_once=wait_if_once)
+    if t is None:
         return False
 
-    t = triggers[0]
     kind = str(t["kind"])
+    style = str(t.get("trigger_style", "checkbox"))
     rel_path = str(t["path"])
     line_no = int(t["line_no"])
     line = str(t["line"])
@@ -292,7 +340,7 @@ def process_one_trigger(vault_dir: pathlib.Path, vault_ops, dry_run: bool) -> bo
     target = vault_dir / rel_path
 
     if dry_run:
-        log(f"[DRY-RUN] Would run {kind} (effort={effort}, timeout={timeout_str}) on {rel_path}:{line_no} -> {prompt_text or '(triage)'}")
+        log(f"[DRY-RUN] Would run {kind}/{style} (effort={effort}, timeout={timeout_str}) on {rel_path}:{line_no} -> {prompt_text or '(triage)'}")
         return True
 
     if kind == "triage":
@@ -345,6 +393,7 @@ def acquire_and_drain(
     debounce: float,
     dry_run: bool,
     once: bool,
+    plain_debounce: float = 8.0,
 ) -> int:
     if dry_run:
         triggers = vault_ops.scan_triggers(vault_dir)
@@ -352,16 +401,22 @@ def acquire_and_drain(
             log("[DRY-RUN] No active triggers found.")
             return 0
         for t in triggers:
+            style = t.get("trigger_style", "checkbox")
             log(
-                f"[DRY-RUN] Detected {t['kind']} (effort={t['effort']}, timeout={t['timeout']}) "
+                f"[DRY-RUN] Detected {t['kind']}/{style} (effort={t['effort']}, timeout={t['timeout']}) "
                 f"at {t['path']}:{t['line_no']} -> {t['prompt'] or '(triage)'}"
             )
         return 0
 
-    if not vault_ops.scan_triggers(vault_dir):
+    triggers = vault_ops.scan_triggers(vault_dir)
+    if not triggers:
         return 0
 
-    if debounce > 0:
+    ready = select_ready_trigger(vault_dir, triggers, plain_debounce, wait_if_once=once)
+    if ready is None:
+        return 0
+
+    if debounce > 0 and str(ready.get("trigger_style", "checkbox")) == "checkbox":
         threading.Event().wait(debounce)
 
     lock_file.parent.mkdir(parents=True, exist_ok=True)
@@ -370,7 +425,13 @@ def acquire_and_drain(
         fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
         try:
             while True:
-                if not process_one_trigger(vault_dir, vault_ops, dry_run=False):
+                if not process_one_trigger(
+                    vault_dir,
+                    vault_ops,
+                    dry_run=False,
+                    plain_debounce=plain_debounce,
+                    wait_if_once=once,
+                ):
                     break
                 handled += 1
                 if once:
@@ -439,7 +500,8 @@ def parse_args() -> argparse.Namespace:
     mode.add_argument("--once", action="store_true", help="Scan once, process pending triggers, exit")
     p.add_argument("--dry-run", action="store_true", help="Log detected triggers without editing or running agy")
     p.add_argument("--poll-interval", type=float, default=3.0, help="Fallback poll interval in seconds")
-    p.add_argument("--debounce", type=float, default=2.5, help="Wait seconds after trigger detection for sync flush")
+    p.add_argument("--debounce", type=float, default=2.5, help="Wait seconds after checkbox trigger detection for sync flush")
+    p.add_argument("--plain-debounce", type=float, default=8.0, help="Idle seconds before firing plain @agent lines")
     p.add_argument("--lock-file", type=pathlib.Path, default=default_lock, help="Shared flock file path")
     return p.parse_args()
 
@@ -454,7 +516,15 @@ def main() -> int:
     vault_ops = load_vault_ops(vault_dir)
 
     if args.once:
-        acquire_and_drain(vault_dir, vault_ops, args.lock_file, args.debounce, args.dry_run, once=False)
+        acquire_and_drain(
+            vault_dir,
+            vault_ops,
+            args.lock_file,
+            args.debounce,
+            args.dry_run,
+            once=True,
+            plain_debounce=args.plain_debounce,
+        )
         return 0
 
     stop_event = threading.Event()
@@ -469,17 +539,36 @@ def main() -> int:
     signal.signal(signal.SIGINT, handle_signal)
 
     proc, _thread = start_inotify_thread(vault_dir, wake_event, stop_event)
-    log(f"Obsidian Brain started (vault={vault_dir}, poll={args.poll_interval}s, debounce={args.debounce}s).")
+    log(
+        f"Obsidian Brain started (vault={vault_dir}, poll={args.poll_interval}s, "
+        f"debounce={args.debounce}s, plain_debounce={args.plain_debounce}s)."
+    )
 
     try:
         # Initial scan on startup
-        acquire_and_drain(vault_dir, vault_ops, args.lock_file, args.debounce, args.dry_run, once=False)
+        acquire_and_drain(
+            vault_dir,
+            vault_ops,
+            args.lock_file,
+            args.debounce,
+            args.dry_run,
+            once=False,
+            plain_debounce=args.plain_debounce,
+        )
         while not stop_event.is_set():
             wake_event.wait(timeout=args.poll_interval)
             wake_event.clear()
             if stop_event.is_set():
                 break
-            acquire_and_drain(vault_dir, vault_ops, args.lock_file, args.debounce, args.dry_run, once=False)
+            acquire_and_drain(
+                vault_dir,
+                vault_ops,
+                args.lock_file,
+                args.debounce,
+                args.dry_run,
+                once=False,
+                plain_debounce=args.plain_debounce,
+            )
     finally:
         if proc is not None and proc.poll() is None:
             proc.terminate()
