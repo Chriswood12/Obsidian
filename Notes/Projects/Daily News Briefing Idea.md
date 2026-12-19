@@ -26,3 +26,6 @@ Incorporate a brief, zero-noise daily news section (3–5 headlines) into `Daily
 
 ---
 [[NOW]] · [[INDEX]]
+
+
+this project can be counted as completed

@@ -8,6 +8,7 @@ status: reading
 author:
   - Brandon Sanderson
 media_type: book
+cover: "[[Files/Covers/wind-and-truth.jpg]]"
 rating: 0
 ---
 

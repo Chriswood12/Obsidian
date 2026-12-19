@@ -23,7 +23,7 @@
 - **Progressive disclosure:** Always read [[NOW]] and [[INDEX]] first; open files in `Notes/` only when relevant.
 - **Act to reduce friction:** Triage `Inbox/` and `NOW.md` `## Scratchpad`, standardize links with `[[wikilinks]]`, keep [[NOW]] under 25 lines, and update [[INDEX]] whenever notes are added, renamed, or finished.
 - **Pure Markdown only:** Keep notes pure Markdown with ZERO `dataviewjs`, ZERO `task-query`, ZERO inline Dataview fields (`[due:: ...]`), and ZERO Templater syntax (`<% %>`). `omnisearch` is the sole intentional community plugin; do not add other community plugins.
-- **Single source of truth:** Keep each `- [ ]` checkbox in one canonical note inside `Notes/`; never duplicate open checkboxes into [[NOW]] or `Daily/` (the `- [ ] Triage to Agent` checkbox in [[NOW]] and inline `- [ ] @agent ...` checkboxes are intentional action triggers, not tasks, and are ignored by `vault_ops.py tasks`).
+- **Single source of truth:** Keep each `- [ ]` checkbox in one canonical note inside `Notes/`; never duplicate open checkboxes into [[NOW]] or `Daily/` (the `- [ ] Triage to Agent` checkbox in [[NOW]] and inline `- [ ] @agent ...` checkboxes are intentional action triggers, not tasks, and are ignored by `vault_ops.py tasks`). Any task added to [[Personlige Opgaver]] must also be mirrored to Google Tasks (`@default`) via `python3 .scripts/gtasks.py add` (with `--due YYYY-MM-DD` when a deadline exists; duplicate check enabled).
 - **Mobile-first prose:** Keep bullets concise (1–2 lines) and tables compact for Pixel readability.
 - **Never delete real notes silently:** Ask before deleting user-authored content (pre-scratch vault history is preserved in Git tag `legacy-backup` / commit `427e68f`).
 - **External safety:** Resolve dates in `Europe/Copenhagen`. Creating solo Google Calendar events (no external guests, after duplicate check) and saving Gmail drafts during triage are allowed; never send emails, trash Gmail messages, invite external guests, or modify/delete calendar events with external guests without explicit user approval.
@@ -32,7 +32,8 @@
 
 - **Skills (`.agents/skills/`):**
   - `triage` — Sort `Inbox/` drops and `NOW.md` `## Scratchpad` into `Notes/`, create solo Google Calendar events and Gmail drafts when asked, and update [[INDEX]] and [[NOW]]
-  - `agent-command` — Execute inline `@agent` triggers (plain line or checkbox) from any note (in-place replies, deep research notes, Gmail drafts, solo Calendar events)
+  - `agent-command` — Execute inline `@agent` triggers (plain line or checkbox) from any note (in-place replies, deep research notes, Gmail drafts, solo Calendar events, Google Tasks)
+  - `gtasks` — Read, add, update, and complete Google Tasks via `.scripts/gtasks.py`
   - `morning` — Refresh [[NOW]] and today's `Daily/` note from Google Calendar, Gmail, and open tasks
   - `health` — Sync Google Drive `Health data/Health Connect.zip` into [[Health Metrics Log]]
   - `vault-sync-gemini` — Export clean one-way Markdown bundle for Google Colab, NotebookLM, or Gemini Agent
@@ -41,10 +42,14 @@
   - `python3 .scripts/vault_ops.py triggers [--json]` — List active, unprocessed `Triage to Agent` and `@agent` triggers
   - `python3 .scripts/vault_ops.py bundle` — Build a single plain-Markdown context file for Colab / Gemini
   - `python3 .scripts/vault_ops.py check` — Validate JSON configs, `.base` files, zero plugin syntax, and all `[[wikilinks]]`
+  - `python3 .scripts/gtasks.py` — Zero-dependency Google Tasks CLI (OAuth 2.0 PKCE, auto-refresh, duplicate check)
   - `.scripts/vps/` — Always-on VPS kit (`setup.sh`, `vault_brain.py`, `run_job.sh`, `retire_mac_watcher.sh`, `systemd/` units) — see [[VPS Obsidian Brain]]
   - `.scripts/ob_sync_helper.sh pull|push [DIR]` — Hardened one-shot headless Obsidian Sync helper
   - `.scripts/triage_watcher.sh` — Legacy macOS `launchd` watcher (retire via `.scripts/vps/retire_mac_watcher.sh` once VPS is live)
   - `python3 .scripts/vault_ops.py news` — Fetch top `DR.dk` and `BBC News` headlines for Morning Briefing
+  - `python3 .scripts/vault_ops.py usage` — Print a 1-line Antigravity model quota summary for Morning Briefing
+  - `python3 .scripts/vault_ops.py pick-model [--effort <e>] [--threshold <t>]` — Pick `claude-sonnet-5-5-*` fallback when Gemini quota drops below threshold (default `25%`)
+  - `python3 .scripts/vault_ops.py stale-threads [--min-age <min>] [--json]` — List `Notes/` files with completed `@agent ... · *done HH:MM ✓*` threads ready to fold
   - `.scripts/parse_health_connect.py` — Parse Android Health Connect export into [[Health Metrics Log]]
   - `.scripts/colab_vault.ipynb` — Google Colab notebook to query or synthesize the vault with Gemini
 

@@ -42,6 +42,7 @@ No checkboxes needed — just type or dictate **`@agent ...`** on its own line i
   - Claimed: `· *Working…*`
   - Success: `· *done HH:MM ✓*` (keeps `[x]` if you used a checkbox)
   - Failure: `· *failed HH:MM*` (unchecks `[ ]` if you used a checkbox so you can tap to retry)
+- **Automatic model fallback:** VPS runs default to Gemini and automatically switch to `Claude Sonnet 5.5` (matching `low` / `medium` / `high` effort) when Gemini 5h/weekly quota drops below `25%` (tunable via `OBSIDIAN_BRAIN_FALLBACK_THRESHOLD` / `OBSIDIAN_BRAIN_MODEL` in `~/.config/obsidian-brain/env`).
 
 ## Quick Deploy Checklist
 
@@ -80,9 +81,11 @@ No checkboxes needed — just type or dictate **`@agent ...`** on its own line i
 
 | Time | Service | Action |
 | :--- | :--- | :--- |
+| `*/15 min` | `obsidian-audiobooks.timer` | Scrape & cache `status: to-read` books in `Notes/Books/` → TorBox (zero AI tokens) |
+| `06:50, 20:25` | `obsidian-watchlist.timer` | Sync Stremio library → [[Notes/Watchlist/Watchlist.base|Watchlist]] (zero AI tokens) |
 | `07:00` | `obsidian-morning.timer` | Morning Briefing → [[NOW]], today's `Daily/` note, optional `ntfy` push |
 | `07:15` | `obsidian-health.timer` | Sync Google Drive `Health Connect.zip` → [[Health Metrics Log]] |
-| `20:30` | `obsidian-evening-triage.timer` | Runs `triage` only if `Inbox/` or Scratchpad has items |
+| `20:30` | `obsidian-evening-triage.timer` | Runs `triage` if `Inbox/` or Scratchpad has items **or** folds completed `@agent` threads (`>= 30 min` old) in `Notes/` |
 | `23:30` | `obsidian-git-backup.timer` | Validates vault & pushes clean backup commit to GitHub |
 
 ## Ops & Troubleshooting

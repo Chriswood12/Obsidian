@@ -1,0 +1,9 @@
+[Unit]
+Description=Obsidian TorBox Audiobook Scraper Job
+After=network-online.target obsidian-sync.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/obsidian-brain/env
+Environment=TZ=Europe/Copenhagen
+ExecStart=%h/vault/.scripts/vps/run_job.sh audiobooks

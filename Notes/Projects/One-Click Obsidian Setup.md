@@ -16,3 +16,4 @@ Idé: Lav et one-click setup af dette agentiske Obsidian-vault ([[NOW]], [[INDEX
 ## Tasks
 
 - [ ] Undersøg hvordan et one-click Obsidian-setup kan implementeres, så Anne evt. kan bruge det
+scratch this, dont think this kinda setup is for her

@@ -2,7 +2,7 @@
 type: note
 status: active
 created: 2026-12-11
-updated: 2026-12-17
+updated: 2026-12-19
 tags:
   - quotes
   - stoicism
@@ -24,6 +24,9 @@ Add any quote from a book or lecture at the bottom using `- "Quote." — Author 
 - "If it is not right, do not do it; if it is not true, do not say it." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]])
 - "Dwell on the beauty of life. Watch the stars, and see yourself running with them." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]])
 - "Never let the future disturb you. You will meet it, if you have to, with the same weapons of reason which today arm you against the present." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]])
+- "Men exist for the sake of one another. Teach them then or bear with them." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]] 8.59)
+- "Teach them then, and show them without being angry." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]] 6.27)
+- "And in all cases it is possible for thee to correct by teaching the man who is gone astray; for every man who errs misses his object and is gone astray." — Marcus Aurelius ([[Notes/Books/Meditations|Meditations]] 9.42)
 
 ## Seneca — Letters on Ethics
 

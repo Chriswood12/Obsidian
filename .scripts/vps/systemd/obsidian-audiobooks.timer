@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Notes/Books To Read queue and cache audiobooks on TorBox every 15 minutes
+
+[Timer]
+OnCalendar=*:00/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target

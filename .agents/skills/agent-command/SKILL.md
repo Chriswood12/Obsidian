@@ -23,9 +23,10 @@ The caller (`vault_brain.py`) provides:
    - **Deep Research & Web / URL / PDF Summarization:** Search the web, fetch and summarize URLs, or inspect attached PDFs/files in `Files/` or Google Drive (`gdrive`).
      - For short answers, reply inline beneath the trigger line.
      - For substantial research or summaries, create a clean linked note in the appropriate `Notes/` subfolder (`Study/`, `Health/`, `Projects/`, `Personal/`, or `Reference/`), add minimal YAML (`type`, `status`, `updated: YYYY-MM-DD`), update `INDEX.md`, and place a crisp 2–4 bullet summary plus `[[wikilink]]` directly underneath the trigger line.
-   - **Gmail & Calendar Power Actions:**
+   - **Gmail, Calendar & Google Tasks Power Actions:**
      - Search or summarize threads with `gmail`, and save **Gmail drafts** when requested (in the requested language). **Never** send emails or trash Gmail messages without explicit approval.
      - Inspect schedules with `gcalendar`, and create **solo** Calendar events (checking for duplicates first; all-day if only a date is given, 1 hour default if only a start time is given). **Never** invite external guests or modify/delete shared events without explicit approval.
+     - Manage Google Tasks via `.agents/skills/gtasks/SKILL.md` (`python3 .scripts/gtasks.py`) when requested — listing, adding (with built-in duplicate check), updating, and completing tasks are allowed; **never** delete Google Tasks without explicit approval.
    - **Tasks, Purity & Links:**
      - Keep each open `- [ ]` checkbox in one canonical note inside `Notes/`; never duplicate open checkboxes into `NOW.md` or `Daily/`.
      - Keep all notes pure Markdown (zero `dataview`, zero `dataviewjs`, zero `task-query`, zero inline Dataview fields, zero Templater syntax).

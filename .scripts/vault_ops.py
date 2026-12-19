@@ -4,13 +4,19 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 DEFAULT_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -52,6 +58,19 @@ CHECKBOX_PREFIX_RE = re.compile(r"^\s*[-*]\s*\[[ xX]\]")
 PLAIN_AGENT_RE = re.compile(r"^\s*(?:[-*]\s+)?@agent\b(.*)$", re.IGNORECASE)
 STATUS_SUFFIX_RE = re.compile(r"\s*·\s*\*[^*\n]+\*\s*$")
 DEEP_PREFIX_RE = re.compile(r"^(?:deep|research)\s*:\s*", re.IGNORECASE)
+COMPLETED_AGENT_RE = re.compile(
+    r"^\s*(?:[-*]\s*(?:\[[xX]\]\s*)?)?@agent\b.*·\s*\*done\s+\d{2}:\d{2}\s+✓\*\s*$",
+    re.IGNORECASE,
+)
+STALE_THREAD_EXCLUDED_FILES = frozenset({"Notes/Reference/VPS Obsidian Brain.md"})
+CLAUDE_FALLBACK_BY_EFFORT = {
+    "none": "claude-sonnet-5-5-low",
+    "low": "claude-sonnet-5-5-low",
+    "medium": "claude-sonnet-5-5-medium",
+    "high": "claude-sonnet-5-5-high",
+    "xhigh": "claude-sonnet-5-5-high",
+    "max": "claude-sonnet-5-5-high",
+}
 EXCLUDED_PARTS = frozenset({".git", ".obsidian", ".scripts", ".agents", ".trash", "Templates"})
 
 
@@ -225,6 +244,68 @@ def cmd_triggers(root: pathlib.Path, as_json: bool) -> int:
     return 0
 
 
+def scan_completed_agent_threads(
+    root: pathlib.Path, min_age_minutes: float = 30.0
+) -> list[dict[str, object]]:
+    """Find notes in Notes/ containing completed '@agent ... · *done HH:MM ✓*' lines."""
+    notes_dir = root / "Notes"
+    if not notes_dir.exists():
+        return []
+    now_ts = time.time()
+    min_age_seconds = max(0.0, float(min_age_minutes)) * 60.0
+    items: list[dict[str, object]] = []
+    for path in sorted(notes_dir.rglob("*.md")):
+        rel_parts = path.relative_to(root).parts
+        if any(part.startswith(".") for part in rel_parts):
+            continue
+        rel = path.relative_to(root).as_posix()
+        if rel in STALE_THREAD_EXCLUDED_FILES:
+            continue
+        if min_age_seconds > 0:
+            try:
+                if now_ts - path.stat().st_mtime < min_age_seconds:
+                    continue
+            except OSError:
+                continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+
+        line_nos: list[int] = []
+        in_fence = False
+        for idx, line in enumerate(lines, start=1):
+            stripped = line.lstrip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            after_bullet = re.sub(r"^\s*[-*]\s+", "", line).lstrip()
+            if after_bullet.startswith("`"):
+                continue
+            if COMPLETED_AGENT_RE.match(line):
+                line_nos.append(idx)
+
+        if line_nos:
+            items.append({"path": rel, "count": len(line_nos), "lines": line_nos})
+    return items
+
+
+def cmd_stale_threads(root: pathlib.Path, min_age: float, as_json: bool) -> int:
+    items = scan_completed_agent_threads(root, min_age_minutes=min_age)
+    if as_json:
+        print(json.dumps(items, indent=2, ensure_ascii=False))
+        return 0
+    if not items:
+        print("No notes with stale completed @agent threads.")
+        return 0
+    for item in items:
+        line_list = ", ".join(f"L{n}" for n in item["lines"])
+        print(f"{item['path']} ({item['count']} completed @agent line(s): {line_list})")
+    return 0
+
+
 def cmd_bundle(root: pathlib.Path, out_path: str | None) -> int:
     sections: list[str] = []
     for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
@@ -341,6 +422,190 @@ def cmd_news(limit: int = 3) -> int:
     return 0
 
 
+def fetch_usage_groups() -> tuple[list[dict[str, object]] | None, str | None]:
+    """Query agy usage --json and return (groups, error_message)."""
+    agy_bin = shutil.which("agy")
+    if not agy_bin:
+        fallback = pathlib.Path.home() / ".local" / "bin" / "agy"
+        if fallback.exists():
+            agy_bin = str(fallback)
+    if not agy_bin:
+        return None, "agy CLI unavailable"
+
+    env = os.environ.copy()
+    if sys.platform.startswith("linux") and not env.get("DBUS_SESSION_BUS_ADDRESS"):
+        env.setdefault("SSH_CONNECTION", "127.0.0.1 0 127.0.0.1 22")
+
+    try:
+        proc = subprocess.run(
+            [agy_bin, "usage", "--json"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            env=env,
+            check=False,
+        )
+    except Exception as exc:
+        return None, f"quota unavailable: {exc}"
+
+    if proc.returncode != 0:
+        msg = (proc.stderr or proc.stdout or f"exit {proc.returncode}").strip().splitlines()
+        detail = msg[0][:120] if msg else f"exit {proc.returncode}"
+        return None, f"quota unavailable: {detail}"
+
+    try:
+        payload = json.loads(proc.stdout)
+        groups = payload["command"]["data"]["groups"]
+    except Exception as exc:
+        return None, f"quota parse error: {exc}"
+
+    if not isinstance(groups, list):
+        return None, "quota parse error: groups is not a list"
+
+    return groups, None
+
+
+def parse_threshold(raw: float | str | None, default: float = 0.25) -> float:
+    """Parse a quota threshold expressed as 0..1 or 0..100 percentage."""
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return default
+    try:
+        val = float(raw)
+    except (ValueError, TypeError):
+        return default
+    if val > 1.0:
+        val /= 100.0
+    return max(0.0, min(1.0, val))
+
+
+def select_model(effort: str = "medium", threshold: float | None = None) -> tuple[str | None, str]:
+    """Return (override_model_or_None, reason) based on env overrides and Gemini quota."""
+    override = os.environ.get("OBSIDIAN_BRAIN_MODEL", "").strip()
+    if override:
+        return override, f"using OBSIDIAN_BRAIN_MODEL={override}"
+
+    eff_threshold = (
+        parse_threshold(threshold)
+        if threshold is not None
+        else parse_threshold(os.environ.get("OBSIDIAN_BRAIN_FALLBACK_THRESHOLD"), default=0.25)
+    )
+
+    groups, err = fetch_usage_groups()
+    if groups is None:
+        return None, f"usage unavailable ({err}); using default Gemini"
+
+    gemini_vals: list[float] = []
+    claude_vals: list[float] = []
+    for group in groups:
+        g_name = str(group.get("name") or "").lower()
+        buckets = group.get("buckets") or []
+        is_gemini = "gemini" in g_name or any(
+            str(b.get("id") or "").startswith("gemini-") for b in buckets
+        )
+        is_claude = ("claude" in g_name or "gpt" in g_name) or any(
+            str(b.get("id") or "").startswith("3p-") for b in buckets
+        )
+        for b in buckets:
+            frac = b.get("remaining_fraction")
+            if frac is None:
+                continue
+            fval = float(frac)
+            if is_gemini:
+                gemini_vals.append(fval)
+            elif is_claude:
+                claude_vals.append(fval)
+
+    gemini_min = min(gemini_vals) if gemini_vals else None
+    claude_min = min(claude_vals) if claude_vals else None
+
+    if gemini_min is None:
+        return None, "Gemini quota bucket not found; using default Gemini"
+
+    if gemini_min < eff_threshold:
+        claude_model = CLAUDE_FALLBACK_BY_EFFORT.get(
+            (effort or "medium").lower(), "claude-sonnet-5-5-medium"
+        )
+        if claude_min is None or (claude_min > gemini_min and claude_min > 0.0):
+            return (
+                claude_model,
+                f"Gemini low ({round(gemini_min * 100)}% < {round(eff_threshold * 100)}%); "
+                f"switching to {claude_model} (Claude {round((claude_min or 0.0) * 100)}%)",
+            )
+        return (
+            None,
+            f"Gemini low ({round(gemini_min * 100)}%), but Claude not higher "
+            f"({round(claude_min * 100)}%); keeping default Gemini",
+        )
+
+    return (
+        None,
+        f"Gemini healthy ({round(gemini_min * 100)}% >= {round(eff_threshold * 100)}%); "
+        f"using default Gemini",
+    )
+
+
+def cmd_pick_model(effort: str, threshold_raw: str | None) -> int:
+    thr = parse_threshold(threshold_raw) if threshold_raw is not None else None
+    model, reason = select_model(effort=effort, threshold=thr)
+    print(f"[pick-model] {reason}", file=sys.stderr)
+    if model:
+        print(model)
+    return 0
+
+
+def cmd_usage() -> int:
+    """Print a 1-line Antigravity model quota summary via agy usage --json."""
+    groups, err = fetch_usage_groups()
+    if groups is None:
+        print(f"*({err})*")
+        return 1
+
+    tz = ZoneInfo("Europe/Copenhagen")
+    today = dt.datetime.now(tz).date()
+    group_labels = {
+        "Gemini Models": "Gemini",
+        "Claude and GPT models": "Claude/GPT",
+    }
+    window_labels = {"5h": "5h", "weekly": "wk"}
+    window_order = {"5h": 0, "weekly": 1}
+
+    parts: list[str] = []
+    for group in groups:
+        g_name = str(group.get("name") or "").strip()
+        label = group_labels.get(g_name, g_name)
+        buckets = sorted(
+            group.get("buckets") or [],
+            key=lambda b: window_order.get(str(b.get("window") or ""), 99),
+        )
+        b_strs: list[str] = []
+        for b in buckets:
+            frac = b.get("remaining_fraction")
+            if frac is None:
+                continue
+            pct = round(float(frac) * 100)
+            win_key = str(b.get("window") or "")
+            win_label = window_labels.get(win_key, win_key or str(b.get("name") or ""))
+            reset_raw = str(b.get("reset_time") or "").strip()
+            if reset_raw:
+                try:
+                    reset_dt = dt.datetime.fromisoformat(reset_raw.replace("Z", "+00:00")).astimezone(tz)
+                    reset_fmt = reset_dt.strftime("%H:%M") if reset_dt.date() == today else reset_dt.strftime("%d %b %H:%M")
+                    b_strs.append(f"`{pct}%` ({win_label}, `{reset_fmt}`)")
+                except ValueError:
+                    b_strs.append(f"`{pct}%` ({win_label})")
+            else:
+                b_strs.append(f"`{pct}%` ({win_label})")
+        if b_strs:
+            parts.append(f"{label} " + " · ".join(b_strs))
+
+    if not parts:
+        print("*(no quota data returned)*")
+        return 1
+
+    print(" | ".join(parts))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Obsidian vault helper CLI")
     parser.add_argument(
@@ -357,6 +622,13 @@ def main() -> int:
     sub.add_parser("check", help="Validate JSON configs, .base files, syntax, and wikilinks")
     news_p = sub.add_parser("news", help="Fetch top DR.dk and BBC News headlines")
     news_p.add_argument("--limit", type=int, default=3, help="Headlines per feed (default: 3)")
+    sub.add_parser("usage", help="Print a 1-line Antigravity model quota summary")
+    pick_p = sub.add_parser("pick-model", help="Print fallback model when Gemini quota is low")
+    pick_p.add_argument("--effort", default="medium", help="Requested reasoning effort (default: medium)")
+    pick_p.add_argument("--threshold", default=None, help="Fallback threshold as 0..1 or 0..100 (default: 0.25)")
+    stale_p = sub.add_parser("stale-threads", help="List Notes/ files with completed @agent lines")
+    stale_p.add_argument("--min-age", type=float, default=30.0, help="Minimum file age in minutes (default: 30)")
+    stale_p.add_argument("--json", action="store_true", help="Output JSON array")
 
     args = parser.parse_args()
     root = pathlib.Path(args.root).resolve()
@@ -370,6 +642,12 @@ def main() -> int:
         return cmd_check(root)
     if args.cmd == "news":
         return cmd_news(args.limit)
+    if args.cmd == "usage":
+        return cmd_usage()
+    if args.cmd == "pick-model":
+        return cmd_pick_model(args.effort, args.threshold)
+    if args.cmd == "stale-threads":
+        return cmd_stale_threads(root, args.min_age, args.json)
     return 1
 
 

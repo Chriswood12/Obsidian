@@ -9,6 +9,8 @@ properties:
     displayName: Author
   note.status:
     displayName: Status
+  note.torbox:
+    displayName: TorBox
   formula.ratingLabel:
     displayName: Rating
 views:
@@ -19,6 +21,9 @@ views:
       - author
       - status
       - formula.ratingLabel
+    sort:
+      - property: author
+        direction: ASC
     image: note.cover
     imageFit: cover
     imageAspectRatio: 1.5
@@ -35,11 +40,25 @@ views:
     imageFit: cover
     imageAspectRatio: 1.5
     cardSize: 165
+  - type: cards
+    name: To Read
+    filters:
+      and:
+        - status == "to-read"
+    order:
+      - file.name
+      - author
+      - torbox
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 165
   - type: table
     name: Reading Log
     order:
       - file.name
       - author
       - status
+      - torbox
       - formula.ratingLabel
       - tags

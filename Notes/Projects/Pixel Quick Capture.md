@@ -23,4 +23,6 @@ Goal: Make Pixel automatically open directly into a **new note inside `Inbox/`**
 
 ## Tasks
 
-- [ ] Add Obsidian **New note** shortcut to Pixel home screen so taps open a new note in `Inbox/`
+- [x] Add Obsidian **New note** shortcut to Pixel home screen so taps open a new note in `Inbox/`
+
+this is sorted and can be removed 

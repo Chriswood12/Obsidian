@@ -7,7 +7,7 @@ set -euo pipefail
 
 JOB="${1:-}"
 if [[ -z "$JOB" ]]; then
-  echo "Usage: $0 {morning|evening-triage|health|git-backup}" >&2
+  echo "Usage: $0 {morning|evening-triage|health|watchlist|audiobooks|git-backup}" >&2
   exit 2
 fi
 
@@ -79,14 +79,44 @@ raise SystemExit(1)
 PY
 }
 
+has_stale_threads() {
+  python3 - "$VAULT_DIR" <<'PY'
+import json, subprocess, sys
+out = subprocess.check_output(
+    [sys.executable, ".scripts/vault_ops.py", "--root", sys.argv[1], "stale-threads", "--min-age", "30", "--json"],
+    text=True,
+)
+items = json.loads(out)
+raise SystemExit(0 if items else 1)
+PY
+}
+
+run_agy_with_fallback() {
+  local effort="$1"
+  local timeout_str="$2"
+  local prompt="$3"
+  local model=""
+  model="$(python3 .scripts/vault_ops.py pick-model --effort "$effort" || true)"
+  if [[ -n "$model" ]]; then
+    log "Running agy with model=$model (timeout=$timeout_str)"
+    agy -p "$prompt" \
+      --model "$model" \
+      --no-server \
+      --dangerously-skip-permissions \
+      --print-timeout "$timeout_str"
+  else
+    agy -p "$prompt" \
+      --effort "$effort" \
+      --no-server \
+      --dangerously-skip-permissions \
+      --print-timeout "$timeout_str"
+  fi
+}
+
 case "$JOB" in
   morning)
     log "Running Morning Briefing..."
-    agy -p "Run the morning skill in .agents/skills/morning/SKILL.md on this vault in Europe/Copenhagen timezone. Update NOW.md (under 25 lines) and today's Daily/YYYY-MM-DD.md (include a '## Morning Briefing' heading and compact '## News' section from python3 .scripts/vault_ops.py news --limit 3). Never send emails, trash Gmail messages, or modify calendar events with external guests. Run python3 .scripts/vault_ops.py check before finishing." \
-      --effort low \
-      --no-server \
-      --dangerously-skip-permissions \
-      --print-timeout 5m
+    run_agy_with_fallback low 5m "Run the morning skill in .agents/skills/morning/SKILL.md on this vault in Europe/Copenhagen timezone. Update NOW.md (under 25 lines) and today's Daily/YYYY-MM-DD.md (include a '## Morning Briefing' heading, a 1-line '- **AI Quota:** <output>' bullet from python3 .scripts/vault_ops.py usage, and a compact '## News' section from python3 .scripts/vault_ops.py news --limit 3). Never send emails, trash Gmail messages, or modify calendar events with external guests. Run python3 .scripts/vault_ops.py check before finishing."
     python3 .scripts/vault_ops.py check
     if [[ -n "${NTFY_TOPIC:-}" && -f ".scripts/send_morning_briefing_ntfy.py" ]]; then
       python3 .scripts/send_morning_briefing_ntfy.py --date "$(date '+%Y-%m-%d')" || log "WARN: ntfy push failed (non-fatal)"
@@ -95,27 +125,39 @@ case "$JOB" in
     ;;
 
   evening-triage)
-    if ! has_pending_triage >/dev/null 2>&1; then
-      log "Nothing to triage; skipping agy run."
+    pending_triage=0
+    stale_threads=0
+    if has_pending_triage >/dev/null 2>&1; then
+      pending_triage=1
+    fi
+    if has_stale_threads >/dev/null 2>&1; then
+      stale_threads=1
+    fi
+    if [[ "$pending_triage" -eq 0 && "$stale_threads" -eq 0 ]]; then
+      log "Nothing to triage or fold; skipping agy run."
       exit 0
     fi
-    log "Pending Inbox/Scratchpad items found; running evening triage..."
-    agy -p "Run the triage skill in .agents/skills/triage/SKILL.md on this vault. Process all Inbox/ files and NOW.md Scratchpad bullets, update INDEX.md and NOW.md (under 25 lines), leave a blank line between the empty '-' bullet and '- [ ] Triage to Agent' unchecked at the bottom of Scratchpad, and run python3 .scripts/vault_ops.py check. Never send emails, trash messages, invite external guests, or modify/delete existing shared calendar events." \
-      --effort low \
-      --no-server \
-      --dangerously-skip-permissions \
-      --print-timeout 5m
+    log "Running evening triage (pending_triage=$pending_triage, stale_threads=$stale_threads)..."
+    run_agy_with_fallback low 8m "Run the triage skill in .agents/skills/triage/SKILL.md on this vault (evening mode). Process all Inbox/ files and NOW.md Scratchpad bullets, update INDEX.md and NOW.md (under 25 lines), leave a blank line between the empty '-' bullet and '- [ ] Triage to Agent' unchecked at the bottom of Scratchpad. Also run 'python3 .scripts/vault_ops.py stale-threads --min-age 30' and, for each flagged note in Notes/, fold completed '@agent ... · *done HH:MM ✓*' prompts and their Agent reply callouts into clean structured sections of that note, removing the folded trigger lines and any accidental plaintext API keys/secrets already moved to env files. NEVER modify or remove unchecked '- [ ] @agent' drafts, active '· *Working…*' lines, or unresolved '· *failed*' lines. Run python3 .scripts/vault_ops.py check before finishing. Never send emails, trash messages, invite external guests, or modify/delete existing shared calendar events."
     log "Evening triage complete."
     ;;
 
   health)
     log "Running Health Connect sync..."
-    agy -p "Run the health skill in .agents/skills/health/SKILL.md on this vault. Update Notes/Health/Health Metrics Log.md if a newer Health Connect.zip is available, delete /tmp/Health Connect.zip afterward, and run python3 .scripts/vault_ops.py check." \
-      --effort low \
-      --no-server \
-      --dangerously-skip-permissions \
-      --print-timeout 5m
+    run_agy_with_fallback low 5m "Run the health skill in .agents/skills/health/SKILL.md on this vault. Update Notes/Health/Health Metrics Log.md if a newer Health Connect.zip is available, delete /tmp/Health Connect.zip afterward, and run python3 .scripts/vault_ops.py check."
     log "Health Connect sync complete."
+    ;;
+
+  watchlist)
+    log "Running Stremio Watchlist sync..."
+    python3 .scripts/sync_watchlist.py
+    log "Watchlist sync complete."
+    ;;
+
+  audiobooks)
+    log "Running TorBox Audiobook sync..."
+    python3 .scripts/torbox_audiobooks.py sync
+    log "TorBox Audiobook sync complete."
     ;;
 
   git-backup)
@@ -135,7 +177,7 @@ case "$JOB" in
     ;;
 
   *)
-    echo "Unknown job: $JOB (expected: morning|evening-triage|health|git-backup)" >&2
+    echo "Unknown job: $JOB (expected: morning|evening-triage|health|watchlist|audiobooks|git-backup)" >&2
     exit 2
     ;;
 esac

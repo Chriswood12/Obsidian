@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Obsidian Stremio Watchlist sync twice daily (06:50 & 20:25 Europe/Copenhagen)
+
+[Timer]
+OnCalendar=*-*-* 06:50:00 Europe/Copenhagen
+OnCalendar=*-*-* 20:25:00 Europe/Copenhagen
+Persistent=true
+
+[Install]
+WantedBy=timers.target

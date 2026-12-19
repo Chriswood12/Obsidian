@@ -244,22 +244,28 @@ def build_command_prompt(rel_path: str, claimed_line: str, prompt_text: str) -> 
     )
 
 
-def run_agy(vault_dir: pathlib.Path, prompt: str, effort: str, timeout_str: str) -> int:
+def run_agy(vault_dir: pathlib.Path, prompt: str, effort: str, timeout_str: str, vault_ops=None) -> int:
     agy_bin = shutil.which("agy")
     if not agy_bin:
         log("ERROR: 'agy' binary not found on PATH.")
         return 127
-    cmd = [
-        agy_bin,
-        "-p",
-        prompt,
-        "--effort",
-        effort,
+    model, reason = (
+        vault_ops.select_model(effort=effort)
+        if vault_ops is not None and hasattr(vault_ops, "select_model")
+        else (None, "default Gemini")
+    )
+    log(f"Model selection: {reason}")
+    cmd = [agy_bin, "-p", prompt]
+    if model:
+        cmd.extend(["--model", model])
+    else:
+        cmd.extend(["--effort", effort])
+    cmd.extend([
         "--no-server",
         "--dangerously-skip-permissions",
         "--print-timeout",
         timeout_str,
-    ]
+    ])
     hard_timeout = timeout_to_seconds(timeout_str)
     env = os.environ.copy()
     # Force agy to use its file-based token store on headless systemd (no desktop keyring).
@@ -348,7 +354,7 @@ def process_one_trigger(
         if not claimed:
             return False
         log(f"Starting triage ({rel_path}:{line_no})...")
-        rc = run_agy(vault_dir, TRIAGE_PROMPT, effort, timeout_str)
+        rc = run_agy(vault_dir, TRIAGE_PROMPT, effort, timeout_str, vault_ops=vault_ops)
         ok = rc == 0
         finalize_triage(target, ok)
         if ok:
@@ -371,7 +377,7 @@ def process_one_trigger(
             return False
         log(f"Starting @agent command ({effort}, {timeout_str}) on {rel_path}:{line_no}: {prompt_text}")
         full_prompt = build_command_prompt(rel_path, claimed, prompt_text)
-        rc = run_agy(vault_dir, full_prompt, effort, timeout_str)
+        rc = run_agy(vault_dir, full_prompt, effort, timeout_str, vault_ops=vault_ops)
         ok = rc == 0
         finalize_command(target, line_no, claimed, ok)
         short = prompt_text[:80] + ("…" if len(prompt_text) > 80 else "")

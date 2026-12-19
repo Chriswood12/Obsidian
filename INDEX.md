@@ -21,7 +21,8 @@ updated: 2026-12-19
 - [[Daily News Briefing Idea]] — Wired DR.dk + BBC News daily briefing into the `morning` skill
 - [[Pixel Quick Capture]] — Setup options for opening directly into `Inbox/` on Pixel only
 - [[One-Click Obsidian Setup]] — Idea for a one-click version of this agentic Obsidian setup for Anne
-- [[Watchlist]] — Ideas for Trakt and Stremio watchlist integration
+- [[Watchlist]] — Built Stremio → [[Notes/Watchlist/Watchlist.base|Watchlist.base]] auto-sync pipeline
+- [[TorBox Audiobook Scraper]] — Built automated Knaben + AudioBookBay → TorBox audiobook cacher tied to [[Notes/Books/Books.base|Books.base]] (`To Read`)
 
 ## Personal (`Notes/Personal/`)
 
@@ -30,7 +31,8 @@ updated: 2026-12-19
 
 ## Reference (`Notes/Reference/` & `Notes/Books/`)
 
-- [[Notes/Books/Books.base|Books]] — 15 books (*currently reading:* [[Notes/Books/Wind and Truth|Wind and Truth]])
+- [[Notes/Books/Books.base|Books]] — 45 books (*currently reading:* [[Notes/Books/Wind and Truth|Wind and Truth]]; 24 to read, 20 finished)
+- [[Notes/Watchlist/Watchlist.base|Watchlist]] — 119 movies & series synced from Stremio (105 watched, 1 watching, 13 to watch)
 - [[Notes/Reference/Stoic Quotes|Stoic Quotes]] — Marcus Aurelius, Seneca, and Epictetus commonplace book
 - [[VPS Obsidian Brain]] — Always-on EU VPS architecture, provider comparison, `@agent` power commands, and deploy runbook
 - [[Daily/2026-12-19|Daily Notes]] — Chronological daily log (`Daily/YYYY-MM-DD.md`)
