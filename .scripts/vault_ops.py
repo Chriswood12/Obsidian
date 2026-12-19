@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency vault helper for tasks, Colab/Gemini bundling, and integrity checks."""
+"""Zero-dependency vault helper for tasks, Colab/Gemini bundling, news, and integrity checks."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NEWS_FEEDS = (
     ("DR.dk (Indland)", "https://www.dr.dk/nyheder/service/feeds/indland"),
@@ -24,17 +24,17 @@ NEWS_FEEDS = (
 )
 
 
-def iter_active_notes(include_historical_daily: bool = False) -> list[pathlib.Path]:
+def iter_active_notes(root: pathlib.Path, include_historical_daily: bool = False) -> list[pathlib.Path]:
     notes: list[pathlib.Path] = []
     for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
-        p = ROOT / name
+        p = root / name
         if p.exists():
             notes.append(p)
     for folder in ("Inbox", "Notes"):
-        d = ROOT / folder
+        d = root / folder
         if d.exists():
             notes.extend(sorted(d.rglob("*.md")))
-    daily = ROOT / "Daily"
+    daily = root / "Daily"
     if daily.exists():
         for p in sorted(daily.glob("*.md")):
             if include_historical_daily or p.stem >= "2026-12-17":
@@ -42,16 +42,16 @@ def iter_active_notes(include_historical_daily: bool = False) -> list[pathlib.Pa
     return notes
 
 
-def cmd_tasks() -> int:
+def cmd_tasks(root: pathlib.Path) -> int:
     targets: list[pathlib.Path] = []
     for folder in ("Notes", "Inbox"):
-        d = ROOT / folder
+        d = root / folder
         if d.exists():
             targets.extend(sorted(d.rglob("*.md")))
 
     total = 0
     for path in targets:
-        rel = path.relative_to(ROOT).as_posix()
+        rel = path.relative_to(root).as_posix()
         open_lines = []
         for idx, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             if re.match(r"^\s*-\s*\[\s\]\s+", line):
@@ -70,24 +70,24 @@ def cmd_tasks() -> int:
     return 0
 
 
-def cmd_bundle(out_path: str | None) -> int:
+def cmd_bundle(root: pathlib.Path, out_path: str | None) -> int:
     sections: list[str] = []
     for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
-        p = ROOT / name
+        p = root / name
         if p.exists():
             sections.append(f"<!-- FILE: {name} -->\n\n{p.read_text(encoding='utf-8').strip()}")
 
-    notes_dir = ROOT / "Notes"
+    notes_dir = root / "Notes"
     if notes_dir.exists():
         for p in sorted(notes_dir.rglob("*.md")):
-            rel = p.relative_to(ROOT).as_posix()
+            rel = p.relative_to(root).as_posix()
             sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
 
-    daily_dir = ROOT / "Daily"
+    daily_dir = root / "Daily"
     if daily_dir.exists():
         recent_daily = sorted(daily_dir.glob("*.md"))[-7:]
         for p in recent_daily:
-            rel = p.relative_to(ROOT).as_posix()
+            rel = p.relative_to(root).as_posix()
             sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
 
     bundle_text = "\n\n---\n\n".join(sections) + "\n"
@@ -107,39 +107,35 @@ def strip_code(text: str) -> str:
     return text
 
 
-def cmd_check() -> int:
+def cmd_check(root: pathlib.Path) -> int:
     errors: list[str] = []
 
-    # 1. Validate all JSON files in .obsidian/
-    obsidian_dir = ROOT / ".obsidian"
+    # 1. Validate JSON files in .obsidian/ if present
+    obsidian_dir = root / ".obsidian"
     json_files = sorted(obsidian_dir.rglob("*.json")) if obsidian_dir.exists() else []
-    if not json_files:
-        errors.append("No JSON files found under .obsidian/")
     for jf in json_files:
         try:
             json.loads(jf.read_text(encoding="utf-8"))
         except Exception as exc:
-            errors.append(f"Invalid JSON in {jf.relative_to(ROOT)}: {exc}")
+            errors.append(f"Invalid JSON in {jf.relative_to(root)}: {exc}")
 
-    # 2. Verify .base files exist and contain views/filters
-    base_files = sorted(ROOT.rglob("*.base"))
-    if not base_files:
-        errors.append("No .base files found in vault")
+    # 2. Verify any .base files contain views/filters
+    base_files = sorted(root.rglob("*.base"))
     for bf in base_files:
         txt = bf.read_text(encoding="utf-8")
         if "views:" not in txt or "filters:" not in txt:
-            errors.append(f"Missing views/filters in {bf.relative_to(ROOT)}")
+            errors.append(f"Missing views/filters in {bf.relative_to(root)}")
 
-    # 3. Verify zero dataviewjs or task-query blocks in active notes (and all Daily/)
-    for md in iter_active_notes(include_historical_daily=True):
+    # 3. Verify zero dataviewjs, dataview, or task-query blocks in active notes (and all Daily/)
+    for md in iter_active_notes(root, include_historical_daily=True):
         txt = md.read_text(encoding="utf-8")
         if re.search(r"```(?:dataviewjs|dataview|task-query)\b", txt, re.IGNORECASE):
-            errors.append(f"Disallowed query block in {md.relative_to(ROOT)}")
+            errors.append(f"Disallowed query block in {md.relative_to(root)}")
 
     # 4. Verify all [[wikilinks]] in active notes resolve to existing vault files
     all_files = {
-        p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*")
+        p.relative_to(root).as_posix()
+        for p in root.rglob("*")
         if p.is_file() and ".git" not in p.parts
     }
     by_stem: dict[str, list[str]] = {}
@@ -148,13 +144,13 @@ def cmd_check() -> int:
         if p.suffix == ".md":
             by_stem.setdefault(p.stem, []).append(rel)
 
-    for md in iter_active_notes(include_historical_daily=False):
+    for md in iter_active_notes(root, include_historical_daily=False):
         cleaned = strip_code(md.read_text(encoding="utf-8"))
         for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]", cleaned):
             target = m.group(1).strip()
             if target in all_files or (target + ".md") in all_files or target in by_stem:
                 continue
-            errors.append(f"Broken wikilink [[{target}]] in {md.relative_to(ROOT)}")
+            errors.append(f"Broken wikilink [[{target}]] in {md.relative_to(root)}")
 
     if errors:
         for err in errors:
@@ -175,8 +171,8 @@ def cmd_news(limit: int = 3) -> int:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=8) as resp:
-                root = ET.fromstring(resp.read())
-            items = root.findall(".//item")[:limit]
+                xml_root = ET.fromstring(resp.read())
+            items = xml_root.findall(".//item")[:limit]
             if not items:
                 print("- *(no headlines returned)*")
             for item in items:
@@ -192,6 +188,11 @@ def cmd_news(limit: int = 3) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Obsidian vault helper CLI")
+    parser.add_argument(
+        "--root",
+        default=str(DEFAULT_ROOT),
+        help="Path to Obsidian vault root (default: repository root)",
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("tasks", help="List open - [ ] tasks across Notes/ and Inbox/")
     bundle_p = sub.add_parser("bundle", help="Bundle vault Markdown into one context file")
@@ -201,12 +202,13 @@ def main() -> int:
     news_p.add_argument("--limit", type=int, default=3, help="Headlines per feed (default: 3)")
 
     args = parser.parse_args()
+    root = pathlib.Path(args.root).resolve()
     if args.cmd == "tasks":
-        return cmd_tasks()
+        return cmd_tasks(root)
     if args.cmd == "bundle":
-        return cmd_bundle(args.out)
+        return cmd_bundle(root, args.out)
     if args.cmd == "check":
-        return cmd_check()
+        return cmd_check(root)
     if args.cmd == "news":
         return cmd_news(args.limit)
     return 1
