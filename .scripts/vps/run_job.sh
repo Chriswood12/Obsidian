@@ -21,6 +21,9 @@ fi
 
 export TZ="${TZ:-Europe/Copenhagen}"
 export PATH="$HOME/.local/bin:$HOME/.local/obsidian-headless/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"
+# Force agy to use its file-based token store on headless systemd (no desktop keyring).
+export SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 22}"
+unset DBUS_SESSION_BUS_ADDRESS || true
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VAULT_DIR="${VAULT_DIR:-$(cd "$SCRIPT_DIR/../.." && pwd)}"

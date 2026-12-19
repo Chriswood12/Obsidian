@@ -253,8 +253,19 @@ def run_agy(vault_dir: pathlib.Path, prompt: str, effort: str, timeout_str: str)
         timeout_str,
     ]
     hard_timeout = timeout_to_seconds(timeout_str)
+    env = os.environ.copy()
+    # Force agy to use its file-based token store on headless systemd (no desktop keyring).
+    env.setdefault("SSH_CONNECTION", "127.0.0.1 0 127.0.0.1 22")
+    env.pop("DBUS_SESSION_BUS_ADDRESS", None)
     try:
-        proc = subprocess.run(cmd, cwd=str(vault_dir), timeout=hard_timeout, check=False)
+        proc = subprocess.run(
+            cmd,
+            cwd=str(vault_dir),
+            env=env,
+            stdin=subprocess.DEVNULL,
+            timeout=hard_timeout,
+            check=False,
+        )
         return proc.returncode
     except subprocess.TimeoutExpired:
         log(f"ERROR: agy timed out after {hard_timeout}s.")
