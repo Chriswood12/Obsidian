@@ -252,7 +252,6 @@ fi
 systemctl --user daemon-reload
 systemctl --user enable --now \
   obsidian-sync.service \
-  agy-server.service \
   obsidian-brain.service \
   obsidian-morning.timer \
   obsidian-health.timer \
@@ -264,7 +263,7 @@ ok "All Obsidian Brain services & timers enabled and started!"
 cat <<EOF
 
 Verification commands:
-  systemctl --user status obsidian-sync agy-server obsidian-brain
+  systemctl --user status obsidian-sync obsidian-brain
   systemctl --user list-timers 'obsidian-*'
   journalctl --user -u obsidian-brain -f
   journalctl --user -u obsidian-sync -f

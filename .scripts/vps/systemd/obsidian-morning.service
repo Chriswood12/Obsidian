@@ -1,6 +1,6 @@
 [Unit]
 Description=Obsidian Morning Briefing Job
-After=network-online.target obsidian-sync.service agy-server.service
+After=network-online.target obsidian-sync.service
 
 [Service]
 Type=oneshot

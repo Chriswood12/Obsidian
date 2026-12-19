@@ -1,6 +1,6 @@
 [Unit]
 Description=Obsidian Health Connect Sync Job
-After=network-online.target obsidian-sync.service agy-server.service
+After=network-online.target obsidian-sync.service
 
 [Service]
 Type=oneshot

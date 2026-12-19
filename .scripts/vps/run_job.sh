@@ -81,6 +81,7 @@ case "$JOB" in
     log "Running Morning Briefing..."
     agy -p "Run the morning skill in .agents/skills/morning/SKILL.md on this vault in Europe/Copenhagen timezone. Update NOW.md (under 25 lines) and today's Daily/YYYY-MM-DD.md (include a '## Morning Briefing' heading and compact '## News' section from python3 .scripts/vault_ops.py news --limit 3). Never send emails, trash Gmail messages, or modify calendar events with external guests. Run python3 .scripts/vault_ops.py check before finishing." \
       --effort low \
+      --no-server \
       --dangerously-skip-permissions \
       --print-timeout 5m
     python3 .scripts/vault_ops.py check
@@ -98,6 +99,7 @@ case "$JOB" in
     log "Pending Inbox/Scratchpad items found; running evening triage..."
     agy -p "Run the triage skill in .agents/skills/triage/SKILL.md on this vault. Process all Inbox/ files and NOW.md Scratchpad bullets, update INDEX.md and NOW.md (under 25 lines), leave a blank line between the empty '-' bullet and '- [ ] Triage to Agent' unchecked at the bottom of Scratchpad, and run python3 .scripts/vault_ops.py check. Never send emails, trash messages, invite external guests, or modify/delete existing shared calendar events." \
       --effort low \
+      --no-server \
       --dangerously-skip-permissions \
       --print-timeout 5m
     log "Evening triage complete."
@@ -107,6 +109,7 @@ case "$JOB" in
     log "Running Health Connect sync..."
     agy -p "Run the health skill in .agents/skills/health/SKILL.md on this vault. Update Notes/Health/Health Metrics Log.md if a newer Health Connect.zip is available, delete /tmp/Health Connect.zip afterward, and run python3 .scripts/vault_ops.py check." \
       --effort low \
+      --no-server \
       --dangerously-skip-permissions \
       --print-timeout 5m
     log "Health Connect sync complete."

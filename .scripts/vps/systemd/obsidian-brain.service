@@ -1,7 +1,7 @@
 [Unit]
 Description=Obsidian Brain Trigger Daemon (Triage & @agent)
-After=network-online.target obsidian-sync.service agy-server.service
-Wants=obsidian-sync.service agy-server.service
+After=network-online.target obsidian-sync.service
+Wants=obsidian-sync.service
 
 [Service]
 Type=simple

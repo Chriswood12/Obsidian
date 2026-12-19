@@ -250,6 +250,7 @@ def run_agy(vault_dir: pathlib.Path, prompt: str, effort: str, timeout_str: str)
         prompt,
         "--effort",
         effort,
+        "--no-server",
         "--dangerously-skip-permissions",
         "--print-timeout",
         timeout_str,

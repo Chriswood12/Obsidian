@@ -86,7 +86,7 @@ All triggers are plain Markdown checkboxes — ignored by `vault_ops.py tasks` s
 
 ```bash
 # Live status of daemons and timers
-systemctl --user status obsidian-sync agy-server obsidian-brain
+systemctl --user status obsidian-sync obsidian-brain
 systemctl --user list-timers 'obsidian-*'
 
 # Tail logs
