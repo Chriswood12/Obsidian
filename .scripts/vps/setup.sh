@@ -14,6 +14,10 @@ VAULT_DIR="${VAULT_DIR:-$HOME/vault}"
 VAULT_ID="${OBSIDIAN_VAULT_ID:-9eb196ef1c18c1831bbf0bf8efe754cd}"
 GIT_REPO_URL="${GIT_REPO_URL:-https://github.com/Chriswood12/Obsidian.git}"
 DEVICE_NAME="${OBSIDIAN_DEVICE_NAME:-vps-brain}"
+PREINSTALL_ONLY=0
+if [[ "${1:-}" == "--preinstall-only" ]]; then
+  PREINSTALL_ONLY=1
+fi
 
 export PATH="$HOME/.local/bin:$HOME/.local/obsidian-headless/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"
 
@@ -121,6 +125,12 @@ if ! command -v agy >/dev/null 2>&1; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 ok "agy ready: $(command -v agy)"
+
+if [[ "$PREINSTALL_ONLY" -eq 1 ]]; then
+  echo ""
+  ok "Pre-install complete! Run 'bash /tmp/obsidian-kit/.scripts/vps/setup.sh' interactively to finish Obsidian Sync, agy login, and systemd setup."
+  exit 0
+fi
 
 step "4/7 Safe first-sync with Obsidian Sync (pull-only first)"
 if ! ob sync-list-remote >/dev/null 2>&1; then
