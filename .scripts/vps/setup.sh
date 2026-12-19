@@ -19,7 +19,7 @@ if [[ "${1:-}" == "--preinstall-only" ]]; then
   PREINSTALL_ONLY=1
 fi
 
-export PATH="$HOME/.local/bin:$HOME/.local/obsidian-headless/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="$HOME/.local/bin:$HOME/.local/obsidian-headless/node_modules/.bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -58,15 +58,17 @@ fi
 step "2/7 Installing base packages, swap (if needed) & Node.js 22 LTS"
 if [[ -f /proc/meminfo ]]; then
   MEM_MB="$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)"
-  if [[ "${MEM_MB:-0}" -lt 2048 ]] && [[ -z "$(swapon --show --noheadings 2>/dev/null || true)" ]]; then
-    if [[ -n "$SUDO" || "${EUID}" -eq 0 ]]; then
+  if [[ "${MEM_MB:-0}" -lt 2048 ]]; then
+    if grep -q '^/' /proc/swaps 2>/dev/null; then
+      ok "Swap already active."
+    elif [[ -n "$SUDO" || "${EUID}" -eq 0 ]]; then
       echo "Low RAM detected (${MEM_MB} MB); creating 2 GB /swapfile for stability..."
       if [[ ! -f /swapfile ]]; then
         $SUDO fallocate -l 2G /swapfile 2>/dev/null || $SUDO dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
         $SUDO chmod 600 /swapfile
         $SUDO mkswap /swapfile >/dev/null
       fi
-      $SUDO swapon /swapfile
+      $SUDO swapon /swapfile || ok "Swap already active on /swapfile."
       if ! grep -q '^/swapfile ' /etc/fstab 2>/dev/null; then
         echo '/swapfile none swap sw 0 0' | $SUDO tee -a /etc/fstab >/dev/null
       fi
