@@ -9,7 +9,7 @@ Turn raw thoughts, voice-dictated captures, and `Inbox/` files into clean, linke
 
 ## Workflow
 
-1. Read `NOW.md`, `INDEX.md`, and list all files in `Inbox/` (ignoring `.gitkeep`).
+1. Read `NOW.md`, `INDEX.md`, and list all files in `Inbox/` (ignoring `.gitkeep` and `README.md`).
 2. Inspect every capture in `Inbox/` and every bullet under `## Scratchpad` in `NOW.md`. Note: `- [ ] Triage to Agent` / `- [x] Triage to Agent` in `NOW.md` (which may carry a status suffix like `· *Triaging…*` or `· *last: HH:MM ✓*` managed by the watcher script) is the agent trigger button, not a scratchpad capture — never move it to `Notes/`, though if text was accidentally dictated onto that same line after `Triage to Agent`, triage that text too.
 3. For each item:
    - **Task:** Move `- [ ] ...` to its canonical note in `Notes/` (create a short focused note if none fits). Never leave duplicate open checkboxes in `NOW.md`.

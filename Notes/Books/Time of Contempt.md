@@ -10,9 +10,10 @@ author:
 media_type: book
 cover: "[[Files/Covers/time-of-contempt.jpg]]"
 rating: 0
-torbox: pending
+torbox: sent
+torbox_match: Andrzej Sapkowski - The Witcher 2 - Time of Contempt
+torbox_updated: 2026-12-19
 ---
-
 # Time of Contempt
 
 ## Summary

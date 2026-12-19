@@ -239,6 +239,13 @@ def try_itunes(title: str, author: str, country: str = "us") -> tuple[bytes, str
             item.get("trackName", ""),
             [item.get("artistName", "")],
         )
+        # Prefer major publisher editions over free/$0.99 generic public-domain covers
+        price = item.get("price")
+        if isinstance(price, (int, float)):
+            if price >= 5.0:
+                s += 12
+            elif price <= 1.0:
+                s -= 10
         if s >= 25:
             hi_res = re.sub(r"\d+x\d+bb", "600x900bb", art)
             candidates.append((s, hi_res))
