@@ -43,11 +43,11 @@ def iter_active_notes(root: pathlib.Path, include_historical_daily: bool = False
 
 
 TRIGGER_LINE_RE = re.compile(
-    r"^\s*-\s*\[\s\]\s+(?:Triage to Agent\b|@agent\b)",
+    r"^\s*[-*]\s*\[\s\]\s+(?:Triage to Agent\b|@agent\b)",
     re.IGNORECASE,
 )
-TRIAGE_ACTIVE_RE = re.compile(r"^-\s*\[[xX]\]\s+Triage to Agent\b(.*)$")
-AGENT_CMD_ACTIVE_RE = re.compile(r"^-\s*\[[xX]\]\s+@agent\b(.*)$", re.IGNORECASE)
+TRIAGE_ACTIVE_RE = re.compile(r"^\s*[-*]\s*\[[xX]\]\s+Triage to Agent\b(.*)$")
+AGENT_CMD_ACTIVE_RE = re.compile(r"^\s*[-*]\s*\[[xX]\]\s+@agent\b(.*)$", re.IGNORECASE)
 STATUS_SUFFIX_RE = re.compile(r"\s*·\s*\*[^*\n]+\*\s*$")
 DEEP_PREFIX_RE = re.compile(r"^(?:deep|research)\s*:\s*", re.IGNORECASE)
 EXCLUDED_PARTS = frozenset({".git", ".obsidian", ".scripts", ".agents", ".trash", "Templates"})
@@ -81,7 +81,14 @@ def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
         except OSError:
             continue
 
+        in_fence = False
         for idx, line in enumerate(lines, start=1):
+            stripped = line.lstrip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
             if is_now:
                 m_triage = TRIAGE_ACTIVE_RE.match(line)
                 if m_triage:

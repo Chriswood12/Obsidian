@@ -24,8 +24,8 @@ TZ = ZoneInfo("Europe/Copenhagen")
 DEFAULT_VAULT = pathlib.Path(__file__).resolve().parent.parent.parent
 DEFAULT_LOCK = pathlib.Path.home() / ".local" / "state" / "obsidian-brain" / "brain.lock"
 STATUS_SUFFIX_RE = re.compile(r"\s*·\s*\*[^*\n]+\*\s*$")
-TRIAGE_LINE_RE = re.compile(r"^-\s*\[[xX]\]\s+Triage to Agent(?:\s*·\s*\*[^*\n]+\*)?")
-TRIAGE_ANY_LINE_RE = re.compile(r"^-\s*\[[ xX]\]\s+Triage to Agent\b.*$")
+TRIAGE_LINE_RE = re.compile(r"^(\s*)[-*]\s*\[[xX]\]\s+Triage to Agent(?:\s*·\s*\*[^*\n]+\*)?")
+TRIAGE_ANY_LINE_RE = re.compile(r"^(\s*)[-*]\s*\[[ xX]\]\s+Triage to Agent\b.*$")
 INOTIFY_EXCLUDE = r"(^|/)(\.git|\.obsidian|\.scripts|\.agents|\.trash)(/|$)"
 
 TRIAGE_PROMPT = (
@@ -140,7 +140,7 @@ def claim_triage(now_file: pathlib.Path) -> str | None:
     lines, has_nl = split_preserve_eol(text)
     for i, line in enumerate(lines):
         if TRIAGE_LINE_RE.match(line):
-            new_line = TRIAGE_LINE_RE.sub("- [x] Triage to Agent · *Triaging…*", line, count=1)
+            new_line = TRIAGE_LINE_RE.sub(r"\1- [x] Triage to Agent · *Triaging…*", line, count=1)
             lines[i] = new_line
             atomic_write_text(now_file, join_preserve_eol(lines, has_nl))
             return new_line
@@ -151,21 +151,18 @@ def finalize_triage(now_file: pathlib.Path, ok: bool) -> None:
     if not now_file.exists():
         return
     stamp = now_hhmm()
-    replacement = (
-        f"- [ ] Triage to Agent · *last: {stamp} ✓*"
-        if ok
-        else f"- [ ] Triage to Agent · *failed {stamp}*"
-    )
     text = now_file.read_text(encoding="utf-8")
     lines, has_nl = split_preserve_eol(text)
     updated = False
     for i, line in enumerate(lines):
-        if ok and TRIAGE_ANY_LINE_RE.match(line):
-            lines[i] = replacement
-            updated = True
-            break
-        if not ok and TRIAGE_LINE_RE.match(line):
-            lines[i] = replacement
+        m = TRIAGE_ANY_LINE_RE.match(line) if ok else TRIAGE_LINE_RE.match(line)
+        if m:
+            indent = m.group(1)
+            lines[i] = (
+                f"{indent}- [ ] Triage to Agent · *last: {stamp} ✓*"
+                if ok
+                else f"{indent}- [ ] Triage to Agent · *failed {stamp}*"
+            )
             updated = True
             break
     if updated:
@@ -183,10 +180,10 @@ def find_line_index(lines: list[str], preferred_idx: int, target_line: str) -> i
         if line == target_line:
             return i
     core = strip_status(target_line)
-    core_body = re.sub(r"^-\s*\[[ xX]\]\s*", "", core)
+    core_body = re.sub(r"^\s*[-*]\s*\[[ xX]\]\s*", "", core)
     for i, line in enumerate(lines):
         if "· *Working…*" in line:
-            cand_body = re.sub(r"^-\s*\[[ xX]\]\s*", "", strip_status(line))
+            cand_body = re.sub(r"^\s*[-*]\s*\[[ xX]\]\s*", "", strip_status(line))
             if cand_body == core_body:
                 return i
     return None
@@ -216,10 +213,10 @@ def finalize_command(note_path: pathlib.Path, line_no: int, claimed_line: str, o
         return
     base = strip_status(lines[idx])
     if ok:
-        base = re.sub(r"^-\s*\[[ xX]\]", "- [x]", base, count=1)
+        base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [x]", base, count=1)
         lines[idx] = f"{base} · *done {stamp} ✓*"
     else:
-        base = re.sub(r"^-\s*\[[ xX]\]", "- [ ]", base, count=1)
+        base = re.sub(r"^(\s*)[-*]\s*\[[ xX]\]", r"\1- [ ]", base, count=1)
         lines[idx] = f"{base} · *failed {stamp}*"
     atomic_write_text(note_path, join_preserve_eol(lines, has_nl))
 
