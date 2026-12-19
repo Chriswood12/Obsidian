@@ -42,6 +42,96 @@ def iter_active_notes(root: pathlib.Path, include_historical_daily: bool = False
     return notes
 
 
+TRIGGER_LINE_RE = re.compile(
+    r"^\s*-\s*\[\s\]\s+(?:Triage to Agent\b|@agent\b)",
+    re.IGNORECASE,
+)
+TRIAGE_ACTIVE_RE = re.compile(r"^-\s*\[[xX]\]\s+Triage to Agent\b(.*)$")
+AGENT_CMD_ACTIVE_RE = re.compile(r"^-\s*\[[xX]\]\s+@agent\b(.*)$", re.IGNORECASE)
+STATUS_SUFFIX_RE = re.compile(r"\s*·\s*\*[^*\n]+\*\s*$")
+DEEP_PREFIX_RE = re.compile(r"^(?:deep|research)\s*:\s*", re.IGNORECASE)
+EXCLUDED_PARTS = frozenset({".git", ".obsidian", ".scripts", ".agents", ".trash", "Templates"})
+
+
+def iter_trigger_notes(root: pathlib.Path) -> list[pathlib.Path]:
+    notes: list[pathlib.Path] = []
+    now_file = root / "NOW.md"
+    if now_file.exists():
+        notes.append(now_file)
+    for folder in ("Inbox", "Notes", "Daily"):
+        d = root / folder
+        if not d.exists():
+            continue
+        for p in sorted(d.rglob("*.md")):
+            rel_parts = p.relative_to(root).parts
+            if any(part in EXCLUDED_PARTS for part in rel_parts):
+                continue
+            notes.append(p)
+    return notes
+
+
+def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
+    """Return active, unprocessed Triage and @agent trigger lines across the vault."""
+    found: list[dict[str, object]] = []
+    for path in iter_trigger_notes(root):
+        rel = path.relative_to(root).as_posix()
+        is_now = rel == "NOW.md"
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+
+        for idx, line in enumerate(lines, start=1):
+            if is_now:
+                m_triage = TRIAGE_ACTIVE_RE.match(line)
+                if m_triage:
+                    if "· *Triaging…*" in line:
+                        continue
+                    tail = STATUS_SUFFIX_RE.sub("", m_triage.group(1)).strip()
+                    tail = re.sub(r"^[:\-–—]+\s*", "", tail)
+                    found.append(
+                        {
+                            "kind": "triage",
+                            "path": rel,
+                            "line_no": idx,
+                            "line": line,
+                            "prompt": tail,
+                            "effort": "low",
+                            "timeout": "5m",
+                        }
+                    )
+                    continue
+
+            m_cmd = AGENT_CMD_ACTIVE_RE.match(line)
+            if m_cmd:
+                if (
+                    "· *Working…*" in line
+                    or "· *done " in line
+                    or "· *failed " in line
+                ):
+                    continue
+                prompt = STATUS_SUFFIX_RE.sub("", m_cmd.group(1)).strip()
+                prompt = re.sub(r"^[:\-–—]+\s*", "", prompt)
+                if DEEP_PREFIX_RE.match(prompt):
+                    effort = "high"
+                    timeout = "15m"
+                else:
+                    effort = "medium"
+                    timeout = "10m"
+                found.append(
+                    {
+                        "kind": "command",
+                        "path": rel,
+                        "line_no": idx,
+                        "line": line,
+                        "prompt": prompt,
+                        "effort": effort,
+                        "timeout": timeout,
+                    }
+                )
+    return found
+
+
 def cmd_tasks(root: pathlib.Path) -> int:
     targets: list[pathlib.Path] = []
     for folder in ("Notes", "Inbox"):
@@ -54,6 +144,8 @@ def cmd_tasks(root: pathlib.Path) -> int:
         rel = path.relative_to(root).as_posix()
         open_lines = []
         for idx, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if TRIGGER_LINE_RE.match(line):
+                continue
             if re.match(r"^\s*-\s*\[\s\]\s+", line):
                 open_lines.append((idx, line.strip()))
         if open_lines:
@@ -67,6 +159,19 @@ def cmd_tasks(root: pathlib.Path) -> int:
         print("No open tasks found in Notes/ or Inbox/.")
     else:
         print(f"Total open tasks: {total}")
+    return 0
+
+
+def cmd_triggers(root: pathlib.Path, as_json: bool) -> int:
+    triggers = scan_triggers(root)
+    if as_json:
+        print(json.dumps(triggers, indent=2, ensure_ascii=False))
+        return 0
+    if not triggers:
+        print("No active triggers found.")
+        return 0
+    for t in triggers:
+        print(f"[{t['kind']}:{t['effort']}] {t['path']}:{t['line_no']} — {t['prompt'] or '(triage)'}")
     return 0
 
 
@@ -195,6 +300,8 @@ def main() -> int:
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("tasks", help="List open - [ ] tasks across Notes/ and Inbox/")
+    triggers_p = sub.add_parser("triggers", help="List active Triage and @agent trigger checkboxes")
+    triggers_p.add_argument("--json", action="store_true", help="Output JSON array")
     bundle_p = sub.add_parser("bundle", help="Bundle vault Markdown into one context file")
     bundle_p.add_argument("--out", default=None, help="Output file path (default: stdout)")
     sub.add_parser("check", help="Validate JSON configs, .base files, syntax, and wikilinks")
@@ -205,6 +312,8 @@ def main() -> int:
     root = pathlib.Path(args.root).resolve()
     if args.cmd == "tasks":
         return cmd_tasks(root)
+    if args.cmd == "triggers":
+        return cmd_triggers(root, args.json)
     if args.cmd == "bundle":
         return cmd_bundle(root, args.out)
     if args.cmd == "check":

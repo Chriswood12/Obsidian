@@ -5,5 +5,8 @@
   "newFileLocation": "folder",
   "newFileFolderPath": "Inbox",
   "readableLineLength": true,
-  "propertiesInDocument": "hidden"
+  "alwaysUpdateLinks": true,
+  "propertiesInDocument": "hidden",
+  "openBehavior": "file:NOW.md",
+  "mobilePullAction": "omnisearch:show-modal"
 }

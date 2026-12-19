@@ -4,7 +4,7 @@ tags:
   - fantasy
   - stormlight-archive
 created: 2026-12-11
-status: reading
+status: finished
 author:
   - Brandon Sanderson
 media_type: book
@@ -16,7 +16,7 @@ rating: 0
 
 ## Summary
 
-- Book 4 of *The Stormlight Archive*, following [[Notes/Books/Oathbringer|Oathbringer]] as new fabrial discoveries reshape the conflict on Roshar while Urithiru faces a tense siege. *(Almost finished.)*
+- Book 4 of *The Stormlight Archive*, following [[Notes/Books/Oathbringer|Oathbringer]] as new fabrial discoveries reshape the conflict on Roshar while Urithiru faces a tense siege. Followed by [[Notes/Books/Wind and Truth|Wind and Truth]].
 
 ## Key Takeaways
 
@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]

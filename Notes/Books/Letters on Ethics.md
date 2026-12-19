@@ -33,4 +33,4 @@ A collection of 124 deeply human letters from Seneca to his friend Lucilius on t
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]

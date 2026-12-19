@@ -34,4 +34,4 @@ Private philosophical journals of Roman Emperor Marcus Aurelius, written during 
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]

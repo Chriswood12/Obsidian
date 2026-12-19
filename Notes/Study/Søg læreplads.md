@@ -1,14 +1,14 @@
 ---
 type: project
 status: active
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Søg læreplads
 
 ## Goal
 
-Secure an apprenticeship (*læreplads*) for `msn26gr2` ([[Studie - Teknologi]]) by applying and following up with the shortlisted companies.
+Secure an apprenticeship (*læreplads*) for my snedkeruddannelse (`msn26gr2`, [[Studie - Snedker]]) by applying and following up with the shortlisted companies.
 
 ## Next Actions
 
@@ -28,7 +28,7 @@ Secure an apprenticeship (*læreplads*) for `msn26gr2` ([[Studie - Teknologi]]) 
 ## Notes
 
 - Shortlist captured on `2026-12-11` ([[Files/Screenshot_20261211-194044.png|Apprenticeship shortlist]]).
-- Area: [[Studie - Teknologi]]
+- Area: [[Studie - Snedker]]
 
 ---
 [[NOW]] · [[INDEX]]

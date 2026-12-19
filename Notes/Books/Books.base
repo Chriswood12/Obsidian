@@ -1,9 +1,9 @@
 filters:
   and:
-    - 'file.inFolder("Notes/Books")'
-    - 'file.ext == "md"'
+    - file.inFolder("Notes/Books")
+    - file.ext == "md"
 formulas:
-  ratingLabel: 'if(rating > 0, rating + "/7", "—")'
+  ratingLabel: if(rating > 0, rating + "/7", "—")
 properties:
   note.author:
     displayName: Author
@@ -27,7 +27,7 @@ views:
     name: Reading Now
     filters:
       and:
-        - 'status == "reading"'
+        - status == "reading"
     order:
       - file.name
       - author

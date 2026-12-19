@@ -1,8 +1,7 @@
 {
-  "showRibbon": true,
-  "theme": "obsidian",
-  "cssTheme": "",
+  "showRibbon": false,
   "enabledCssSnippets": [
     "typewriter"
-  ]
+  ],
+  "autoFullScreen": true
 }

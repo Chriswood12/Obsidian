@@ -201,3 +201,29 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
 .bases-view .bases-cards-item:hover {
   border-color: var(--text-normal);
 }
+
+/* ── 6. NOW.MD TRIAGE BUTTON ──────────────────────────────────────────────── */
+.now-page .markdown-preview-view li.task-list-item,
+.now-page .HyperMD-task-line {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--text-normal);
+  border-radius: 3px;
+  background: var(--background-secondary);
+  padding: 6px 12px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.is-mobile .now-page .markdown-preview-view li.task-list-item,
+.is-mobile .now-page .HyperMD-task-line {
+  padding: 9px 14px;
+}
+
+.now-page .markdown-preview-view li.task-list-item.is-checked,
+.now-page .HyperMD-task-line[data-task="x"],
+.now-page .HyperMD-task-line[data-task="X"] {
+  text-decoration: none;
+  opacity: 0.65;
+}

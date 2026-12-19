@@ -1,0 +1,15 @@
+[Unit]
+Description=Obsidian Headless Continuous Sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/obsidian-brain/env
+Environment=TZ=Europe/Copenhagen
+ExecStart=/usr/bin/env bash -lc 'export PATH="%h/.local/bin:%h/.local/obsidian-headless/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"; exec ob sync --path "${VAULT_DIR:-%h/vault}" --continuous'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

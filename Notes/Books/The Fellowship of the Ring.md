@@ -31,4 +31,4 @@ rating: 0
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]

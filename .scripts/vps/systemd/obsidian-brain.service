@@ -1,0 +1,16 @@
+[Unit]
+Description=Obsidian Brain Trigger Daemon (Triage & @agent)
+After=network-online.target obsidian-sync.service agy-server.service
+Wants=obsidian-sync.service agy-server.service
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/obsidian-brain/env
+Environment=TZ=Europe/Copenhagen
+Environment=PATH=%h/.local/bin:%h/.local/obsidian-headless/node_modules/.bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/vault/.scripts/vps/vault_brain.py --vault %h/vault --watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

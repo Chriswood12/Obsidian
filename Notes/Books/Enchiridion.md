@@ -33,4 +33,4 @@ Compiled by his student Arrian, the *Enchiridion* ("The Manual") distills Epicte
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Stoic Quotes|Quotes]] · [[NOW]]
+[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]

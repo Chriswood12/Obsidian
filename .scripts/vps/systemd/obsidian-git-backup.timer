@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Obsidian GitHub backup daily at 23:30 Europe/Copenhagen
+
+[Timer]
+OnCalendar=*-*-* 23:30:00 Europe/Copenhagen
+Persistent=true
+
+[Install]
+WantedBy=timers.target

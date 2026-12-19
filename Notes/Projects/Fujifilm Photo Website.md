@@ -16,7 +16,6 @@ Host a personal gallery website for developed Fujifilm photos backed by your 1 T
 - [ ] Design a low-friction upload workflow from Obsidian without bloating vault sync
 
 ## Notes
-
 - Keeping photo binaries in Google Drive (like the `Health data/` Drive folder pattern) keeps the Obsidian vault fast and small.
 
 ---
