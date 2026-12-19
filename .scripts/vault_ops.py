@@ -55,20 +55,22 @@ DEEP_PREFIX_RE = re.compile(r"^(?:deep|research)\s*:\s*", re.IGNORECASE)
 EXCLUDED_PARTS = frozenset({".git", ".obsidian", ".scripts", ".agents", ".trash", "Templates"})
 
 
+SKIP_ROOT_DOCS = frozenset({"AGENTS.md", "INDEX.md"})
+
+
 def iter_trigger_notes(root: pathlib.Path) -> list[pathlib.Path]:
     notes: list[pathlib.Path] = []
     now_file = root / "NOW.md"
     if now_file.exists():
         notes.append(now_file)
-    for folder in ("Inbox", "Notes", "Daily"):
-        d = root / folder
-        if not d.exists():
+    for p in sorted(root.rglob("*.md")):
+        rel_parts = p.relative_to(root).parts
+        if any(part.startswith(".") or part == "Templates" for part in rel_parts):
             continue
-        for p in sorted(d.rglob("*.md")):
-            rel_parts = p.relative_to(root).parts
-            if any(part in EXCLUDED_PARTS for part in rel_parts):
-                continue
-            notes.append(p)
+        rel = p.relative_to(root).as_posix()
+        if rel == "NOW.md" or rel in SKIP_ROOT_DOCS:
+            continue
+        notes.append(p)
     return notes
 
 
