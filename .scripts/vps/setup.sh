@@ -173,10 +173,11 @@ fi
 
 (
   cd "$VAULT_DIR"
-  git checkout HEAD -- .agents .scripts .gitignore
+  git reset --mixed HEAD >/dev/null
+  git checkout HEAD -- .agents .scripts .gitignore .github .obsidian
   chmod +x .scripts/vps/vault_brain.py .scripts/vps/run_job.sh .scripts/vps/setup.sh .scripts/vps/retire_mac_watcher.sh 2>/dev/null || true
 )
-ok "Checked out .agents, .scripts, and .gitignore without touching synced notes."
+ok "Checked out .agents, .scripts, .gitignore, .github, and .obsidian without touching synced notes."
 
 ob sync-config --path "$VAULT_DIR" --mode bidirectional --json >/dev/null
 ok "Switched Obsidian Sync to bidirectional mode."

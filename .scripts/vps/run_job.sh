@@ -121,8 +121,8 @@ case "$JOB" in
   git-backup)
     log "Running nightly GitHub backup..."
     python3 .scripts/vault_ops.py check || log "WARN: vault_ops check reported issues; proceeding with backup."
-    if [[ -n "$(git status --porcelain)" ]]; then
-      git add -A
+    if [[ -n "$(git status --porcelain -- ':!.obsidian' ':!.github')" ]]; then
+      git add -A -- ':!.obsidian' ':!.github'
       if ! git diff --cached --quiet; then
         git commit -m "VPS auto-backup $(date '+%Y-%m-%d %H:%M')"
       fi
