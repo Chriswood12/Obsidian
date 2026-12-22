@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate weekly vault review note every Sunday at 19:00
+
+[Timer]
+OnCalendar=Sun *-*-* 19:00:00 Europe/Copenhagen
+Persistent=true
+
+[Install]
+WantedBy=timers.target

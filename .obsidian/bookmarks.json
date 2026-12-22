@@ -3,38 +3,50 @@
     {
       "type": "file",
       "ctime": 1797538000000,
-      "path": "NOW.md",
-      "title": "NOW"
+      "path": "Home.md",
+      "title": "Home"
     },
     {
       "type": "file",
       "ctime": 1797538000001,
-      "path": "INDEX.md",
-      "title": "INDEX"
+      "path": "Categories/Study.md",
+      "title": "Study"
     },
     {
       "type": "file",
       "ctime": 1797538000002,
-      "path": "Notes/Søg læreplads.md",
-      "title": "Søg læreplads"
+      "path": "Categories/Health.md",
+      "title": "Health"
     },
     {
       "type": "file",
       "ctime": 1797538000003,
-      "path": "Notes/Studie - Snedker.md",
-      "title": "Studie - Snedker"
+      "path": "Categories/Personal.md",
+      "title": "Personal"
     },
     {
       "type": "file",
       "ctime": 1797538000004,
-      "path": "Notes/Health & Physio.md",
-      "title": "Health & Physio"
+      "path": "Categories/Projects.md",
+      "title": "Projects"
     },
     {
       "type": "file",
       "ctime": 1797538000005,
-      "path": "Notes/Books/Books.base",
+      "path": "Categories/Books.md",
       "title": "Books"
+    },
+    {
+      "type": "file",
+      "ctime": 1797538000006,
+      "path": "Categories/Watchlist.md",
+      "title": "Watchlist"
+    },
+    {
+      "type": "file",
+      "ctime": 1797538000007,
+      "path": "Categories/Workouts.md",
+      "title": "Workouts"
     }
   ]
 }

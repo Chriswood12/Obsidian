@@ -1,0 +1,96 @@
+{
+  "routines": ["Upper", "Lower"],
+  "default_rep_range": [6, 10],
+  "default_increment_kg": 2.5,
+  "stall_sessions": 3,
+  "deload_factor": 0.9,
+  "layoff_hold_days": 45,
+  "layoff_deload_days": 90,
+  "layoff_deload_factor": 0.85,
+  "recovery_max_age_days": 3,
+  "routine_exercises": {
+    "Upper": [
+      {"name": "Pull Up (Weighted)", "sets": 3},
+      {"name": "Triceps Dip (Weighted)", "sets": 3},
+      {"name": "Iso-Lateral Row (Machine)", "sets": 2},
+      {"name": "Incline Bench Press (Barbell)", "sets": 3},
+      {"name": "Lateral Raise (Cable)", "sets": 3},
+      {"name": "Hammer Curl (Dumbbell)", "sets": 3}
+    ],
+    "Lower": [
+      {"name": "Squat (Barbell)", "sets": 3},
+      {"name": "Romanian Deadlift (Dumbbell)", "sets": 3},
+      {"name": "Farmers Walk", "sets": 3},
+      {"name": "Hanging Leg Raise", "sets": 3}
+    ]
+  },
+  "exercise_rules": {
+    "Pull Up (Weighted)": {
+      "mode": "double",
+      "rep_range": [6, 8],
+      "increment_kg": 2.5,
+      "notes": "0 kg = bodyweight; add 2.5 kg plate once all sets hit 8"
+    },
+    "Triceps Dip (Weighted)": {
+      "mode": "double",
+      "rep_range": [6, 8],
+      "increment_kg": 2.5,
+      "notes": "0 kg = bodyweight; add 2.5 kg plate once all sets hit 8"
+    },
+    "Iso-Lateral Row (Machine)": {
+      "mode": "double",
+      "rep_range": [6, 8],
+      "increment_kg": 5.0,
+      "preserve_offset": true,
+      "notes": "Plate-loaded per side (keeps .3 kg carriage offset); +5 kg once all sets hit 8"
+    },
+    "Incline Bench Press (Barbell)": {
+      "mode": "double",
+      "rep_range": [6, 8],
+      "increment_kg": 2.5,
+      "notes": "Barbell incline; +2.5 kg once all sets hit 8"
+    },
+    "Lateral Raise (Cable)": {
+      "mode": "double",
+      "rep_range": [10, 12],
+      "increment_kg": 2.2,
+      "weight_ladder": [3.4, 5.7, 7.9, 10.2, 12.5, 14.7],
+      "notes": "Cable stack steps (5.7 -> 7.9 -> 10.2 kg); bump once all sets hit 12"
+    },
+    "Hammer Curl (Dumbbell)": {
+      "mode": "double",
+      "rep_range": [8, 12],
+      "increment_kg": 2.5,
+      "notes": "Weight per dumbbell; +2.5 kg once all sets hit 12"
+    },
+    "Squat (Barbell)": {
+      "mode": "double",
+      "rep_range": [3, 5],
+      "increment_kg": 2.5,
+      "notes": "Strength range 3-5; +2.5 kg once all sets hit 5"
+    },
+    "Romanian Deadlift (Dumbbell)": {
+      "mode": "double",
+      "rep_range": [8, 12],
+      "increment_kg": 2.0,
+      "notes": "Weight per dumbbell; +2 kg once all sets hit 12"
+    },
+    "Farmers Walk": {
+      "mode": "distance",
+      "distance_range_m": [30, 60],
+      "distance_step_m": 10,
+      "increment_kg": 4.0,
+      "notes": "Progress carry distance toward 60m, then add weight and reset to 30m"
+    },
+    "Hanging Leg Raise": {
+      "mode": "bodyweight",
+      "rep_range": [8, 12],
+      "notes": "Bodyweight core; build cleanly to 12 reps across all sets (then slow tempo / toes-to-bar)"
+    },
+    "Goblet Squat": {
+      "mode": "double",
+      "rep_range": [3, 5],
+      "increment_kg": 4.0
+    }
+  }
+}

@@ -37,5 +37,5 @@ python3 .scripts/gtasks.py auth [--no-browser] [--port 0]
 - **Date handling (`Europe/Copenhagen`):** Resolve relative dates in `Europe/Copenhagen` and pass `--due YYYY-MM-DD`. The Google Tasks API stores **date-only** due dates (not exact clock times) — if Chris asks for a timed notification/alert, mention that limitation and suggest or pair it with a solo `gcalendar` event.
 - **Duplicate prevention:** Keep the default duplicate check enabled when calling `add`. Only pass `--allow-duplicate` if Chris explicitly asks for a second copy.
 - **Safety:** Listing, adding, updating, and completing Google Tasks when explicitly requested are allowed. **Never** run `delete` without explicit user approval.
-- **Vault single source of truth:** Keep canonical Obsidian `- [ ]` checkboxes inside `Notes/` — mirror or push to Google Tasks only when requested, and do not silently delete or replace Obsidian tasks.
+- **Vault single source of truth:** Keep canonical Obsidian `- [ ]` checkboxes inside active root notes — mirror or push to Google Tasks only when requested, and do not silently delete or replace Obsidian tasks.
 - **Never expose secrets:** Never print, copy into the vault, or commit `gtasks_credentials.json` or `gtasks_token.json`.

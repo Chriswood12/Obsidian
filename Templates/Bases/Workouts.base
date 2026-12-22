@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.inFolder("References/Workouts")
+    - file.ext == "md"
+properties:
+  note.date:
+    displayName: Date
+  note.title:
+    displayName: Workout
+  note.duration_min:
+    displayName: Min
+  note.sets:
+    displayName: Sets
+  note.volume_kg:
+    displayName: Volume kg
+views:
+  - type: table
+    name: All workouts
+    order:
+      - date
+      - title
+      - duration_min
+      - exercises
+      - sets
+      - volume_kg
+    sort:
+      - property: date
+        direction: DESC

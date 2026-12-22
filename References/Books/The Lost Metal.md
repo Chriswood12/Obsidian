@@ -1,0 +1,48 @@
+---
+tags:
+  - book
+  - fantasy
+  - cosmere
+  - mistborn
+created: 2026-12-19
+status: to-read
+author:
+  - Brandon Sanderson
+narrator: Michael Kramer
+media_type: book
+cover: "[[Files/Covers/the-lost-metal.jpg]]"
+rating: 0
+torbox: cached
+series: Mistborn
+series_order: 7
+genre: Fantasy
+published: 2022
+pages: 528
+runtime_min: 1126
+audible_rating: 4.9
+torbox_updated: 2026-12-20
+torbox_match: Mistborn Full Series - Books 1-7 + Novellas - Brandon Sanderson
+torbox_id: 174898513
+torbox_airlocked: true
+torbox_format: M4B
+---
+# The Lost Metal
+
+## Summary
+
+- Book 7 of *Mistborn* (Era 2, Book 4 — Wax & Wayne); Era 2 finale with major Cosmere crossovers as Elendel faces an off-world threat. *(Already have `.m4b` audiobook.)*
+
+## Key Takeaways
+
+- 
+
+## Favorite Quotes
+
+- 
+
+## Reflections
+
+- 
+
+---
+[[Books]] · [[Stoic Quotes|Quotes]] · [[Home]]

@@ -1,0 +1,51 @@
+{
+  "collapse-filter": true,
+  "search": "-path:Templates -path:References -path:System",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:Home OR file:INDEX OR file:AGENTS",
+      "color": {
+        "a": 1,
+        "rgb": 16096779
+      }
+    },
+    {
+      "query": "path:Categories",
+      "color": {
+        "a": 1,
+        "rgb": 3718648
+      }
+    },
+    {
+      "query": "path:\"Soulsborne Oneshot\"",
+      "color": {
+        "a": 1,
+        "rgb": 16478597
+      }
+    },
+    {
+      "query": "path:Daily",
+      "color": {
+        "a": 1,
+        "rgb": 6583435
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -0.6,
+  "nodeSizeMultiplier": 1.35,
+  "lineSizeMultiplier": 0.85,
+  "collapse-forces": true,
+  "centerStrength": 0.42,
+  "repelStrength": 12,
+  "linkStrength": 0.85,
+  "linkDistance": 180,
+  "scale": 1.1063135818118504,
+  "close": true
+}

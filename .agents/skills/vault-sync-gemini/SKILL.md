@@ -24,4 +24,4 @@ Upload `/tmp/vault-context.md` to Google Drive or attach it directly to a Gemini
 
 ### Option B: One-Way Markdown Mirror (Best for Gemini Agent in Google Drive)
 
-Mirror only `NOW.md`, `INDEX.md`, `Inbox/`, `Daily/`, and `Notes/` one-way into a dedicated read-only Drive folder (for example `Obsidian-ReadOnly/`) so Gemini Agent reads clean `.md` files natively once available in Denmark without touching `.obsidian/` configs.
+Mirror only root `.md` notes, `Categories/`, `Inbox/`, `Daily/`, and `References/` one-way into a dedicated read-only Drive folder (for example `Obsidian-ReadOnly/`) so Gemini Agent reads clean `.md` files natively once available in Denmark without touching `.obsidian/` configs.

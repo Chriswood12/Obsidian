@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Sync Stremio library and watch history into Notes/Watchlist/ for Obsidian Bases.
+"""Sync Stremio library and watch history into References/Watchlist/ for Obsidian Bases.
 
 Zero-dependency Python 3 script. Reads STREMIO_AUTH_KEY from the environment or
 ~/.config/obsidian-brain/env, fetches libraryItem records from Stremio's API,
-and idempotently creates/updates pure-Markdown notes in Notes/Watchlist/ while
+and idempotently creates/updates pure-Markdown notes in References/Watchlist/ while
 preserving user ratings and personal notes.
 """
 
@@ -241,7 +241,7 @@ def build_note_content(
             "## Notes\n\n"
             "- \n\n"
             "---\n"
-            "[[Notes/Watchlist/Watchlist.base|Watchlist]] · [[NOW]]\n"
+            "[[Watchlist]] · [[Home]]\n"
         )
     return "\n".join(fm_lines) + "\n\n" + body
 
@@ -261,7 +261,7 @@ def sync(root: pathlib.Path, dry_run: bool = False) -> int:
         print(f"ERROR: Failed to fetch Stremio library: {exc}", file=sys.stderr)
         return 1
 
-    out_dir = root / "Notes" / "Watchlist"
+    out_dir = root / "References" / "Watchlist"
     if not dry_run:
         out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -373,7 +373,7 @@ def sync(root: pathlib.Path, dry_run: bool = False) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync Stremio watch history into Notes/Watchlist/")
+    parser = argparse.ArgumentParser(description="Sync Stremio watch history into References/Watchlist/")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="Vault root directory")
     parser.add_argument("--dry-run", action="store_true", help="Preview counts without writing files")
     args = parser.parse_args()

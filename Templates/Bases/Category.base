@@ -1,0 +1,42 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasProperty("categories")
+    - list(categories).filter(value.linksTo(this.file)).length > 0
+    - not:
+        - file.inFolder("Templates")
+        - file.inFolder("System")
+        - file.inFolder("Categories")
+properties:
+  note.status:
+    displayName: Status
+  note.updated:
+    displayName: Updated
+  note.categories:
+    displayName: Categories
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - 'status != "archived"'
+    order:
+      - file.name
+      - status
+      - updated
+      - categories
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - updated
+      - categories
+    sort:
+      - property: file.name
+        direction: ASC

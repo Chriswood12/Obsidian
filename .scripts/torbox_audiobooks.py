@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Automated Audiobook Scraper & TorBox Cacher for Obsidian Books.base.
+"""Automated Audiobook Scraper & TorBox Cacher for Obsidian _Books.base.
 
-Zero-dependency Python 3 script. Watches Notes/Books/*.md for books with
+Zero-dependency Python 3 script. Watches References/Books/*.md for books with
 `status: to-read` (without `torbox: cached|sent|not-found|skip`), searches
 Knaben API (Audio/Audiobook category 1003000) with AudioBookBay fallback,
 checks TorBox instant-cache status, submits the best magnet to TorBox, and
@@ -726,7 +726,7 @@ def send_ntfy(title: str, message: str) -> None:
 
 def cmd_sync(args: argparse.Namespace) -> int:
     root = pathlib.Path(args.vault).resolve()
-    books_dir = root / "Notes" / "Books"
+    books_dir = root / "References" / "Books"
     if not books_dir.exists():
         print(f"Books directory not found: {books_dir}", file=sys.stderr)
         return 1
@@ -751,7 +751,7 @@ def cmd_sync(args: argparse.Namespace) -> int:
         pending_notes.append((md, title, author, meta))
 
     if not pending_notes:
-        print("No pending to-read books in Notes/Books/.")
+        print("No pending to-read books in References/Books/.")
         return 0
 
     api_key = load_env_var("TORBOX_API_KEY")
@@ -860,7 +860,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         )
 
     root = pathlib.Path(args.vault).resolve()
-    books_dir = root / "Notes" / "Books"
+    books_dir = root / "References" / "Books"
     to_read = []
     if books_dir.exists():
         for md in sorted(books_dir.glob("*.md")):
@@ -881,7 +881,7 @@ def main() -> int:
     parser.add_argument("--vault", default=str(DEFAULT_ROOT), help="Path to Obsidian vault")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sync = sub.add_parser("sync", help="Scan Notes/Books for status: to-read and send to TorBox")
+    p_sync = sub.add_parser("sync", help="Scan References/Books for status: to-read and send to TorBox")
     p_sync.add_argument("--dry-run", action="store_true", help="Search & rank without submitting or editing notes")
     p_sync.add_argument("--retry-not-found", action="store_true", help="Retry books previously marked not-found")
     p_sync.add_argument("--include-abb", action="store_true", help="Always query AudioBookBay in addition to Knaben")

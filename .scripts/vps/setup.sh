@@ -5,7 +5,7 @@ set -euo pipefail
 #
 # Safe first-sync design:
 #   1. Pulls live notes from Obsidian Sync in pull-only mode first.
-#   2. Verifies NOW.md and INDEX.md exist before doing anything else.
+#   2. Verifies Home.md and INDEX.md exist before doing anything else.
 #   3. Attaches GitHub repo (.git) with --no-checkout and checks out ONLY
 #      .agents, .scripts, and .gitignore so live synced notes are never clobbered.
 #   4. Switches Obsidian Sync to bidirectional only after setup completes.
@@ -151,12 +151,12 @@ fi
 ob sync-config --path "$VAULT_DIR" --mode pull-only --json >/dev/null
 ob sync --path "$VAULT_DIR"
 
-if [[ ! -s "$VAULT_DIR/NOW.md" || ! -s "$VAULT_DIR/INDEX.md" ]]; then
-  echo "ERROR: Expected NOW.md and INDEX.md in $VAULT_DIR after initial pull." >&2
+if [[ ! -s "$VAULT_DIR/Home.md" || ! -s "$VAULT_DIR/INDEX.md" ]]; then
+  echo "ERROR: Expected Home.md and INDEX.md in $VAULT_DIR after initial pull." >&2
   echo "Aborting before attaching git or switching to bidirectional sync." >&2
   exit 1
 fi
-ok "Initial pull-only sync verified (NOW.md & INDEX.md present)."
+ok "Initial pull-only sync verified (Home.md & INDEX.md present)."
 
 step "5/7 Attaching GitHub repository safely (never overwriting live notes)"
 if [[ ! -d "$VAULT_DIR/.git" ]]; then
@@ -254,8 +254,14 @@ systemctl --user daemon-reload
 systemctl --user enable --now \
   obsidian-sync.service \
   obsidian-brain.service \
+  obsidian-gtasks-inbox.timer \
+  obsidian-audiobooks.timer \
+  obsidian-watchlist.timer \
   obsidian-morning.timer \
   obsidian-health.timer \
+  obsidian-hevy.timer \
+  obsidian-hevy-overload.timer \
+  obsidian-weekly-review.timer \
   obsidian-evening-triage.timer \
   obsidian-git-backup.timer
 

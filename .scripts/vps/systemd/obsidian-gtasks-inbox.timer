@@ -1,0 +1,9 @@
+[Unit]
+Description=Poll Google Tasks 'Obsidian Inbox' into Inbox/ every 2 minutes
+
+[Timer]
+OnCalendar=*:00/2
+Persistent=true
+
+[Install]
+WantedBy=timers.target

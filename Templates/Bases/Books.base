@@ -1,0 +1,162 @@
+filters:
+  and:
+    - file.inFolder("References/Books")
+    - file.ext == "md"
+formulas:
+  ratingLabel: if(rating > 0, rating + "/7", "—")
+  seriesLabel: 'if(series, if(series_order, series + " #" + series_order, series), "")'
+  durationLabel: if(runtime_min > 0, (runtime_min / 60).floor() + "h " + (runtime_min - (runtime_min / 60).floor() * 60) + "m", "—")
+  audibleLabel: if(audible_rating > 0, audible_rating.toFixed(1) + "★", "—")
+  publishedLabel: if(published < 0, (published * -1) + " BCE", if(published > 0, published + "", "—"))
+properties:
+  note.author:
+    displayName: Author
+  note.narrator:
+    displayName: Narrator
+  note.series:
+    displayName: Series
+  note.series_order:
+    displayName: "#"
+  note.genre:
+    displayName: Genre
+  note.published:
+    displayName: Year
+  note.pages:
+    displayName: Pages
+  note.runtime_min:
+    displayName: Minutes
+  note.audible_rating:
+    displayName: Audible
+  note.status:
+    displayName: Status
+  note.torbox:
+    displayName: TorBox
+  formula.ratingLabel:
+    displayName: Rating
+  formula.seriesLabel:
+    displayName: Series
+  formula.durationLabel:
+    displayName: Length
+  formula.audibleLabel:
+    displayName: Audible
+  formula.publishedLabel:
+    displayName: Year
+views:
+  - type: cards
+    name: Shelf
+    order:
+      - file.name
+      - author
+      - narrator
+      - formula.seriesLabel
+      - formula.durationLabel
+      - formula.audibleLabel
+      - status
+      - formula.ratingLabel
+      - torbox
+    sort:
+      - property: author
+        direction: ASC
+      - property: series_order
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: cards
+    name: Reading Now
+    filters:
+      and:
+        - status == "reading"
+    order:
+      - file.name
+      - author
+      - narrator
+      - formula.seriesLabel
+      - formula.durationLabel
+      - formula.audibleLabel
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 165
+  - type: cards
+    name: To Read
+    filters:
+      and:
+        - status == "to-read"
+    order:
+      - file.name
+      - author
+      - narrator
+      - formula.seriesLabel
+      - formula.durationLabel
+      - formula.audibleLabel
+      - torbox
+    sort:
+      - property: series
+        direction: ASC
+      - property: series_order
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 165
+  - type: cards
+    name: By Series
+    filters:
+      and:
+        - series
+    groupBy:
+      property: series
+      direction: ASC
+    order:
+      - file.name
+      - series_order
+      - narrator
+      - formula.durationLabel
+      - status
+      - torbox
+    sort:
+      - property: series_order
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: table
+    name: Reading Log
+    order:
+      - file.name
+      - author
+      - narrator
+      - formula.seriesLabel
+      - genre
+      - formula.publishedLabel
+      - formula.durationLabel
+      - pages
+      - formula.audibleLabel
+      - status
+      - torbox
+      - formula.ratingLabel
+    sort:
+      - property: status
+        direction: ASC
+      - property: author
+        direction: ASC
+      - property: series_order
+        direction: ASC
+  - type: table
+    name: Hardcover Wishlist
+    filters:
+      and:
+        - hardcover
+    order:
+      - file.name
+      - author
+      - formula.seriesLabel
+      - hardcover
+    sort:
+      - property: author
+        direction: ASC

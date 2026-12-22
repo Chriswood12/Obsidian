@@ -521,6 +521,33 @@ def cmd_lists(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_create_list(args: argparse.Namespace) -> int:
+    access_token = get_valid_access_token()
+    title = args.title.strip()
+    if not title:
+        raise GTasksError("List title cannot be empty.")
+    existing = fetch_all_lists(access_token)
+    norm_target = normalize_title(title)
+    for item in existing:
+        if normalize_title(str(item.get("title") or "")) == norm_target:
+            if args.json:
+                emit_json({"created": False, "duplicate": True, "list": item})
+            else:
+                print(f"Already exists: {item.get('title')}  [{item.get('id', '')}]")
+            return 0
+    created = api_request(
+        "POST",
+        "/users/@me/lists",
+        access_token=access_token,
+        payload={"title": title},
+    )
+    if args.json:
+        emit_json({"created": True, "list": created})
+    else:
+        print(f"Created list: {created.get('title')}  [{created.get('id', '')}]")
+    return 0
+
+
 def cmd_list(args: argparse.Namespace) -> int:
     access_token = get_valid_access_token()
     list_id = resolve_list_id(access_token, args.list)
@@ -669,6 +696,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_lists = sub.add_parser("lists", help="List all Google Tasks lists")
     p_lists.add_argument("--json", action="store_true", help="Output JSON")
     p_lists.set_defaults(func=cmd_lists)
+
+    p_create_list = sub.add_parser("create-list", help="Create a Google Tasks list (if missing)")
+    p_create_list.add_argument("title", help="Task list title")
+    p_create_list.add_argument("--json", action="store_true", help="Output JSON")
+    p_create_list.set_defaults(func=cmd_create_list)
 
     p_list = sub.add_parser("list", help="List tasks in a task list")
     p_list.add_argument("--list", default=None, help="Task list ID or name (default: @default)")

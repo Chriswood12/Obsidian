@@ -7,7 +7,7 @@ set -euo pipefail
 # 1. `pull` ALWAYS runs in `pull-only` mode so it can never delete remote files.
 # 2. If `VAULT_DIR` has zero .md files, stale state.db is wiped before sync-setup
 #    (obsidian-headless keys state.db by VAULT_ID, not by local path).
-# 3. `push` refuses to run unless NOW.md, INDEX.md, and >= 10 .md files exist,
+# 3. `push` refuses to run unless Home.md, INDEX.md, and >= 10 .md files exist,
 #    and immediately flips sync mode back to `pull-only` after pushing.
 # 4. Invokes local `ob` binary directly so passwords are never echoed by npx.
 
@@ -66,8 +66,8 @@ case "$CMD" in
       echo "ABORT push: vault directory does not exist: $VAULT_DIR" >&2
       exit 1
     fi
-    if [[ ! -s "$VAULT_DIR/NOW.md" || ! -s "$VAULT_DIR/INDEX.md" ]]; then
-      echo "ABORT push: NOW.md or INDEX.md missing/empty in $VAULT_DIR" >&2
+    if [[ ! -s "$VAULT_DIR/Home.md" || ! -s "$VAULT_DIR/INDEX.md" ]]; then
+      echo "ABORT push: Home.md or INDEX.md missing/empty in $VAULT_DIR" >&2
       exit 1
     fi
     md_count="$(count_md_files)"

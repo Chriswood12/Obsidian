@@ -7,6 +7,7 @@
   "readableLineLength": true,
   "alwaysUpdateLinks": true,
   "propertiesInDocument": "hidden",
-  "openBehavior": "file:NOW.md",
-  "mobilePullAction": "omnisearch:show-modal"
+  "openBehavior": "file:Home.md",
+  "mobilePullAction": "omnisearch:show-modal",
+  "mobileQuickRibbonItem": "audio-recorder:Start/stop recording"
 }

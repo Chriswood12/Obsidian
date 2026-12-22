@@ -1,0 +1,113 @@
+filters:
+  and:
+    - file.inFolder("References/Watchlist")
+    - file.ext == "md"
+formulas:
+  ratingLabel: if(rating > 0, rating + "/7", "—")
+properties:
+  note.media_type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.year:
+    displayName: Year
+  note.watched_date:
+    displayName: Watched
+  note.times_watched:
+    displayName: Plays
+  formula.ratingLabel:
+    displayName: Rating
+views:
+  - type: cards
+    name: Watched
+    filters:
+      and:
+        - status == "watched"
+    order:
+      - file.name
+      - media_type
+      - year
+      - watched_date
+      - formula.ratingLabel
+    sort:
+      - property: watched_date
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: cards
+    name: Movies
+    filters:
+      and:
+        - media_type == "movie"
+        - status == "watched"
+    order:
+      - file.name
+      - year
+      - watched_date
+      - formula.ratingLabel
+    sort:
+      - property: watched_date
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: cards
+    name: Series
+    filters:
+      and:
+        - media_type == "series"
+    order:
+      - file.name
+      - status
+      - watched_date
+      - formula.ratingLabel
+    sort:
+      - property: watched_date
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: cards
+    name: To Watch
+    filters:
+      or:
+        - status == "watchlist"
+        - status == "watching"
+    order:
+      - file.name
+      - media_type
+      - year
+      - status
+    sort:
+      - property: status
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 1.5
+    cardSize: 155
+  - type: table
+    name: Watch Log
+    order:
+      - file.name
+      - media_type
+      - year
+      - status
+      - watched_date
+      - formula.ratingLabel
+    sort:
+      - property: watched_date
+        direction: DESC
+      - property: file.name
+        direction: ASC

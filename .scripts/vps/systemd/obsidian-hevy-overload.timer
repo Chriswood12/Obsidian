@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Progressive Overload plan and Hevy routine daily at 07:20
+
+[Timer]
+OnCalendar=*-*-* 07:20:00 Europe/Copenhagen
+Persistent=true
+
+[Install]
+WantedBy=timers.target

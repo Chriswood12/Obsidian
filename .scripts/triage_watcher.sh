@@ -4,7 +4,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 VAULT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NOW_FILE="$VAULT_DIR/NOW.md"
+NOW_FILE="$VAULT_DIR/Home.md"
 LOCK_DIR="/tmp/obsidian-triage.lock"
 LOG_FILE="$HOME/Library/Logs/obsidian-triage.log"
 
@@ -75,7 +75,7 @@ if ! mkdir "$LOCK_DIR" 2>/dev/null; then
 fi
 trap 'rm -rf "$LOCK_DIR"' EXIT
 
-# Debounce 2s so Obsidian Sync finishes flushing NOW.md and Inbox/ drops
+# Debounce 2s so Obsidian Sync finishes flushing Home.md and Inbox/ drops
 sleep 2
 
 if ! grep -Eq '^- \[[xX]\] Triage to Agent' "$NOW_FILE"; then
@@ -95,7 +95,7 @@ set_status running
 
 cd "$VAULT_DIR"
 status=0
-agy -p "Run the triage skill in .agents/skills/triage/SKILL.md on this vault. Process all Inbox/ files and NOW.md Scratchpad bullets (if text was accidentally dictated onto the same line after 'Triage to Agent' or its status tag, triage that text too), update INDEX.md and NOW.md, keep NOW.md under 25 lines, leave a blank line between the empty '-' bullet and '- [ ] Triage to Agent' unchecked at the bottom of Scratchpad (the watcher stamps the completion timestamp afterward), and run python3 .scripts/vault_ops.py check. You may create solo Google Calendar events (no external guests, checking for duplicates first) and save Gmail drafts when requested by captures, per SKILL.md. Never send emails, trash messages, invite external guests, or modify/delete existing shared calendar events." \
+agy -p "Run the triage skill in .agents/skills/triage/SKILL.md on this vault. Process all Inbox/ files and Home.md Scratchpad bullets (if text was accidentally dictated onto the same line after 'Triage to Agent' or its status tag, triage that text too), update INDEX.md and Home.md, keep Home.md under 25 lines, leave a blank line between the empty '-' bullet and '- [ ] Triage to Agent' unchecked at the bottom of Scratchpad (the watcher stamps the completion timestamp afterward), and run python3 .scripts/vault_ops.py check. You may create solo Google Calendar events (no external guests, checking for duplicates first) and save Gmail drafts when requested by captures, per SKILL.md. Never send emails, trash messages, invite external guests, or modify/delete existing shared calendar events." \
   --effort low \
   --dangerously-skip-permissions \
   --print-timeout 5m >> "$LOG_FILE" 2>&1 || status=$?

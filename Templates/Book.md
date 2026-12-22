@@ -1,16 +1,24 @@
 ---
 tags:
   - book
-created: YYYY-MM-DD
+created: {{date}}
 status: to-read
 author:
   - Author Name
+narrator: ""
+series: ""
+series_order:
+genre: ""
+published:
+pages:
+runtime_min:
+audible_rating:
 media_type: book
 rating: 0
 torbox: pending
 ---
 
-# Book Title
+# {{title}}
 
 ## Summary
 
@@ -29,4 +37,4 @@ torbox: pending
 - 
 
 ---
-[[Notes/Books/Books.base|Books]] · [[Notes/Reference/Stoic Quotes|Quotes]] · [[NOW]]
+[[Books]] · [[Stoic Quotes|Quotes]] · [[Home]]

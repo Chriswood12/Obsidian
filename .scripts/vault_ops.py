@@ -32,19 +32,49 @@ NEWS_FEEDS = (
 
 def iter_active_notes(root: pathlib.Path, include_historical_daily: bool = False) -> list[pathlib.Path]:
     notes: list[pathlib.Path] = []
-    for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
+    for name in ("Home.md", "INDEX.md", "AGENTS.md"):
         p = root / name
         if p.exists():
             notes.append(p)
-    for folder in ("Inbox", "Notes"):
-        d = root / folder
-        if d.exists():
-            notes.extend(sorted(d.rglob("*.md")))
-    daily = root / "Daily"
-    if daily.exists():
-        for p in sorted(daily.glob("*.md")):
-            if include_historical_daily or p.stem >= "2026-12-17":
+    seen = set(notes)
+    for p in sorted(root.rglob("*.md")):
+        if p in seen:
+            continue
+        rel_parts = p.relative_to(root).parts
+        if any(part.startswith(".") for part in rel_parts):
+            continue
+        top = rel_parts[0]
+        if top == "Templates":
+            continue
+        if top == "Daily":
+            if len(rel_parts) == 2 and (include_historical_daily or p.stem >= "2026-12-17"):
                 notes.append(p)
+            elif len(rel_parts) > 2:
+                notes.append(p)
+            continue
+        notes.append(p)
+    return notes
+
+
+def iter_task_notes(root: pathlib.Path) -> list[pathlib.Path]:
+    """Return canonical note files where open - [ ] tasks live (excludes Home/INDEX/AGENTS, Daily, References, Archive, Templates, Categories)."""
+    notes: list[pathlib.Path] = []
+    skip_root = {"Home.md", "INDEX.md", "AGENTS.md"}
+    skip_dirs = {"Daily", "Templates", "References", "Categories", "Files"}
+    for p in sorted(root.rglob("*.md")):
+        rel_parts = p.relative_to(root).parts
+        if any(part.startswith(".") for part in rel_parts):
+            continue
+        if len(rel_parts) == 1:
+            if rel_parts[0] in skip_root:
+                continue
+            notes.append(p)
+            continue
+        if rel_parts[0] in skip_dirs:
+            continue
+        if len(rel_parts) >= 2 and rel_parts[0] == "System" and rel_parts[1] == "Archive":
+            continue
+        notes.append(p)
     return notes
 
 
@@ -62,7 +92,15 @@ COMPLETED_AGENT_RE = re.compile(
     r"^\s*(?:[-*]\s*(?:\[[xX]\]\s*)?)?@agent\b.*·\s*\*done\s+\d{2}:\d{2}\s+✓\*\s*$",
     re.IGNORECASE,
 )
-STALE_THREAD_EXCLUDED_FILES = frozenset({"Notes/Reference/VPS Obsidian Brain.md"})
+STALE_THREAD_EXCLUDED_FILES = frozenset({"System/VPS Obsidian Brain.md"})
+GEMINI_DEFAULT_BY_EFFORT = {
+    "none": "gemini-helium-low",
+    "low": "gemini-helium-medium",
+    "medium": "gemini-helium-high",
+    "high": "gemini-4-neon-high",
+    "xhigh": "gemini-4-neon-xhigh",
+    "max": "gemini-4-neon-xhigh",
+}
 CLAUDE_FALLBACK_BY_EFFORT = {
     "none": "claude-sonnet-5-5-low",
     "low": "claude-sonnet-5-5-low",
@@ -79,7 +117,7 @@ SKIP_ROOT_DOCS = frozenset({"AGENTS.md", "INDEX.md"})
 
 def iter_trigger_notes(root: pathlib.Path) -> list[pathlib.Path]:
     notes: list[pathlib.Path] = []
-    now_file = root / "NOW.md"
+    now_file = root / "Home.md"
     if now_file.exists():
         notes.append(now_file)
     for p in sorted(root.rglob("*.md")):
@@ -87,7 +125,7 @@ def iter_trigger_notes(root: pathlib.Path) -> list[pathlib.Path]:
         if any(part.startswith(".") or part == "Templates" for part in rel_parts):
             continue
         rel = p.relative_to(root).as_posix()
-        if rel == "NOW.md" or rel in SKIP_ROOT_DOCS:
+        if rel == "Home.md" or rel in SKIP_ROOT_DOCS:
             continue
         notes.append(p)
     return notes
@@ -98,7 +136,7 @@ def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
     found: list[dict[str, object]] = []
     for path in iter_trigger_notes(root):
         rel = path.relative_to(root).as_posix()
-        is_now = rel == "NOW.md"
+        is_now = rel == "Home.md"
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
         except OSError:
@@ -202,11 +240,7 @@ def scan_triggers(root: pathlib.Path) -> list[dict[str, object]]:
 
 
 def cmd_tasks(root: pathlib.Path) -> int:
-    targets: list[pathlib.Path] = []
-    for folder in ("Notes", "Inbox"):
-        d = root / folder
-        if d.exists():
-            targets.extend(sorted(d.rglob("*.md")))
+    targets = iter_task_notes(root)
 
     total = 0
     for path in targets:
@@ -225,7 +259,7 @@ def cmd_tasks(root: pathlib.Path) -> int:
             print()
 
     if total == 0:
-        print("No open tasks found in Notes/ or Inbox/.")
+        print("No open tasks found across active notes or Inbox/.")
     else:
         print(f"Total open tasks: {total}")
     return 0
@@ -247,16 +281,13 @@ def cmd_triggers(root: pathlib.Path, as_json: bool) -> int:
 def scan_completed_agent_threads(
     root: pathlib.Path, min_age_minutes: float = 30.0
 ) -> list[dict[str, object]]:
-    """Find notes in Notes/ containing completed '@agent ... · *done HH:MM ✓*' lines."""
-    notes_dir = root / "Notes"
-    if not notes_dir.exists():
-        return []
+    """Find active notes containing completed '@agent ... · *done HH:MM ✓*' lines."""
     now_ts = time.time()
     min_age_seconds = max(0.0, float(min_age_minutes)) * 60.0
     items: list[dict[str, object]] = []
-    for path in sorted(notes_dir.rglob("*.md")):
+    for path in iter_task_notes(root):
         rel_parts = path.relative_to(root).parts
-        if any(part.startswith(".") for part in rel_parts):
+        if rel_parts[0] == "Inbox":
             continue
         rel = path.relative_to(root).as_posix()
         if rel in STALE_THREAD_EXCLUDED_FILES:
@@ -308,16 +339,29 @@ def cmd_stale_threads(root: pathlib.Path, min_age: float, as_json: bool) -> int:
 
 def cmd_bundle(root: pathlib.Path, out_path: str | None) -> int:
     sections: list[str] = []
-    for name in ("NOW.md", "INDEX.md", "AGENTS.md"):
+    seen: set[pathlib.Path] = set()
+    for name in ("Home.md", "INDEX.md", "AGENTS.md"):
         p = root / name
         if p.exists():
+            seen.add(p)
             sections.append(f"<!-- FILE: {name} -->\n\n{p.read_text(encoding='utf-8').strip()}")
 
-    notes_dir = root / "Notes"
-    if notes_dir.exists():
-        for p in sorted(notes_dir.rglob("*.md")):
-            rel = p.relative_to(root).as_posix()
-            sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
+    for p in iter_task_notes(root):
+        if p in seen or p.relative_to(root).parts[0] == "Inbox":
+            continue
+        seen.add(p)
+        rel = p.relative_to(root).as_posix()
+        sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
+
+    for sub in ("Categories", "References/Books", "References/Watchlist"):
+        d = root / sub
+        if d.exists():
+            for p in sorted(d.glob("*.md")):
+                if p in seen:
+                    continue
+                seen.add(p)
+                rel = p.relative_to(root).as_posix()
+                sections.append(f"<!-- FILE: {rel} -->\n\n{p.read_text(encoding='utf-8').strip()}")
 
     daily_dir = root / "Daily"
     if daily_dir.exists():
@@ -343,8 +387,274 @@ def strip_code(text: str) -> str:
     return text
 
 
+def find_unreferenced_attachments(
+    root: pathlib.Path, base_files: list[pathlib.Path] | None = None
+) -> list[pathlib.Path]:
+    """Return Files/* attachments not referenced anywhere in active notes or .base files."""
+    files_dir = root / "Files"
+    if not files_dir.exists():
+        return []
+    if base_files is None:
+        base_files = sorted(root.rglob("*.base"))
+    ref_corpus_parts: list[str] = []
+    for md in iter_active_notes(root, include_historical_daily=True):
+        try:
+            ref_corpus_parts.append(md.read_text(encoding="utf-8"))
+        except OSError:
+            continue
+    for bf in base_files:
+        try:
+            ref_corpus_parts.append(bf.read_text(encoding="utf-8"))
+        except OSError:
+            continue
+    ref_corpus = "\n".join(ref_corpus_parts)
+    unused: list[pathlib.Path] = []
+    for af in sorted(files_dir.rglob("*")):
+        if not af.is_file() or af.name.startswith("."):
+            continue
+        rel = af.relative_to(root).as_posix()
+        if rel in ref_corpus or af.name in ref_corpus:
+            continue
+        unused.append(af)
+    return unused
+
+
+def _parse_frontmatter_simple(text: str) -> dict[str, str]:
+    """Extract simple scalar key: value pairs from YAML frontmatter."""
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    out: dict[str, str] = {}
+    for line in text[3:end].splitlines():
+        m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+        if not m:
+            continue
+        key = m.group(1).strip()
+        val = m.group(2).strip().strip('"').strip("'")
+        out[key] = val
+    return out
+
+
+def cmd_clean_files(root: pathlib.Path, archive: bool) -> int:
+    unused = find_unreferenced_attachments(root)
+    if not unused:
+        print("No unreferenced attachments found in Files/.")
+        return 0
+    total_bytes = sum(p.stat().st_size for p in unused if p.exists())
+    if not archive:
+        print(f"Found {len(unused)} unreferenced attachment(s) ({total_bytes / (1024 * 1024):.2f} MB total):")
+        for af in unused:
+            rel = af.relative_to(root).as_posix()
+            size_kb = af.stat().st_size / 1024
+            mtime = dt.date.fromtimestamp(af.stat().st_mtime).isoformat()
+            print(f"  - {rel} ({size_kb:.0f} KB, modified {mtime})")
+        print("\nRun with --archive to move them into System/Archive/Unused Files/ (never deleted).")
+        return 0
+
+    dest_dir = root / "System" / "Archive" / "Unused Files"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    moved = 0
+    for af in unused:
+        dest = dest_dir / af.name
+        idx = 2
+        while dest.exists():
+            dest = dest_dir / f"{af.stem} ({idx}){af.suffix}"
+            idx += 1
+        shutil.move(str(af), str(dest))
+        print(f"Archived {af.relative_to(root).as_posix()} -> {dest.relative_to(root).as_posix()}")
+        moved += 1
+    print(f"Archived {moved} attachment(s) ({total_bytes / (1024 * 1024):.2f} MB) to System/Archive/Unused Files/.")
+    return 0
+
+
+def cmd_weekly_review(root: pathlib.Path, write: bool, days: int = 7) -> int:
+    tz = ZoneInfo("Europe/Copenhagen")
+    today = dt.datetime.now(tz).date()
+    start = today - dt.timedelta(days=max(1, days) - 1)
+    deadline_horizon = today + dt.timedelta(days=21)
+    iso_year, iso_week, _ = today.isocalendar()
+    week_id = f"{iso_year}-W{iso_week:02d}"
+
+    # 1. Open tasks & upcoming dated deadlines across active notes and Inbox/
+    open_by_note: list[tuple[str, int]] = []
+    upcoming_deadlines: list[tuple[str, str, str]] = []
+    date_re = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+    for p in iter_task_notes(root):
+        rel = p.relative_to(root).as_posix()
+        count = 0
+        for raw in p.read_text(encoding="utf-8").splitlines():
+            if TRIGGER_LINE_RE.match(raw):
+                continue
+            if re.match(r"^\s*-\s*\[\s\]\s+", raw):
+                count += 1
+                task_txt = re.sub(r"^\s*-\s*\[\s\]\s+", "", raw).strip()
+                dm = date_re.search(task_txt)
+                if dm:
+                    try:
+                        d_obj = dt.date.fromisoformat(dm.group(1))
+                    except ValueError:
+                        d_obj = None
+                    if d_obj and d_obj <= deadline_horizon:
+                        upcoming_deadlines.append((dm.group(1), pathlib.Path(rel).stem, task_txt))
+        if count:
+            open_by_note.append((rel, count))
+    upcoming_deadlines.sort(key=lambda item: item[0])
+    total_open = sum(c for _, c in open_by_note)
+
+    # 2. Daily notes & completed tasks in the window
+    daily_links: list[str] = []
+    completed_items: list[str] = []
+    daily_dir = root / "Daily"
+    if daily_dir.exists():
+        for p in sorted(daily_dir.glob("*.md")):
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", p.stem):
+                continue
+            try:
+                p_date = dt.date.fromisoformat(p.stem)
+            except ValueError:
+                continue
+            if start <= p_date <= today:
+                daily_links.append(f"[[Daily/{p.stem}|{p.stem}]]")
+                for raw in p.read_text(encoding="utf-8").splitlines():
+                    if re.match(r"^\s*[-*]\s*\[[xX]\]\s+(?!@agent\b|Triage to Agent\b)", raw):
+                        item = re.sub(r"^\s*[-*]\s*\[[xX]\]\s+", "", raw).strip()
+                        if item:
+                            completed_items.append(f"- `{p.stem}` — {item}")
+
+    # 3. Books & Watchlist stats
+    book_counts = {"reading": 0, "to-read": 0, "finished": 0}
+    reading_now: list[str] = []
+    books_dir = root / "References" / "Books"
+    if books_dir.exists():
+        for p in sorted(books_dir.glob("*.md")):
+            fm = _parse_frontmatter_simple(p.read_text(encoding="utf-8"))
+            st = fm.get("status", "").lower()
+            if st in book_counts:
+                book_counts[st] += 1
+            if st == "reading":
+                reading_now.append(f"[[References/Books/{p.stem}|{p.stem}]]")
+
+    watch_counts = {"watching": 0, "watchlist": 0, "watched": 0}
+    watched_recent: list[str] = []
+    watch_dir = root / "References" / "Watchlist"
+    if watch_dir.exists():
+        for p in sorted(watch_dir.glob("*.md")):
+            fm = _parse_frontmatter_simple(p.read_text(encoding="utf-8"))
+            st = fm.get("status", "").lower()
+            if st == "to-watch":
+                st = "watchlist"
+            if st in watch_counts:
+                watch_counts[st] += 1
+            wd = fm.get("watched_date", "")[:10]
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", wd):
+                try:
+                    wd_date = dt.date.fromisoformat(wd)
+                except ValueError:
+                    wd_date = None
+                if wd_date and start <= wd_date <= today:
+                    watched_recent.append(f"[[References/Watchlist/{p.stem}|{p.stem}]] (`{wd}`)")
+
+    # 4. Health & Training highlights
+    health_bullets: list[str] = []
+    health_log = root / "Health Metrics Log.md"
+    if health_log.exists():
+        htxt = health_log.read_text(encoding="utf-8")
+        m_block = re.search(r"<!-- HEALTH-DATA:START -->([\s\S]*?)<!-- HEALTH-DATA:END -->", htxt)
+        snippet = m_block.group(1) if m_block else htxt
+        for raw in snippet.splitlines():
+            if raw.startswith("- **") and len(health_bullets) < 4:
+                health_bullets.append(raw.strip())
+    hevy_summary = root / "Hevy Workout Summary.md"
+    hevy_line = ""
+    if hevy_summary.exists():
+        for raw in hevy_summary.read_text(encoding="utf-8").splitlines():
+            if raw.startswith("- **Total workouts:**"):
+                hevy_line = raw.strip()
+                break
+
+    # 5. Vault queue status
+    active_triggers = len(scan_triggers(root))
+    stale_threads = len(scan_completed_agent_threads(root, min_age_minutes=30.0))
+
+    lines = [
+        "---",
+        "type: weekly-review",
+        f"week: {week_id}",
+        f"period_start: {start.isoformat()}",
+        f"period_end: {today.isoformat()}",
+        f"created: {today.isoformat()}",
+        "tags:",
+        "  - review",
+        "---",
+        "",
+        f"# Weekly Review — {week_id}",
+        "",
+        f"*{start.isoformat()} – {today.isoformat()} · Europe/Copenhagen*",
+        "",
+        "## Dated & Upcoming Tasks (≤21 days)",
+    ]
+    if upcoming_deadlines:
+        for due_s, note_stem, task_txt in upcoming_deadlines:
+            lines.append(f"- `{due_s}` — **{note_stem}**: {task_txt}")
+    else:
+        lines.append("- None dated in the next 21 days.")
+
+    lines.extend(["", f"## Open Tasks ({total_open})"])
+    if open_by_note:
+        for rel, cnt in sorted(open_by_note, key=lambda x: (-x[1], x[0])):
+            stem = pathlib.Path(rel).stem
+            lines.append(f"- [[{rel[:-3]}|{stem}]] — {cnt} open")
+    else:
+        lines.append("- Active notes and `Inbox/` have zero open tasks.")
+
+    if completed_items:
+        lines.extend(["", f"## Completed in Daily Logs ({len(completed_items)})", *completed_items[:15]])
+
+    lines.extend(["", "## Health & Training"])
+    if health_bullets:
+        lines.extend(health_bullets)
+    if hevy_line:
+        lines.append(f"{hevy_line} · [[Hevy Workout Summary]]")
+    if not health_bullets and not hevy_line:
+        lines.append("- No synced health metrics found yet.")
+
+    lines.extend([
+        "",
+        "## Books & Watchlist",
+        f"- **Books:** {book_counts['reading']} reading · {book_counts['to-read']} to read · {book_counts['finished']} finished"
+        + (f" ({', '.join(reading_now)})" if reading_now else ""),
+        f"- **Watchlist:** {watch_counts['watching']} watching · {watch_counts['watchlist']} to watch · {watch_counts['watched']} watched",
+    ])
+    if watched_recent:
+        lines.append(f"- **Watched this week:** {', '.join(watched_recent[:8])}")
+
+    lines.extend([
+        "",
+        "## Daily Notes & Vault Health",
+        "- **Daily logs:** " + (" · ".join(daily_links) if daily_links else "none"),
+        f"- **Automation:** {active_triggers} active trigger(s) · {stale_threads} note(s) with stale `@agent` threads",
+        "",
+        "---",
+        "[[Home]] · [[INDEX]]",
+        "",
+    ])
+
+    output = "\n".join(lines)
+    if write:
+        out_path = root / "Daily" / "Weekly" / f"{week_id}.md"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(output, encoding="utf-8")
+        print(f"Wrote weekly review to {out_path.relative_to(root).as_posix()}")
+    else:
+        sys.stdout.write(output)
+    return 0
+
+
 def cmd_check(root: pathlib.Path) -> int:
     errors: list[str] = []
+    warnings: list[str] = []
 
     # 1. Validate JSON files in .obsidian/ if present
     obsidian_dir = root / ".obsidian"
@@ -380,7 +690,8 @@ def cmd_check(root: pathlib.Path) -> int:
         if p.suffix == ".md":
             by_stem.setdefault(p.stem, []).append(rel)
 
-    for md in iter_active_notes(root, include_historical_daily=False):
+    active_notes = iter_active_notes(root, include_historical_daily=False)
+    for md in active_notes:
         cleaned = strip_code(md.read_text(encoding="utf-8"))
         for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]", cleaned):
             target = m.group(1).strip()
@@ -388,14 +699,54 @@ def cmd_check(root: pathlib.Path) -> int:
                 continue
             errors.append(f"Broken wikilink [[{target}]] in {md.relative_to(root)}")
 
+    # 5. Verify .base paths referenced in .scripts/ exist
+    scripts_dir = root / ".scripts"
+    if scripts_dir.exists():
+        base_ref_re = re.compile(r"(?:Templates/Bases|References|Notes)/[A-Za-z0-9_./-]+\.base")
+        for sf in sorted(scripts_dir.rglob("*")):
+            if not sf.is_file() or "__pycache__" in sf.parts:
+                continue
+            if sf.suffix not in {".py", ".sh", ".example", ".md"}:
+                continue
+            try:
+                stxt = sf.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            for m in base_ref_re.finditer(stxt):
+                ref = m.group(0)
+                if ref not in all_files:
+                    errors.append(f"Missing .base reference {ref} in {sf.relative_to(root)}")
+
+    # 6. Warn on large files (>10 MiB) outside .git/ and .obsidian/
+    max_bytes = 10 * 1024 * 1024
+    for rel in sorted(all_files):
+        if rel.startswith(".obsidian/"):
+            continue
+        p = root / rel
+        try:
+            size = p.stat().st_size
+        except OSError:
+            continue
+        if size > max_bytes:
+            warnings.append(f"Large file ({size / (1024 * 1024):.1f} MB): {rel}")
+
+    # 7. Warn on unreferenced attachments in Files/
+    for af in find_unreferenced_attachments(root, base_files=base_files):
+        warnings.append(f"Unreferenced attachment: {af.relative_to(root).as_posix()}")
+
+    for warn in warnings:
+        print(f"[WARN] {warn}", file=sys.stderr)
+
     if errors:
         for err in errors:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
 
+    warn_note = f" ({len(warnings)} warning(s))" if warnings else ""
     print(
         f"[PASS] Checked {len(json_files)} .obsidian JSON files, "
-        f"{len(base_files)} .base file(s), zero query blocks, and all active wikilinks."
+        f"{len(base_files)} .base file(s), zero query blocks, active wikilinks, "
+        f"script .base refs, file sizes, and attachments{warn_note}."
     )
     return 0
 
@@ -433,8 +784,9 @@ def fetch_usage_groups() -> tuple[list[dict[str, object]] | None, str | None]:
         return None, "agy CLI unavailable"
 
     env = os.environ.copy()
-    if sys.platform.startswith("linux") and not env.get("DBUS_SESSION_BUS_ADDRESS"):
+    if sys.platform.startswith("linux") and not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
         env.setdefault("SSH_CONNECTION", "127.0.0.1 0 127.0.0.1 22")
+        env.pop("DBUS_SESSION_BUS_ADDRESS", None)
 
     try:
         proc = subprocess.run(
@@ -484,6 +836,10 @@ def select_model(effort: str = "medium", threshold: float | None = None) -> tupl
     if override:
         return override, f"using OBSIDIAN_BRAIN_MODEL={override}"
 
+    gemini_model = GEMINI_DEFAULT_BY_EFFORT.get(
+        (effort or "medium").lower(), "gemini-helium-high"
+    )
+
     eff_threshold = (
         parse_threshold(threshold)
         if threshold is not None
@@ -492,7 +848,7 @@ def select_model(effort: str = "medium", threshold: float | None = None) -> tupl
 
     groups, err = fetch_usage_groups()
     if groups is None:
-        return None, f"usage unavailable ({err}); using default Gemini"
+        return gemini_model, f"usage unavailable ({err}); using {gemini_model}"
 
     gemini_vals: list[float] = []
     claude_vals: list[float] = []
@@ -519,7 +875,7 @@ def select_model(effort: str = "medium", threshold: float | None = None) -> tupl
     claude_min = min(claude_vals) if claude_vals else None
 
     if gemini_min is None:
-        return None, "Gemini quota bucket not found; using default Gemini"
+        return gemini_model, f"Gemini quota bucket not found; using {gemini_model}"
 
     if gemini_min < eff_threshold:
         claude_model = CLAUDE_FALLBACK_BY_EFFORT.get(
@@ -532,15 +888,15 @@ def select_model(effort: str = "medium", threshold: float | None = None) -> tupl
                 f"switching to {claude_model} (Claude {round((claude_min or 0.0) * 100)}%)",
             )
         return (
-            None,
+            gemini_model,
             f"Gemini low ({round(gemini_min * 100)}%), but Claude not higher "
-            f"({round(claude_min * 100)}%); keeping default Gemini",
+            f"({round(claude_min * 100)}%); keeping {gemini_model}",
         )
 
     return (
-        None,
+        gemini_model,
         f"Gemini healthy ({round(gemini_min * 100)}% >= {round(eff_threshold * 100)}%); "
-        f"using default Gemini",
+        f"using {gemini_model}",
     )
 
 
@@ -614,7 +970,7 @@ def main() -> int:
         help="Path to Obsidian vault root (default: repository root)",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("tasks", help="List open - [ ] tasks across Notes/ and Inbox/")
+    sub.add_parser("tasks", help="List open - [ ] tasks across active notes and Inbox/")
     triggers_p = sub.add_parser("triggers", help="List active Triage and @agent trigger checkboxes")
     triggers_p.add_argument("--json", action="store_true", help="Output JSON array")
     bundle_p = sub.add_parser("bundle", help="Bundle vault Markdown into one context file")
@@ -626,9 +982,14 @@ def main() -> int:
     pick_p = sub.add_parser("pick-model", help="Print fallback model when Gemini quota is low")
     pick_p.add_argument("--effort", default="medium", help="Requested reasoning effort (default: medium)")
     pick_p.add_argument("--threshold", default=None, help="Fallback threshold as 0..1 or 0..100 (default: 0.25)")
-    stale_p = sub.add_parser("stale-threads", help="List Notes/ files with completed @agent lines")
+    stale_p = sub.add_parser("stale-threads", help="List active notes with completed @agent lines")
     stale_p.add_argument("--min-age", type=float, default=30.0, help="Minimum file age in minutes (default: 30)")
     stale_p.add_argument("--json", action="store_true", help="Output JSON array")
+    clean_p = sub.add_parser("clean-files", help="List or archive unreferenced attachments in Files/")
+    clean_p.add_argument("--archive", action="store_true", help="Move unused files into System/Archive/Unused Files/")
+    weekly_p = sub.add_parser("weekly-review", help="Generate a weekly vault review digest")
+    weekly_p.add_argument("--write", action="store_true", help="Write Daily/Weekly/YYYY-Www.md")
+    weekly_p.add_argument("--days", type=int, default=7, help="Lookback window in days (default: 7)")
 
     args = parser.parse_args()
     root = pathlib.Path(args.root).resolve()
@@ -648,6 +1009,10 @@ def main() -> int:
         return cmd_pick_model(args.effort, args.threshold)
     if args.cmd == "stale-threads":
         return cmd_stale_threads(root, args.min_age, args.json)
+    if args.cmd == "clean-files":
+        return cmd_clean_files(root, args.archive)
+    if args.cmd == "weekly-review":
+        return cmd_weekly_review(root, args.write, args.days)
     return 1
 
 

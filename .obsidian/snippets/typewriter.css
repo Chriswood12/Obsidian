@@ -202,7 +202,9 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
   border-color: var(--text-normal);
 }
 
-/* ── 6. NOW.MD TRIAGE BUTTON ──────────────────────────────────────────────── */
+/* ── 6. HOME.MD TRIAGE BUTTON & TOP NAV PILLS ─────────────────────────────── */
+.home-page .markdown-preview-view li.task-list-item,
+.home-page .HyperMD-task-line,
 .now-page .markdown-preview-view li.task-list-item,
 .now-page .HyperMD-task-line {
   display: inline-flex;
@@ -216,14 +218,127 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
   cursor: pointer;
 }
 
+.is-mobile .home-page .markdown-preview-view li.task-list-item,
+.is-mobile .home-page .HyperMD-task-line,
 .is-mobile .now-page .markdown-preview-view li.task-list-item,
 .is-mobile .now-page .HyperMD-task-line {
   padding: 9px 14px;
 }
 
+.home-page .markdown-preview-view li.task-list-item.is-checked,
+.home-page .HyperMD-task-line[data-task="x"],
+.home-page .HyperMD-task-line[data-task="X"],
 .now-page .markdown-preview-view li.task-list-item.is-checked,
 .now-page .HyperMD-task-line[data-task="x"],
 .now-page .HyperMD-task-line[data-task="X"] {
   text-decoration: none;
   opacity: 0.65;
+}
+
+/* Tap-friendly monochrome pill navigation bar (`> [!nav]`) */
+.callout[data-callout="nav"] {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0.35em 0 1em 0;
+  box-shadow: none;
+}
+
+.callout[data-callout="nav"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="nav"] > .callout-content {
+  padding: 0;
+}
+
+.callout[data-callout="nav"] > .callout-content p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.callout[data-callout="nav"] a.internal-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  background: var(--background-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-normal);
+}
+
+.callout[data-callout="nav"] a.internal-link:hover {
+  border-color: var(--text-normal);
+  background: var(--interactive-hover);
+  text-decoration: none;
+}
+
+.is-mobile .callout[data-callout="nav"] a.internal-link {
+  padding: 7px 12px;
+  font-size: 0.88rem;
+}
+
+/* ── 7. GRAPH VIEW CONSTELLATION & HOMEPAGE GRAPH EMBED ───────────────────── */
+.theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.06) 0%, rgba(10, 10, 10, 0) 68%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    #070709;
+}
+
+.theme-light .workspace-leaf-content[data-type="graph"] .view-content,
+.theme-light .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(245, 158, 11, 0.05) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    #fafafa;
+}
+
+.theme-dark .graph-view.color-fill {
+  color: #cbd5e1;
+}
+
+.theme-dark .graph-view.color-fill-focused,
+.theme-dark .graph-view.color-fill-highlight {
+  color: #ffffff;
+}
+
+.theme-dark .graph-view.color-line {
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.theme-dark .graph-view.color-line-highlight {
+  color: #f59e0b;
+}
+
+.theme-dark .graph-view.color-text {
+  color: rgba(236, 236, 236, 0.88);
+}
+
+.theme-light .graph-view.color-fill {
+  color: #334155;
+}
+
+.theme-light .graph-view.color-fill-focused,
+.theme-light .graph-view.color-fill-highlight {
+  color: #111111;
+}
+
+.theme-light .graph-view.color-line {
+  color: rgba(17, 17, 17, 0.15);
+}
+
+.theme-light .graph-view.color-line-highlight {
+  color: #d97706;
+}
+
+.theme-light .graph-view.color-text {
+  color: rgba(17, 17, 17, 0.85);
 }

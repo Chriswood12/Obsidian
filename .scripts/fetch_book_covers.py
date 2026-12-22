@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch missing book covers for Notes/Books/*.md into Files/Covers/ and link them in YAML.
+"""Fetch missing book covers for References/Books/*.md into Files/Covers/ and link them in YAML.
 
 Zero external dependencies (Python 3 stdlib only).
 Sources tried in order:
@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 VAULT_ROOT = Path(__file__).resolve().parent.parent
-BOOKS_DIR = VAULT_ROOT / "Notes" / "Books"
+BOOKS_DIR = VAULT_ROOT / "References" / "Books"
 COVERS_DIR = VAULT_ROOT / "Files" / "Covers"
 
 USER_AGENT = "ObsidianVaultCoverFetcher/1.0 (https://github.com/Chriswood12/Obsidian)"
@@ -388,7 +388,7 @@ def write_cover_to_note(book: dict, rel_cover_path: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch missing book covers for Notes/Books/")
+    parser = argparse.ArgumentParser(description="Fetch missing book covers for References/Books/")
     parser.add_argument("--dry-run", action="store_true", help="Only report missing covers")
     parser.add_argument("--force", action="store_true", help="Re-fetch even if cover already exists")
     parser.add_argument("--book", type=str, help="Only process a single book by exact title")

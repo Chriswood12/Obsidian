@@ -1,0 +1,151 @@
+{
+  "workspaces": {
+    "Home": {
+      "main": {
+        "id": "home-main-split",
+        "type": "split",
+        "direction": "vertical",
+        "children": [
+          {
+            "id": "home-now-tabs",
+            "type": "tabs",
+            "dimension": 56,
+            "children": [
+              {
+                "id": "home-now-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "Home.md",
+                    "mode": "preview",
+                    "source": false
+                  },
+                  "icon": "lucide-file",
+                  "title": "Home"
+                }
+              }
+            ],
+            "currentTab": 0
+          },
+          {
+            "id": "home-graph-tabs",
+            "type": "tabs",
+            "dimension": 44,
+            "children": [
+              {
+                "id": "home-graph-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "graph",
+                  "state": {},
+                  "icon": "lucide-git-fork",
+                  "title": "Graph view"
+                }
+              }
+            ],
+            "currentTab": 0
+          }
+        ]
+      },
+      "left": {
+        "id": "home-left-sidebar",
+        "type": "split",
+        "direction": "horizontal",
+        "width": 200,
+        "collapsed": true,
+        "children": [
+          {
+            "id": "home-left-tabs",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "home-files-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "file-explorer",
+                  "state": {
+                    "sortOrder": "alphabetical",
+                    "autoReveal": false,
+                    "showSearch": false,
+                    "searchQuery": ""
+                  },
+                  "icon": "lucide-folder-closed",
+                  "title": "Files"
+                }
+              },
+              {
+                "id": "home-bookmarks-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "bookmarks",
+                  "state": {
+                    "showSearch": false,
+                    "searchQuery": ""
+                  },
+                  "icon": "lucide-bookmark",
+                  "title": "Bookmarks"
+                }
+              }
+            ],
+            "currentTab": 0
+          }
+        ]
+      },
+      "right": {
+        "id": "home-right-sidebar",
+        "type": "split",
+        "direction": "horizontal",
+        "width": 320,
+        "collapsed": true,
+        "children": [
+          {
+            "id": "home-right-tabs",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "home-localgraph-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "localgraph",
+                  "state": {
+                    "file": "Home.md",
+                    "options": {
+                      "localJumps": 2,
+                      "localBacklinks": true,
+                      "localForelinks": true
+                    }
+                  },
+                  "icon": "lucide-git-fork",
+                  "title": "Local graph of Home"
+                }
+              },
+              {
+                "id": "home-backlinks-leaf",
+                "type": "leaf",
+                "state": {
+                  "type": "backlink",
+                  "state": {
+                    "file": "Home.md",
+                    "collapseAll": false,
+                    "extraContext": false,
+                    "sortOrder": "alphabetical",
+                    "showSearch": false,
+                    "searchQuery": "",
+                    "backlinkCollapsed": false,
+                    "unlinkedCollapsed": true
+                  },
+                  "icon": "links-coming-in",
+                  "title": "Backlinks"
+                }
+              }
+            ],
+            "currentTab": 0
+          }
+        ]
+      },
+      "active": "home-now-leaf"
+    }
+  },
+  "active": "Home"
+}
